@@ -368,6 +368,7 @@ each('year', [
   ["From 3rd year Bachelor up to Master's level.", [3, 5]],
   ['This is for people in their last year.', [4, 4]],
   ['Penultimate or final year ideal, though all years are welcome to apply.', undefined],
+  ['All years of study are welcome, also final-year students.', undefined],
   ['We give preference to students in their final year of study.', undefined],
   ['We are especially interested in people in their 3rd or 4th year of university.', undefined],
   ['We mentor students in our first year of operation.', undefined],

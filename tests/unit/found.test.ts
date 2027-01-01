@@ -87,6 +87,7 @@ test.each([
   'Work from home on Fridays',
   'Intern, no WFH',
   'Hybrid intern, WFH two days',
+  'Hybrid Software Intern - WFH',
 ])('%j does not mean remote', line => {
   expect(placeInText([line])).toBeUndefined()
   expect(placeInText(['Software Intern wanted', line])).toBeUndefined()
