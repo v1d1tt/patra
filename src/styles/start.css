@@ -1,0 +1,533 @@
+/*
+  The start page. The logo is the large word, and the black bar is as thick as its bar, so
+  that the word hangs from it. Only two things move, and only with the scroll: the marker on
+  a line, and the middle stroke of the word.
+*/
+:root {
+  /* On a wide screen about half of it, but room stays for the menu and for the words. */
+  --word: min(50vw, 100vw - 26rem, 95svh);
+  --thick: calc(var(--word) * 254 / 3218);
+}
+
+/* The first screen */
+
+.top-start {
+  background: var(--mark);
+}
+
+.top.top-start::before {
+  height: var(--thick);
+}
+
+.top-start .logo svg {
+  width: var(--word);
+  height: auto;
+}
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 2rem;
+  /* The rest of the first screen, under the word. */
+  min-height: calc(100svh - 20px - var(--word) * 1303 / 3218);
+  padding: 2rem var(--gutter) clamp(2.5rem, 7svh, 4.5rem);
+  background: var(--mark);
+}
+
+.hero h1 {
+  max-width: 17em;
+  /* Stays the largest line of the page under the large word of a wide screen. */
+  font-size: clamp(var(--text-title), 4vw, 4rem);
+}
+
+.question {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 2.5rem;
+}
+
+/* On yellow, the yellow of a hover would not show. */
+:is(.hero, .again) .pick:hover,
+:is(.hero, .again) .button:hover {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+:is(.hero, .again) ::selection {
+  background: var(--ink);
+  color: var(--mark);
+}
+
+/* Sections */
+
+.start h2 {
+  font-size: var(--text-title);
+  font-weight: 750;
+  letter-spacing: -0.012em;
+}
+
+.decides,
+.letter,
+.never,
+.again {
+  max-width: 82rem;
+  padding: clamp(4.5rem, 14svh, 8rem) var(--gutter);
+}
+
+.told p:not(.say) {
+  max-width: 26em;
+  margin-top: 1rem;
+  font-size: var(--text-proof);
+}
+
+/* One line decides */
+
+.decides {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: var(--gap);
+  align-items: start;
+}
+
+.decides .told {
+  position: sticky;
+  top: 3rem;
+}
+
+.decides .told > .say {
+  margin-top: 2.5rem;
+  font-size: var(--text-say);
+}
+
+.decides .shown > p {
+  margin-top: 1.5rem;
+}
+
+.postings > li + li {
+  margin-top: 5rem;
+}
+
+.posting {
+  max-width: 36rem;
+  padding: 1.2rem 1.5rem 1.5rem;
+  border: 2px solid var(--ink);
+  border-top-width: var(--bar);
+}
+
+.words {
+  margin-top: 1.1rem;
+  font-size: var(--text-proof);
+  line-height: 1.42;
+}
+
+.posting .words li {
+  margin-top: 0.5rem;
+}
+
+/* The place where the line about who may apply would stand. */
+.missing {
+  height: 1.9rem;
+  background:
+    repeating-linear-gradient(90deg, var(--ink) 0 10px, transparent 10px 16px) no-repeat 0 100% /
+    100% 3px;
+}
+
+.answer {
+  max-width: 24em;
+  margin-top: 1.1rem;
+  font-size: var(--text-say);
+  line-height: 1.3;
+  text-wrap: pretty;
+}
+
+.to-ask {
+  max-width: 27em;
+  margin-top: 0.5rem;
+  font-size: var(--text-proof);
+}
+
+/* The marker and the strike. They are backgrounds, so that their length can change. */
+
+.start .run.take {
+  background: linear-gradient(var(--mark), var(--mark)) no-repeat 0 0 / 100% 100%;
+  -webkit-box-decoration-break: slice;
+  box-decoration-break: slice;
+}
+
+/* A thick red stroke behind the words, so that it reads as a strike from far away. */
+.start .run.cannot {
+  background: linear-gradient(var(--strike), var(--strike)) no-repeat 0 57% / 100% 0.13em;
+  text-decoration: none;
+}
+
+/* One stroke */
+
+.stroke {
+  --word: min(58vw, 78svh);
+  /* Again, because a variable takes the value of --word where it is declared. */
+  --thick: calc(var(--word) * 254 / 3218);
+  background: var(--mark);
+}
+
+.stage {
+  display: flex;
+  flex-direction: column;
+  padding: 5rem var(--gutter);
+}
+
+.hang {
+  position: relative;
+}
+
+.hang::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0 calc(-1 * var(--gutter)) auto;
+  height: var(--thick);
+  background: var(--ink);
+}
+
+.stroke .hang svg {
+  display: block;
+  width: var(--word);
+  height: auto;
+  overflow: visible;
+  fill: var(--ink);
+}
+
+.hang .stem {
+  position: absolute;
+  top: 0;
+  left: 0;
+  /* The middle of the stroke, in the box of the word. */
+  transform-origin: 49.5% 56%;
+}
+
+/* 575 units: the last letter closes the gap of the stroke. */
+.is .tra {
+  transform: translateX(-575px);
+}
+
+.means {
+  margin: 1.5rem 0 3.5rem;
+  font-size: var(--text-title);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.means [lang="hi"] {
+  font-family: var(--font-anek-deva);
+}
+
+.stroke .stage .say {
+  max-width: 22em;
+}
+
+/* The letter */
+
+.mail {
+  margin-top: 3.5rem;
+  font-size: var(--text-say);
+  line-height: 1.4;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 26em) minmax(0, 1fr);
+  gap: 0 var(--gap);
+  align-items: baseline;
+}
+
+.row + .row {
+  margin-top: 1.25rem;
+}
+
+.row:first-child {
+  position: relative;
+  margin-bottom: 2rem;
+}
+
+/* The stroke that fell is the caret of the letter. */
+.row:first-child::before {
+  content: "";
+  position: absolute;
+  top: 0.1em;
+  left: -0.55em;
+  width: 0.34em;
+  height: 1.1em;
+  background: var(--ink);
+}
+
+.why {
+  font-size: var(--text-name);
+  font-weight: 700;
+}
+
+.go {
+  margin-top: 3rem;
+  font-size: var(--text-proof);
+  font-weight: 650;
+}
+
+/* What Patra does not do */
+
+/* One column for the four claims, so that the four truths start on one line. */
+.claims {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 3rem var(--gap);
+  margin-top: 3.5rem;
+}
+
+.never .claims > li {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  gap: 0.5rem var(--gap);
+  align-items: baseline;
+}
+
+.claim {
+  font-size: var(--text-title);
+  font-weight: 650;
+  line-height: 1.2;
+}
+
+.truth {
+  font-size: var(--text-proof);
+}
+
+/* The question again, on yellow as on the first screen */
+
+.again {
+  max-width: none;
+  background: var(--mark);
+}
+
+.again .question .say {
+  font-size: var(--text-title);
+}
+
+@media (max-width: 62rem) {
+  .row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.25rem;
+  }
+
+  .claims {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 2.5rem;
+  }
+}
+
+@media (min-width: 46.01rem) {
+  /* The menu hangs from the same thick bar. */
+  .top-start .menu {
+    margin-top: calc(var(--thick) - var(--bar));
+  }
+}
+
+@media (max-width: 46rem) {
+  :root,
+  .stroke {
+    --word: calc(100vw - 2 * var(--gutter));
+    --thick: calc(var(--word) * 254 / 3218);
+  }
+
+  /* The menu covers the foot of the screen. */
+  .hero {
+    padding-bottom: 6rem;
+  }
+
+  /* One column. The sentence with the year stays at the top while the postings pass. */
+  .decides {
+    display: block;
+  }
+
+  .decides .told {
+    display: contents;
+  }
+
+  .decides .told > .say {
+    position: sticky;
+    z-index: 1;
+    top: 0;
+    margin: 1.5rem calc(-1 * var(--gutter)) 2.5rem;
+    padding: 0.75rem var(--gutter);
+    /* The postings pass under the bar, as the page passes over the bar of the menu. */
+    border-bottom: var(--bar) solid var(--ink);
+    background: var(--paper);
+  }
+
+  .posting {
+    padding: 1rem 1.1rem 1.2rem;
+  }
+}
+
+/*
+  Motion. Without it, each thing above stands in its final state. The scroll is the clock:
+  nothing runs by itself.
+*/
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .posting,
+    .row,
+    .never li {
+      view-timeline-name: --in;
+    }
+
+    /*
+      Longhands on purpose: the minifier joins the shorthand with animation-timeline into one
+      line that no browser reads. Any duration that is not 0 fills the range of the scroll.
+    */
+    .start .run {
+      animation-name: run-mark;
+      animation-duration: 1ms;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: --in;
+      animation-range: entry 100% cover 45%;
+    }
+
+    .start .posting .run {
+      animation-range: cover 25% cover 48%;
+    }
+
+    .start .never .run {
+      animation-range: entry 100% cover 36%;
+    }
+
+    .start .run.cannot {
+      animation-name: run-strike;
+    }
+
+    .start .run.missing {
+      animation-name: run-dashes;
+    }
+
+    /* The band is one screen high and stays for half a screen of scrolling. */
+    .stroke {
+      height: 150svh;
+      view-timeline-name: --stroke;
+      /* The scroll padding of the page is for links to a heading, and moves no stroke. */
+      view-timeline-inset: 0;
+    }
+
+    .stage {
+      position: sticky;
+      top: 0;
+      display: grid;
+      grid-template-rows: auto auto auto 1fr;
+      height: 100svh;
+      padding-block: 9svh 0;
+      overflow: hidden;
+    }
+
+    .stage .say {
+      grid-row: 1;
+    }
+
+    .means {
+      grid-area: 2 / 1;
+      margin: 3rem 0 1.25rem;
+    }
+
+    .hang.was {
+      grid-area: 3 / 1;
+    }
+
+    .hang.is {
+      display: none;
+    }
+
+    .hang .stem,
+    .was .tra,
+    .means {
+      animation-duration: 1ms;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: --stroke;
+    }
+
+    /* The stroke comes loose, then it falls. */
+    .hang .stem {
+      animation-name: fall;
+      animation-range: contain 4% contain 72%;
+    }
+
+    /* The last letter snaps into the gap. */
+    .was .tra {
+      animation-name: close;
+      animation-range: contain 52% contain 80%;
+      animation-timing-function: cubic-bezier(0.34, 1.4, 0.64, 1);
+    }
+
+    /* The words change in one step when the gap is closed. Nothing fades. */
+    .means {
+      animation-range: contain 0% contain 56%;
+      animation-timing-function: step-end;
+    }
+
+    .means.was {
+      animation-name: leave;
+    }
+
+    .means.is {
+      animation-name: arrive;
+    }
+  }
+}
+
+@keyframes run-mark {
+  from {
+    background-size: 0% 100%;
+  }
+}
+
+@keyframes run-strike {
+  from {
+    background-size: 0% 0.13em;
+  }
+}
+
+@keyframes run-dashes {
+  from {
+    background-size: 0% 3px;
+  }
+}
+
+@keyframes fall {
+  0% {
+    transform: none;
+    animation-timing-function: ease-out;
+  }
+  18% {
+    transform: translateY(2%) rotate(5deg);
+    /* Gravity: slow, then fast. */
+    animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.5);
+  }
+  100% {
+    transform: translateY(100svh) rotate(38deg);
+  }
+}
+
+@keyframes close {
+  to {
+    transform: translateX(-575px);
+  }
+}
+
+@keyframes leave {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+  }
+}
