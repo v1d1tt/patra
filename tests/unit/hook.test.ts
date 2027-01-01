@@ -54,6 +54,22 @@ test('a short name needs the own site of the company as proof', () => {
   expect(facts).toEqual(['Agents in the factory'])
 })
 
+test('a name that is a common word needs a title that presents the company', () => {
+  const at = '2026-12-20T10:00:00Z'
+  const titles = [
+    'Architect creates designs using cardboard',
+    'The Ingenious Cardboard Bed',
+    'Show HN: Cardboard castles for cats',
+    'Launch HN: Cardboard (YC W26), a video editor',
+    'Show HN: Cardboard \u2013 edit a video in the browser',
+  ]
+  const hits = titles.map((title, n) => ({ title, created_at: at, objectID: String(n) }))
+  const facts = (site: string | null) =>
+    fromHackerNews({ hits }, 'Cardboard', site, now).map(({ fact }) => fact)
+  expect(facts('https://cardboard.example')).toEqual(titles.slice(3))
+  expect(facts(null)).toEqual(titles.slice(3))
+})
+
 test('the GitHub name that fits, and the repositories that matter', () => {
   const items = [{ login: 'quill-clone' }, { login: 'Quill-Base' }]
   expect(bestOrg({ items }, 'Quillbase')).toBe('Quill-Base')
