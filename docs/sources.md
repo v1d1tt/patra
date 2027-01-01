@@ -1,0 +1,29 @@
+# Sources: what was measured
+
+Measured on 2026-12-30. The count covers internships in software, AI, data and security that accept people in India. 'Fresh' means posted on or after 2026-09-01. For company pages the number is a lower limit, because only a part of them was read.
+
+| Source                        | Read                                                         | Fresh                                 | May a program read it?                                                                                                                              |
+| ----------------------------- | ------------------------------------------------------------ | ------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Himalayas API                 | All 153 internships for India                                | 38 (6 from one company)               | Yes. Name Himalayas as the source, keep its apply link unchanged, and do not pass the jobs on to other job sites. It keeps its answers for 4 hours. |
+| Greenhouse company pages      | 1,012 of 5,591. Stopped after 12 answers 'too many requests' | 0 in the sample, 2 in a check by name | Public API, no key. Terms not read yet.                                                                                                             |
+| Lever company pages           | 310 asked, 236 answered                                      | 1                                     | Public API, no key. Terms not read yet.                                                                                                             |
+| Ashby company pages           | 1,000 of 3,440                                               | 1                                     | Public API, no key. Terms not read yet.                                                                                                             |
+| SmartRecruiters company pages | 1,517                                                        | 1 (also on Himalayas)                 | No. Its robots.txt closes the API to all bots except LinkedIn (read on 2027-01-01).                                                                 |
+| Workable job search           | 40 results of 2 searches                                     | 1                                     | The terms allow use to find a job and apply. They say nothing about programs.                                                                       |
+| Y Combinator jobs             | Not read                                                     |                                       | No. The terms forbid it.                                                                                                                            |
+| Internshala                   | Not read                                                     |                                       | No. The terms forbid it.                                                                                                                            |
+| Unstop                        | Not read                                                     |                                       | No. It refuses programs (error 403).                                                                                                                |
+
+- The company pages come from the open list `storesignalhq/ats-job-boards` (CC BY 4.0). 395 of the pages that were read have open jobs in India.
+- The list misses some Indian companies. The one fresh Lever result came from a name that was added by hand.
+- Of the 38 texts on Himalayas, 17 do not say who may apply, 22 give no length, 26 give no hours and 25 give no pay.
+
+## Programs
+
+| Program                                | Study years                                                                                                        | Dates                                                                            | Official page                                           |
+| -------------------------------------- | ------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------- | ------------------------------------------------------- |
+| Google Summer of Code 2027             | Any. 18 or older                                                                                                   | Apply from 15 to 30 March                                                        | https://developers.google.com/open-source/gsoc/timeline |
+| LFX Mentorship                         | Any. 18 or older                                                                                                   | No open term found                                                               | https://mentorship.linuxfoundation.org                  |
+| MLH Fellowship                         | Not for India: 'the application [is] not open for the India/APAC region' (FAQ, read on 2027-01-01)                 |                                                                                  | https://fellowship.mlh.io/faq                           |
+| JNCASR Summer Research Fellowship 2027 | First to third year of B.Tech in engineering, physical, materials and life sciences. Computer science is not named | Apply until 15 January. Two months between April and July, 12,500 rupees a month | https://www.jncasr.ac.in/academic/fandeprogrammes/srfp/ |
+| IIT Kanpur SURGE 2027                  | Students of other colleges: 5th or 6th semester                                                                    | Not open yet                                                                     | https://iitk.ac.in/ooa/surge/                           |

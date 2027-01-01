@@ -1,0 +1,11 @@
+.env*
+.local
+.serena
+.data
+.astro
+node_modules
+dist
+docs
+tests
+test-results
+playwright-report
