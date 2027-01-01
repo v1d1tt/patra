@@ -92,6 +92,21 @@ test('without a graduation year, a batch line is a question', () => {
   expect(answer({ ...open, batch }, { ...student, graduates: null })).toEqual(['ask', 'Batch 2027'])
 })
 
+test('a year of study that fits only at the start is a question', () => {
+  const year = { value: [3, 3] as [number, number], line: 'For 3rd year students.' }
+  const verdict = (starts: string) =>
+    judge(
+      { ...open, year, starts: { value: starts, line: 'It starts then.' } },
+      student,
+      new Date('2027-01-02'),
+    )
+  const [reason] = verdict('2027-09').reasons
+  expect(verdict('2027-09').answer).toBe('ask')
+  expect(reason?.line).toBe(year.line)
+  // In May the Student is still in the second year.
+  expect(verdict('2027-05').answer).toBe('cannot')
+})
+
 test('the study year changes in August', () => {
   expect(studyYear(2029, new Date('2026-07-31'))).toBe(1)
   expect(studyYear(2029, new Date('2026-08-01'))).toBe(2)
