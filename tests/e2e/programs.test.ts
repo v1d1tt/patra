@@ -73,9 +73,7 @@ test('after the last day, the page shows no old date as a coming one', async ({ 
   await openOn(page, '2027-01-11')
   await page.getByRole('radio', { name: /Look again/ }).check()
   await expect(
-    page.getByText(
-      'The 2027 dates are over. It came back each year, so look again about December.',
-    ),
+    page.getByText('The 2027 dates are over. If it comes back, look again about December.'),
   ).toBeVisible()
   await expect(page.getByText('Closes on 10 January 2027.')).toHaveCount(0)
 })

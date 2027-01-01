@@ -32,11 +32,7 @@ test.each([
   ['2027-03-15', 'open', '15 days left. Closes on 30 March 2027.'],
   ['2027-03-29', 'open', '1 day left. Closes on 30 March 2027.'],
   ['2027-03-30', 'open', 'Closes today, 30 March 2027.'],
-  [
-    '2027-03-31',
-    'again',
-    'The 2027 dates are over. It came back each year, so look again about March.',
-  ],
+  ['2027-03-31', 'again', 'The 2027 dates are over. If it comes back, look again about March.'],
 ])('on %s a program with two dates is %s', (today, group, text) => {
   expect(when(window, today)).toMatchObject({ group, text })
 })

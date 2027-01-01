@@ -14,7 +14,7 @@ export const KINDS = {
 } as const
 export type Kind = keyof typeof KINDS
 
-/** A student program that comes back each year, as the tool read it on one day. */
+/** A student program, as the tool read it on one day. */
 export interface Program {
   id: string
   name: string
@@ -107,8 +107,10 @@ export function when(program: Program, today: string): When {
 
   const over = (year: string): When => {
     const applyOn = month ? nextIn(month, today) : today
-    const again = month ? `, so look again about ${MONTHS[month - 1]}` : ''
-    const text = `The ${year} dates are over. It came back each year${again}.`
+    const again = month
+      ? `If it comes back, look again about ${MONTHS[month - 1]}.`
+      : 'Look at the page for new ones.'
+    const text = `The ${year} dates are over. ${again}`
     return { group: 'again', text, sort: applyOn, closesOn: null, applyOn }
   }
 
