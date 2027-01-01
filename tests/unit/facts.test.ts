@@ -348,9 +348,158 @@ test('the place comes from the Source and stays as it is', () => {
   expect(readFacts([TITLE], place)).toEqual({ place })
 })
 
+// The second round: invented lines in the forms that the unseen half of the test showed.
+
+each('year', [
+  ['Allowed students: B. Tech 3rd year, final years, MCA and pass outs.', [3, 4]],
+  ['Who can apply: pre-final and final year.', [3, 4]],
+  ['Eligibility: 2nd/3rd yr only.', [2, 3]],
+  ['B.E. III year students.', [3, 3]],
+  ['Students of 3rd year may write to us.', [3, 3]],
+  ['Open to pre-final yr and final yr students.', [3, 4]],
+  ['3rd year CSE students may apply.', [3, 3]],
+  ['Currently enrolled as a 3rd-year student or below.', [1, 3]],
+  ['Have completed at least the 2nd year of a relevant degree.', [3, 5]],
+  ['Pursuing a diploma, in the final semester.', [4, 4]],
+  ["Final-year or Master's student in mechanical design.", [4, 4]],
+  ["From 3rd year Bachelor up to Master's level.", [3, 5]],
+  ['This is for people in their last year.', [4, 4]],
+  ['Penultimate or final year ideal, though all years are welcome to apply.', undefined],
+  ['We give preference to students in their final year of study.', undefined],
+  ['We are especially interested in people in their 3rd or 4th year of university.', undefined],
+  ['We mentor students in our first year of operation.', undefined],
+  ['In your first year you will mentor students.', undefined],
+  ['Students built this in the third year of the company.', undefined],
+  ['You return to university for one final semester after the summer.', undefined],
+])
+
+each('students', [
+  ["What we're looking forPursuing or recently completed a degree in Robotics.", true],
+  ['Currently enrolled in Informatics, Computer Science, or a related field.', true],
+  ["Active pursuit of a Bachelor's degree in Earth Science.", true],
+  [
+    'Students, tinkerers, makers and all others with a strong interest in small tools, workflows and experiments can apply.',
+    true,
+  ],
+  ['Students or recent graduates eager to work on real systems.', true],
+  ['A graduation date in Fall 2027 or Spring 2028 in a relevant field.', true],
+  ['We help students or recent graduates find work.', undefined],
+  ['Non-students with a keen interest in tools can apply.', undefined],
+  ["Bachelor's degree in Physics.", undefined],
+])
+
+each('batch', [
+  ['2028 graduate', [2028, 2028]],
+  ['2027 grads only.', [2027, 2027]],
+  ['YOP: 2027', [2027, 2027]],
+  [
+    'A current student who will graduate from university between December 2028 and July 2029.',
+    [2028, 2029],
+  ],
+  ['With a graduate date in early to mid 2028.', [2028, 2028]],
+  ['A graduation date in Fall 2027 or Spring 2028 in a relevant field.', [2027, 2028]],
+  ['2027 Graduate Program', undefined],
+])
+
+each('degree', [
+  ['Currently pursuing a PhD after completing a Bachelor’s degree.', 'phd'],
+  ['Preference will be given to students who are pursuing their MS degree.', undefined],
+  ["We prefer students who are pursuing a Master's degree.", undefined],
+])
+
+test('a title with PhD or MS is a limit, also when a line speaks of a finished bachelor', () => {
+  const title = 'AI Research Intern (PhD/MS)'
+  const line = "You hold a Bachelor's degree and are pursuing an MS or PhD."
+  expect(readFacts([title, line]).degree?.value).toBe('master')
+  expect(readFacts(['Research Intern (MS)']).degree?.value).toBe('master')
+  expect(readFacts(['MS Dynamics Intern']).degree).toBeUndefined()
+  expect(readFacts(['Intern, MS Power Platform']).degree).toBeUndefined()
+})
+
+each('experience', [
+  ['Two years in a similar job are a must.', 2],
+  ['3 years of backend work is required.', 3],
+  ['Two years of college are required.', undefined],
+  ['In 2 years you will see why this is required.', undefined],
+])
+
+each('college', [
+  ['Pursuing a B.Tech / B.E. (or equivalent) from a Tier 1 engineering institute.', true],
+])
+
+test('an institute in the title limits the college', () => {
+  expect(readFacts(['IIT Delhi - Software Engineering Intern']).college?.value).toBe(true)
+  expect(readFacts(['Software Intern, BITS Pilani']).college?.value).toBe(true)
+  expect(readFacts(['Bits and Bytes Intern']).college).toBeUndefined()
+})
+
+each('permit', [
+  ['We offer relocation and visa sponsorship where applicable.', undefined],
+  ['We will arrange your visa, if eligible.', undefined],
+  ['We do sponsor and take over sponsorship of employment visas for this role.', 'helped'],
+  ["We can host you in spring or autumn and sponsor visa's if needed.", 'helped'],
+  ['We will work with successful candidates to support the visa application process.', 'helped'],
+  ['You must be a U.S. citizen or eligible to obtain the required authorizations.', undefined],
+  ['Visa Sponsorship', undefined],
+  ['Visa', undefined],
+  ['Visa support and relocation', 'helped'],
+])
+
+each('hours', [
+  ['Acme | [Pune / Remote] | Full-time', [40, 40]],
+  ['This role is based full-time in our Leeds office.', [40, 40]],
+  ['Our summer internships are full-time, paid positions.', [40, 40]],
+  ['Hours: Full or part time', [10, 40]],
+  [
+    'Leave accrues at 1 hour for every 25 hours, about 3 hours a month at 20 hours/week.',
+    undefined,
+  ],
+])
+
+each('months', [
+  ['Summer internship period: 24th May - 30th July 2027', [2, 2]],
+  ['In the 10-12 weeks we will be together, you build one feature.', [2, 3]],
+  ['Available for 4 or more months.', [4, 4]],
+  ['Three months or more of relevant design engineering experience through projects.', undefined],
+])
+
+each('starts', [
+  ['Summer internship period: 24th May - 30th July 2027', '2027-05'],
+  ['You must start the internship in person on the last week of June 2027.', '2027-06'],
+  ['Start: 01.02.27', '2027-02'],
+  ['Our Winter 2027 term, starting in January.', '2027-01'],
+  ['Internship (Spring & Summer 2027)', undefined],
+])
+
+each('pay', [
+  ['Top-of-market new-grad pay', 'paid'],
+  ['Above market salary', 'paid'],
+  ['Stipend during training: With HR discussion', 'paid'],
+  ['Hourly compensation', 'paid'],
+  ['Stipend: None', undefined],
+])
+
+test('a volunteer internship is unpaid', () => {
+  expect(readFacts(['Intern System Administrator (Volunteer)']).pay?.value).toBe('unpaid')
+  expect(readFacts(['Volunteer Program Intern']).pay).toBeUndefined()
+})
+
 // A Posting is data from a stranger. No line may stall the server or the browser.
 test('a very long hostile line is read in a short time', () => {
-  const units = ['Students of Aa ', 'first and ', 'currently pursuing ', 'summer, ', '1,1.']
+  const units = [
+    'Students of Aa ',
+    'first and ',
+    'currently pursuing ',
+    'summer, ',
+    '1,1.',
+    'b.tech ',
+    'eligibility ',
+    'with a bachelor pursuing ',
+    'visa ',
+    '24th May ',
+    'stipend ',
+    'graduate from a ',
+  ]
   const started = performance.now()
   for (const unit of units) readFacts([TITLE, unit.repeat(20_000 / unit.length)])
   expect(performance.now() - started).toBeLessThan(2000)

@@ -26,6 +26,9 @@ export interface Verdict {
 }
 
 const FULL_TIME = 35
+/** 'Rising senior' and 'entering the final year' name the year that starts after the summer. */
+const NEXT_YEAR = /\b(rising|incoming|upcoming|entering)\b/i
+const THIS_OR_NEXT_YEAR = /\bin (or |\/ ?)entering\b/i
 const LEVEL: Record<Degree, number> = { bachelor: 1, master: 2, phd: 3 }
 const DEGREE_NAME: Record<Degree, string> = {
   bachelor: "bachelor's",
@@ -42,6 +45,13 @@ export function studyYear(graduates: number, on: Date): number {
 const holds = ([from, to]: Range, n: number) => n >= from && n <= to
 const monthName = (month: string) =>
   new Date(`${month}-01T00:00:00Z`).toLocaleString('en', { month: 'long', timeZone: 'UTC' })
+
+/** Is the Student in a year that the line names? */
+function inYear({ value, line }: NonNullable<Facts['year']>, graduates: number, today: Date) {
+  const now = studyYear(graduates, today)
+  if (THIS_OR_NEXT_YEAR.test(line)) return holds(value, now) || holds(value, now + 1)
+  return holds(value, NEXT_YEAR.test(line) ? now + 1 : now)
+}
 
 /** What stops the Student for certain. */
 function blockers(facts: Facts, profile: Profile, today: Date): Reason[] {
@@ -75,7 +85,7 @@ function blockers(facts: Facts, profile: Profile, today: Date): Reason[] {
     if (batch && !holds(batch.value, graduates)) {
       stop(`It is not for the ${graduates} batch.`, batch.line)
     }
-    if (year && profile.degree === 'bachelor' && !holds(year.value, studyYear(graduates, today))) {
+    if (year && profile.degree === 'bachelor' && !inYear(year, graduates, today)) {
       stop('It is not for your year of study.', year.line)
     }
   }

@@ -97,3 +97,18 @@ test('the study year changes in August', () => {
   expect(studyYear(2029, new Date('2026-08-01'))).toBe(2)
   expect(studyYear(2029, today)).toBe(2)
 })
+
+// 'Rising senior' is the year that starts after the summer, so it is one more than today.
+test.each<[line: string, graduates: number, answer: string]>([
+  ['We welcome rising seniors.', 2027, 'cannot'],
+  ['We welcome rising seniors.', 2028, 'take'],
+  ['We welcome rising seniors.', 2029, 'cannot'],
+  ['For students entering their final year.', 2028, 'take'],
+  ['An upcoming junior or senior.', 2029, 'take'],
+  ['Final year students only.', 2027, 'take'],
+  ['Final year students only.', 2028, 'cannot'],
+])('%s A student of %i: %s', (line, graduates, expected) => {
+  const value: [number, number] = line.includes('junior') ? [3, 4] : [4, 4]
+  const facts = { ...open, year: { value, line } }
+  expect(judge(facts, { ...student, graduates }, today).answer).toBe(expected)
+})
