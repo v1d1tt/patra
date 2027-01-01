@@ -3,7 +3,7 @@
   the Postings of the Shared List.
 */
 import { readFacts } from './facts.ts'
-import type { Facts, RawPosting } from './opening.ts'
+import type { Facts, ListedOpening, RawPosting } from './opening.ts'
 import { placeInText } from './place.ts'
 import { linesOfText } from './text.ts'
 
@@ -14,9 +14,24 @@ export interface Found extends Pick<RawPosting, 'title' | 'company' | 'place' | 
   closesOn: string | null
   /** The link is the apply page of the company itself. */
   hasPage: boolean
+  /** An Opening of the Shared List. It has the Facts with their lines, and not the whole text. */
+  listed?: Pick<ListedOpening, 'id' | 'facts' | 'read'>
 }
 
-export function factsOf({ title, lines, place, pay }: Found): Facts {
+export function fromList({ id, title, company, url, closesOn, facts, read }: ListedOpening): Found {
+  return {
+    title,
+    company,
+    url,
+    lines: [],
+    closesOn,
+    hasPage: true,
+    listed: { id, facts, read },
+  }
+}
+
+export function factsOf({ title, lines, place, pay, listed }: Found): Facts {
+  if (listed) return listed.facts
   const said = title ? [title, ...lines] : lines
   return { ...readFacts(said, place ?? placeInText(said)), ...(pay && { pay }) }
 }

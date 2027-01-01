@@ -24,6 +24,15 @@ export function linkOf(address: string): string {
   return `${host}${path}${url.search}`.toLowerCase()
 }
 
+/** The Opening that has this link. */
+export function openingAt<T extends { url: string }>(
+  openings: T[],
+  address: string,
+): T | undefined {
+  const wanted = linkOf(address)
+  return openings.find(({ url }) => linkOf(url) === wanted)
+}
+
 const words = (text: string, without: RegExp) =>
   text
     .toLowerCase()

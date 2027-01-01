@@ -11,7 +11,7 @@ const guide = defineCollection({
     /** The place in the list. */
     order: z.number(),
     /** The parts of the tool that help with this page. */
-    tools: z.array(z.enum(['/find', '/programs', '/write', '/track', '/you'])),
+    tools: z.array(z.enum(['/find', '/check', '/programs', '/write', '/track', '/you'])),
   }),
 })
 

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'preact/hooks'
+import type { BoardNames } from '../lib/boards.ts'
 import { linkIn } from '../lib/found.ts'
 import { linkOf } from '../lib/same.ts'
 import { dollars, forbidsBots, MOST_STEPS, question, type Result } from '../lib/search.ts'
@@ -19,7 +20,7 @@ import {
 import { vault } from './vault.ts'
 
 /** Search: openings that are in no Source, with the Student's own TinyFish key. */
-export default function Search() {
+export default function Search({ names }: { names: BoardNames }) {
   const [site, setSite] = useState('')
   const agent = useRef<HTMLElement>(null)
   useEffect(() => {
@@ -41,7 +42,7 @@ export default function Search() {
       {tinyfishKey.value && (
         <>
           <ProfileLine />
-          <Results onAgent={useAgent} />
+          <Results names={names} onAgent={useAgent} />
         </>
       )}
       <section ref={agent} class="agent">
@@ -113,7 +114,7 @@ function known(): ReadonlySet<string> {
   return new Set(state.is === 'ready' ? state.now.openings.map(({ url }) => linkOf(url)) : [])
 }
 
-function Results({ onAgent }: { onAgent(address: string): void }) {
+function Results({ names, onAgent }: { names: BoardNames; onAgent(address: string): void }) {
   const [words, setWords] = useState('')
   /** The question as the Student changed it. `null`: Patra still makes it. */
   const [changed, setChanged] = useState<string | null>(null)
@@ -157,7 +158,7 @@ function Results({ onAgent }: { onAgent(address: string): void }) {
       const { readLink } = await import('./posting.ts')
       for (const [at, url] of chosen.entries()) {
         setStatus(`Reading page ${at + 1} of ${chosen.length}.`)
-        const reading = await readLink(url)
+        const reading = await readLink(url, 'into the page Check a posting', names)
         setPages(before => [...before, { url, reading }])
       }
       setStatus(`Read ${chosen.length} ${chosen.length === 1 ? 'page' : 'pages'}. See below.`)

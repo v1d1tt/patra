@@ -1,5 +1,5 @@
 /* Checks of data from outside, used by more than one reader of a site. */
-import { z } from 'zod'
+import { z } from './zod.ts'
 
 export const text = z.string().nullish()
 export const link = z.url({ protocol: /^https$/ })

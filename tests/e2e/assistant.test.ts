@@ -11,8 +11,11 @@ import {
   StreamableHTTPClientTransport,
   UnauthorizedError,
 } from '@modelcontextprotocol/client'
-import { expect, type Page, test } from '@playwright/test'
+import type { Page } from '@playwright/test'
 import { keysOf, readCode, unlock } from '../../src/lib/vault-code.ts'
+import { expect, test } from './fixtures.ts'
+
+const NO_COPY_YET = /404 \(Not Found\) \S+\/api\/vault/
 
 const FAKE = `http://localhost:${Number(process.env.E2E_PORT ?? 4390) + 1}`
 const CLIENT_ID = `${FAKE}/assistant/client.json`
@@ -123,7 +126,9 @@ const freePort = () =>
 
 test('a browser without a Vault Code connects an app, which works until it is disconnected', async ({
   browser,
+  errors,
 }, info) => {
+  errors.expect(NO_COPY_YET)
   test.skip(info.project.name !== 'desktop', 'one read of the database is enough')
   test.setTimeout(120_000)
   // A server of its own, with its database in a folder that the test can open.
@@ -316,7 +321,12 @@ async function makeCode(page: Page) {
   return page.locator('.code code').innerText()
 }
 
-test('the code of another device connects, and Cancel says no', async ({ browser, baseURL }) => {
+test('the code of another device connects, and Cancel says no', async ({
+  browser,
+  baseURL,
+  errors,
+}) => {
+  errors.expect(NO_COPY_YET)
   const base = baseURL ?? ''
   const one = await browser.newContext()
   const vaultCode = await makeCode(await one.newPage())
@@ -351,7 +361,12 @@ test('the code of another device connects, and Cancel says no', async ({ browser
   await other.close()
 })
 
-test('a request that is wrong is said in words, and goes nowhere', async ({ page, baseURL }) => {
+test('a request that is wrong is said in words, and goes nowhere', async ({
+  page,
+  baseURL,
+  errors,
+}) => {
+  errors.expect(/400 \(Bad Request\) \S+\/api\/connect/)
   const app = invented()
   await startSignIn(baseURL ?? '', app)
   const wrong = async (name: string, value: string, says: string) => {

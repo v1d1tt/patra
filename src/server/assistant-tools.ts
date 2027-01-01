@@ -601,7 +601,7 @@ export function addTools(server: McpServer, student: Student) {
     {
       title: 'Find programs',
       description:
-        'Student programs that come back each year (for example summer of code and research programs), with the Verdict, the dates, the pay and the link.',
+        'Student programs (for example summer of code and research programs), with the Verdict, the dates, the pay and the link.',
       inputSchema: z.object({
         answer: z
           .enum(['can', 'ask', 'cannot'])

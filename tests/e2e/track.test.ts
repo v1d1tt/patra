@@ -1,8 +1,9 @@
 import { readFile } from 'node:fs/promises'
 import AxeBuilder from '@axe-core/playwright'
-import { expect, type Page, test } from '@playwright/test'
+import type { Page } from '@playwright/test'
 import { addDays, dayOf, type Step } from '../../src/lib/next-step.ts'
 import type { Application, State, Vault } from '../../src/lib/vault.ts'
+import { expect, test } from './fixtures.ts'
 
 const today = dayOf(new Date())
 const inDays = (days: number) => addDays(today, days)
@@ -127,6 +128,7 @@ test('done, a new state and a new step each show a result in words', async ({ pa
   await expect(page.locator('#closed')).toBeFocused()
   await expect(due(page).filter({ hasText: 'Echo Intern' })).toHaveCount(0)
 
+  await page.getByRole('button', { name: 'Add a note for Charlie Intern, Example Labs' }).click()
   await page.getByLabel('Notes for Charlie Intern, Example Labs').fill('Ask for Asha.')
   await page.reload()
   await expect(page.getByLabel('Notes for Charlie Intern, Example Labs')).toHaveValue(
@@ -296,26 +298,14 @@ test('the data goes out as a file and comes back, and a broken file changes noth
   await expect(page.getByRole('heading', { name: 'Echo Intern' })).toHaveCount(0)
 })
 
-test('the You page with a copy has no accessibility or script error', async ({ page }) => {
-  const errors: string[] = []
-  page.on('pageerror', error => errors.push(error.message))
-  page.on('console', message => {
-    if (message.type() !== 'error') return
-    if (!message.text().startsWith('Failed to load resource')) errors.push(message.text())
-  })
-  // The Content Security Policy blocks a script quietly, also one that a library tries to build.
-  await page.addInitScript(() =>
-    document.addEventListener('securitypolicyviolation', event =>
-      console.error(`forbidden: ${event.violatedDirective} ${event.blockedURI}`),
-    ),
-  )
+test('the You page with a copy has no accessibility or script error', async ({ page, errors }) => {
+  errors.expect(/404 \(Not Found\) \S+\/api\/vault/)
   await page.goto('/you')
   await page.getByRole('button', { name: 'Make a Vault Code' }).click()
   await expect(page.getByText(/^Saved on the server at/)).toBeVisible()
   await noErrorAndNoSideScroll(page)
   await page.getByRole('button', { name: 'Delete all' }).click()
   await noErrorAndNoSideScroll(page)
-  expect(errors).toEqual([])
 })
 
 test('a Letter that is sent from Write shows in Track as sent, with the day to write again', async ({
@@ -339,4 +329,21 @@ test('a Letter that is sent from Write shows in Track as sent, with the day to w
     what: 'Write again',
     kind: 'write',
   })
+})
+
+test('an empty note is one press away, and the state has its word', async ({ page }) => {
+  await start(page)
+  const note = page.getByLabel('Notes for Alpha Intern, Example Labs')
+  await expect(note).toHaveCount(0)
+  // A note with text shows its field.
+  await expect(page.getByLabel('Notes for Echo Intern, Example Labs')).toHaveValue(
+    'They pay each month.',
+  )
+  await page.getByRole('button', { name: 'Add a note for Alpha Intern, Example Labs' }).click()
+  await expect(note).toBeFocused()
+  await note.fill('Ask Priya.')
+  await note.fill('')
+  await expect(note).toBeVisible()
+  await expect(group(page, 'To do')).toContainText('State')
+  await noErrorAndNoSideScroll(page)
 })

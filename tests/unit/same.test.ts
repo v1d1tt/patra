@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest'
 import type { ListedOpening } from '../../src/lib/opening.ts'
-import { oneOfEach } from '../../src/lib/same.ts'
+import { oneOfEach, openingAt } from '../../src/lib/same.ts'
 
 const opening = (id: string, source: string, more: Partial<ListedOpening> = {}): ListedOpening => ({
   id,
@@ -85,4 +85,14 @@ test('the order of the list stays', () => {
   expect(
     ids(opening('list', 'dougal'), opening('other', 'dougal', other), opening('board', 'ashby')),
   ).toEqual(['other', 'board'])
+})
+
+test('a link of the Student finds its Opening, also with tracking words and /apply', () => {
+  const list = [
+    opening('a', 'workable', { url: 'https://apply.workable.com/j/AB12CD' }),
+    opening('b', 'lever', { url: 'https://jobs.lever.co/quillbase/9f' }),
+  ]
+  expect(openingAt(list, 'https://apply.workable.com/j/AB12CD/')?.id).toBe('a')
+  expect(openingAt(list, 'https://jobs.lever.co/quillbase/9f/apply?lever-source=x')?.id).toBe('b')
+  expect(openingAt(list, 'https://jobs.lever.co/quillbase/9e')).toBeUndefined()
 })

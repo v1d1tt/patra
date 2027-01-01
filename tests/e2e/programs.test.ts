@@ -1,5 +1,6 @@
 import AxeBuilder from '@axe-core/playwright'
-import { expect, type Page, test } from '@playwright/test'
+import type { Page } from '@playwright/test'
+import { expect, test } from './fixtures.ts'
 
 /** The dates of the programs get old, so each test fixes the day. */
 async function openOn(page: Page, day: string, path = '/programs') {
@@ -7,28 +8,17 @@ async function openOn(page: Page, day: string, path = '/programs') {
   await page.goto(path)
 }
 
-/** No accessibility error, no script error, nothing wider than the screen. */
-async function expectSound(page: Page, errors: string[]) {
+/** No accessibility error, nothing wider than the screen. */
+async function expectSound(page: Page) {
   const { violations } = await new AxeBuilder({ page }).analyze()
   expect(violations.map(({ id, nodes }) => [id, nodes[0]?.html])).toEqual([])
-  expect(errors).toEqual([])
   const wider = await page.evaluate(
     () => document.documentElement.scrollWidth > document.documentElement.clientWidth,
   )
   expect(wider).toBe(false)
 }
 
-function watch(page: Page) {
-  const errors: string[] = []
-  page.on('console', message => {
-    if (message.type() === 'error') errors.push(message.text())
-  })
-  page.on('pageerror', error => errors.push(error.message))
-  return errors
-}
-
 test('a student sees the line that decides, and tracks a program', async ({ page }) => {
-  const errors = watch(page)
   await openOn(page, '2027-01-01', '/find')
   await page
     .getByRole('navigation', { name: 'Find' })
@@ -49,7 +39,7 @@ test('a student sees the line that decides, and tracks a program', async ({ page
   await expect(mats.getByText('LLMs may not be used')).toBeVisible()
   // The nearest closing date comes first.
   await expect(page.locator('.program h2').first()).toHaveText('MATS')
-  await expectSound(page, errors)
+  await expectSound(page)
 
   await mats.getByRole('button', { name: 'Track it' }).click()
   await mats.getByRole('link', { name: 'In your list' }).click()
@@ -79,13 +69,12 @@ test('after the last day, the page shows no old date as a coming one', async ({ 
 })
 
 test('each page of the guide opens, and its links inside the site work', async ({ page }) => {
-  const errors = watch(page)
   await page.goto('/guide')
   const paths = await page
     .locator('main h2 a')
     .evaluateAll(links => links.map(link => link.getAttribute('href') ?? ''))
   expect(paths).toHaveLength(9)
-  await expectSound(page, errors)
+  await expectSound(page)
   const inside = new Set<string>()
   for (const path of paths) {
     await page.goto(path)
@@ -95,7 +84,7 @@ test('each page of the guide opens, and its links inside the site work', async (
     for (const link of await page.locator('main a[href^="/"]').all()) {
       inside.add((await link.getAttribute('href')) ?? '')
     }
-    await expectSound(page, errors)
+    await expectSound(page)
   }
   for (const path of inside) {
     expect((await page.request.get(path)).status(), path).toBe(200)
@@ -103,10 +92,9 @@ test('each page of the guide opens, and its links inside the site work', async (
 })
 
 test('the page of programs has no accessibility error in each group', async ({ page }) => {
-  const errors = watch(page)
   await openOn(page, '2027-01-01')
   for (const name of [/Open now/, /Opens next/, /Any time/, /Look again/, /No dates/]) {
     await page.getByRole('radio', { name }).check()
-    await expectSound(page, errors)
+    await expectSound(page)
   }
 })
