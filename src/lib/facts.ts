@@ -78,6 +78,9 @@ const STUDENT_NOW = [
   String.raw`\b(internship|program(me)?|opportunity|position|role) is (open )?(only )?(for|to) (all )?([\w-]+ ){0,2}?students\b`,
   String.raw`\ba student or (a )?(recent )?graduate\b`,
   String.raw`\bcurrently in (college|university)\b`,
+  String.raw`\b(current |active )?enrol?lment in (a |an |your )?[^.]{0,40}?${LEVEL_WORD}`,
+  String.raw`\b(a |your )?degree in progress\b|\bpursuing a major\b`,
+  String.raw`^students? in the field of\b|^(freshers|graduates) (and|or|\/) students\b`,
   // 'Pursuing graduation' is how India says 'studying for a bachelor's degree'.
   String.raw`\bpursuing (your |their )?((post[- ]?)?graduation|(the )?final (semester|year))\b`,
   String.raw`\b(b\.?\s?tech|bca|mca)\b[^.]{0,30}?\byear\b[^.]{0,30}?\bapply\b`,
@@ -88,8 +91,13 @@ const NOT_NOW =
 const DONE_ONLY =
   /\b(recent )?graduates? only\b|\bonly (recent )?graduates\b|\b(must|should) have (completed|finished|graduated|obtained|earned)( (a|an|your|their|the))?( [\w'’.]+){0,2}? (degree|graduation|bachelor'?s?|b\.?\s?tech|b\.?e\b|studies)|\bnot (open to|for) (current )?students\b|\bstudents are not (eligible|considered)\b|\b(must|should) have already graduated\b|\bmust have graduated\b(?! from (high|secondary))/i
 
+/** A rate for undergraduates says that students work here. It does not open a PhD internship. */
+const STUDENT_RATE = /\b(rate|pay|salary|stipend|compensation)\b[^.]{0,60}?\bfor (an? )?undergrad/i
+
 const readStudent: Rule<true> = line =>
-  !NOT_NOW.test(line) && STUDENT_NOW.some(rule => rule.test(line)) ? true : undefined
+  !NOT_NOW.test(line) && [...STUDENT_NOW, STUDENT_RATE].some(rule => rule.test(line))
+    ? true
+    : undefined
 const readDone: Rule<false> = line => (DONE_ONLY.test(line) ? false : undefined)
 
 /** A line that admits students wins over none. Both together say nothing sure. */
@@ -293,7 +301,7 @@ const readExperience: Rule<number> = line => {
 // Only some colleges.
 
 const NAMED =
-  /\b(students?|candidates?|graduates?|degree|pursuing|studying|enrolled|b\.?\s?tech)\b[^.]{0,120}\b(from|at|of)\b[^.]{0,120}\b(tier[- ]?(1|one|2|two|I)\b|premier (engineering )?(institut\w+|colleges?))/i
+  /\b(students?|candidates?|graduates?|degree|pursuing|studying|enrolled|b\.?\s?tech)\b[^.]{0,120}\b(from|at|of)\b[^.]{0,120}\b(tier[- ]?(1|one|2|two|I)\b|(premier|leading|reputed|top) (engineering )?(institut\w+|colleges?|universit\w+))/i
 // Case matters: 'bits' is also a word. Each gap has a bound, so that a long line cannot stall.
 const FAMOUS =
   /\b([Ss]tudents?|[Cc]andidates?|[Gg]raduates?|[Dd]egree|[Pp]ursuing|[Ss]tudying|B\.?\s?[Tt]ech)\b[^.]{0,120}\b(from|at|of)\b[^.]{0,120}\b(IITs?|NITs?|IIITs?|BITS)\b/
@@ -331,6 +339,8 @@ const MUST_HAVE = [
   /\b(legal|have|has|hold|possess)\b[^.]{0,30}?\bright to work in\b|\b(work|employment) authori[sz]ation\b[^.]{0,30}\b(is )?(required|needed|mandatory)\b/i,
   /\bcitizen(s|ship)\b[^.]{0,60}\b(required|only)\b|\bmust be\b[^.]{0,30}\b(citizens?\b|u\.?\s?s\.? persons?\b)/i,
   /\bwork (permit|visa|authori[sz]ation)\b[^.]{0,30}\b(required|needed|mandatory)\b/i,
+  /\b(only|exclusively) (open )?(for|to) ([A-Z]\w+ ){1,2}(citizens|nationals|residents)\b/i,
+  /\blegally authori[sz]ed to (do|complete|take part in) an? (internship|placement)\b|\bqualify as an? u\.?\s?s\.? person\b/i,
 ]
 /** An export rule that also takes those who can get an approval asks for no permit. */
 const OPEN_WAY = /\beligible to obtain\b[^.]{0,60}\bauthori[sz]ations?\b/i
@@ -345,6 +355,8 @@ const VISA = `(visas?|work permits?|work authori[sz]ation|immigration)`
 const HELPS = [
   String.raw`\b(we|company)\b( (do|can|will|also|are able to|are happy to|are glad to|are pleased to|happily|gladly))* (sponsor|arrange|provide|offer|assist with|support|cover)s?\b[^.]{0,60}?\b${VISA}\b`,
   String.raw`\b(we|company)\b[^.]{0,80}?\b(and|can|will) sponsor (your |a )?(work )?visas?(['’]s)?\b`,
+  String.raw`\bwe(['’]re| are) (happy|glad|able|open|pleased) to sponsor (international|foreign|overseas) (candidates|students|applicants|interns)\b`,
+  String.raw`\b(visa )?sponsorship is (available|offered|provided) for this (position|role|internship)\b`,
   String.raw`\bwork with (successful )?(candidates|applicants|you) to (support|help with|assist with|obtain|arrange) (the |your |their )?visas?\b`,
   String.raw`\b${VISA}( and \w+)? (sponsorship|support|assistance)\b[^.]{0,80}?\b(available|offered|provided|included)\b`,
   String.raw`\b(requir\w+|need\w*) (a )?(visa )?sponsorship\b[^.]{0,30}?\b(welcome|encouraged)\b`,
@@ -401,7 +413,7 @@ const LATER_JOB =
   /\b(full[- ]time (offer|employment|employees?|hires?|conversion|job|opportunit\w+|roles? (after|upon))|(convert\w*|conversion|transition\w*|offer\w*|return)\b[^.]{0,30}full[- ]time|full[- ]time\b[^.]{0,30}\b(after|upon|following))\b/gi
 const timeOf = (kind: 'full' | 'part') =>
   [
-    String.raw`\b${kind}[- ]time\b[,\s]+(?:(?!(?:after|upon|following|post|once|engineers?|staff|team\w*|employees?|mentors?|colleagues?|developers?|hires?|with|and)\b)[\w-]+[,\s]+){0,3}?(internship|intern|co-?op)\b`,
+    String.raw`\b${kind}[- ]time\b[,\s]+(?:(?!(?:after|upon|following|post|once|engineers?|staff|team\w*|employees?|mentors?|colleagues?|developers?|hires?|with|and)\b)[\w-]+[,\s]+){0,3}?(internships?|intern|co-?op)\b`,
     String.raw`\b(internship|intern|co-?op)\b\s*[(,|:–-]?\s*(is )?(a )?${kind}[- ]time\b`,
     String.raw`^((job|employment|position|work|internship) ?type|type|commitment|schedule|employment|availability)\s*[:–-]?\s*${kind}[- ]time\b`,
     String.raw`\b\d{1,2} (months?|weeks?)\s*[(,]\s*${kind}[- ]time\b|^${kind}[- ]time\s*[,|(–-]\s*\d`,
@@ -416,7 +428,7 @@ const PART = timeOf('part')
 
 const EITHER = String.raw`(full([- ]time)? (or|\/) part[- ]time|part[- ]time (or|\/) full[- ]time)\b`
 const FULL_OR_PART = new RegExp(
-  String.raw`^(hours|commitment|((job|employment|position|internship) ?)?type|schedule|availability)\s*[:–-]\s*${EITHER}|\b(internships?|positions?|roles?) (is|are|can be) (either )?${EITHER}`,
+  String.raw`^(hours|commitment|((job|employment|position|internship) ?)?type|schedule|availability)\s*[:–-]\s*${EITHER}|\b(internships?|positions?|roles?) (is|are|can be) (either )?${EITHER}|\b${EITHER} internships?\b`,
   'i',
 )
 
@@ -488,13 +500,13 @@ function spanIn(line: string): Span | undefined {
 }
 
 const LENGTH_CONTEXT =
-  /\b(weeks? (we|you)(['’]ll| will)|intern\w*|duration|program\w*|commit\w*|engagement|placement|co-?op|contract|length|period|summer|available|availability|term|minimum|tenure|starting)\b/i
+  /\b(weeks? (we|you)(['’]ll| will)|intern\w*|duration|program\w*|commit\w*|engagement|placement|co-?op|contract|length|period|summer|available|availability|term|minimum|tenure|starting|assignment|consecutive)\b|\bover \d[^.]{0,20}you(['’]ll| will)\b/i
 // A line with '[' or 'e.g.' is often a template that nobody filled in.
 const OTHER_LENGTH =
   /\b(probation\w*|notice|every|within|past|last|ago|leave|vesting|parental|graduat\w*|after (\d|the first)|first \d+|months?( of)?( [\w-]+){0,3} experience|months? (or (more|longer) )?of( [\w-]+){0,5} experience)\b|\[|\be\.g\./i
 const COUNTED = String.raw`\b${N}(?:\s*\+|\s+or (?:more|longer))?\s*(?:(?:-|–|—|to|or|/)\s*${N}\s*\+?)?[- ]?`
-const WEEKS = new RegExp(`${COUNTED}weeks?\\b`, 'i')
-const MONTHS = new RegExp(`${COUNTED}months?\\b`, 'i')
+const WEEKS = new RegExp(`${COUNTED}(?:consecutive |full )?weeks?\\b`, 'i')
+const MONTHS = new RegExp(`${COUNTED}(?:consecutive |full )?months?\\b`, 'i')
 
 const readLength: Rule<Range> = line => {
   if (!LENGTH_CONTEXT.test(line) || OTHER_LENGTH.test(line)) return undefined

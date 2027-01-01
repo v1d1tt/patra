@@ -185,6 +185,8 @@ for (const { link, asks, answer, company } of boards) {
 
     // The Student can change the name, and the result shows the new one.
     await check(page, link)
+    // The answer fills the field too, so it must be there before the Student types.
+    await expect(page.locator('.found')).toBeVisible()
     await page.getByLabel('Company').fill('Quill and Base')
     await expect(page.locator('.found .quiet').first()).toHaveText('Quill and Base')
   })
