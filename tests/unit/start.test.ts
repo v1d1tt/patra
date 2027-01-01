@@ -69,7 +69,5 @@ test('the letter check says why the struck sentences do not work', () => {
   const found = check(LETTER, emptyProfile(today)).map(({ text }) => text)
   expect(found).toContain('Start with them, not with you.')
   expect(found).toContain("Cut 'innovative'. It is in every mass mail.")
-  expect(found).toContain(
-    'Sentence 3 could go to any company. Cut it, or make it about Quillbase.',
-  )
+  expect(found).toContain('Sentence 3 could go to any company. Cut it, or make it about Quillbase.')
 })

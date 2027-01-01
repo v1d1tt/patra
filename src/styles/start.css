@@ -99,7 +99,7 @@
   font-size: var(--text-say);
 }
 
-.shown > p {
+.decides .shown > p {
   margin-top: 1.5rem;
 }
 
@@ -120,7 +120,7 @@
   line-height: 1.42;
 }
 
-.words li {
+.posting .words li {
   margin-top: 0.5rem;
 }
 
@@ -188,7 +188,7 @@
   background: var(--ink);
 }
 
-.hang svg {
+.stroke .hang svg {
   display: block;
   width: var(--word);
   height: auto;
@@ -220,7 +220,7 @@
   font-family: var(--font-anek-deva);
 }
 
-.stage .say {
+.stroke .stage .say {
   max-width: 22em;
 }
 
@@ -273,14 +273,14 @@
 /* What Patra does not do */
 
 /* One column for the four claims, so that the four truths start on one line. */
-.never ul {
+.claims {
   display: grid;
   grid-template-columns: max-content minmax(0, 1fr);
   gap: 3rem var(--gap);
   margin-top: 3.5rem;
 }
 
-.never li {
+.never .claims > li {
   display: grid;
   grid-column: 1 / -1;
   grid-template-columns: subgrid;
@@ -305,7 +305,7 @@
   background: var(--mark);
 }
 
-.again .say {
+.again .question .say {
   font-size: var(--text-title);
 }
 
@@ -315,7 +315,7 @@
     gap: 0.25rem;
   }
 
-  .never ul {
+  .claims {
     grid-template-columns: minmax(0, 1fr);
     row-gap: 2.5rem;
   }
@@ -410,6 +410,8 @@
     .stroke {
       height: 150svh;
       view-timeline-name: --stroke;
+      /* The scroll padding of the page is for links to a heading, and moves no stroke. */
+      view-timeline-inset: 0;
     }
 
     .stage {
