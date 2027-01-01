@@ -1,6 +1,5 @@
-import { readFacts } from '../lib/facts.ts'
-import { workOf } from '../lib/work.ts'
 import type { Db } from './db.ts'
+import { type Row, readPostings } from './reader.ts'
 import type { RawPosting, Source } from './sources/source.ts'
 
 /** One step of a Refresh, for the page that waits. */
@@ -34,15 +33,7 @@ async function claim(db: Db, source: string): Promise<boolean> {
 }
 
 /** Save what the Source has now. Postings that it no longer has are marked as gone. */
-async function save(db: Db, source: string, postings: RawPosting[]): Promise<number> {
-  const rows = postings.flatMap(posting => {
-    const work = workOf(posting.title)
-    if (work.length === 0) return []
-    const { key, title, company, companyUrl, url, lines, place, pay, postedOn, closesOn } = posting
-    const facts = { ...readFacts(lines, place), ...(pay && { pay }) }
-    const id = `${source}:${key}`
-    return [{ id, title, company, companyUrl, url, work, lines, facts, postedOn, closesOn }]
-  })
+async function save(db: Db, source: string, rows: Row[]): Promise<number> {
   const [count] = await db.query<{ fresh: number }>(
     `with read as (
        select distinct on (id) * from jsonb_to_recordset($2::jsonb) as r(
@@ -80,7 +71,7 @@ async function readOne(db: Db, source: Source, tell: (step: Step) => void) {
     }
     // A Source with no internship at all has changed or is broken. Keep the old Openings.
     if (postings.length === 0) throw new Error('the source gave no postings')
-    const fresh = await save(db, source.id, postings)
+    const fresh = await save(db, source.id, readPostings(source.id, postings))
     tell({ source: source.id, state: 'done', open: postings.length, fresh })
   } catch (cause) {
     error = cause instanceof Error ? cause.message : String(cause)
