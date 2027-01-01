@@ -12,6 +12,7 @@
     "types": "astro check",
     "test": "vitest run",
     "e2e": "playwright test",
+    "check": "node scripts/check.ts",
     "migrate": "node scripts/migrate.ts"
   },
   "dependencies": {

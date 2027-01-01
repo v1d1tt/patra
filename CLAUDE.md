@@ -4,7 +4,7 @@
 - One branch and one PR for each slice (`slice/NN-name`, title "Slice NN: ..."), cut from `origin/main`.
 - Merge rights: granted by the owner on 2027-01-01 ("dont stop for my aproval for slcies you have my approval to finish the full prject ... move on to next slice if one is done"). Turn on auto-merge for each slice PR; it merges when the required check "Lint and test" passes.
 - Commits are under the owner's git identity only. No AI attribution lines in commits or PR text.
-- Before a push, run `npm run lint`, `npm run types`, `npm test`, and `npm run build && npm run e2e`.
+- Before a push, run `npm run check`. It runs all checks of CI and ends with an error when one fails.
 - There is one final build. Do not write 'version 1' or 'later'. A feature is in or out.
 
 ## Rules of the code

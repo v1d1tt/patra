@@ -22,11 +22,11 @@ LOCAL_DB_DIR=.data/postgres node dist/server/entry.mjs
 
 Open http://localhost:4321 and choose 'Look for new openings'. For development, use `npm run dev`.
 
-| Command                            | What it does                                          |
-| ---------------------------------- | ----------------------------------------------------- |
-| `npm test`                         | Unit tests, on a real Postgres inside Node            |
-| `npm run e2e`                      | Browser tests on a built site, with invented openings |
-| `npm run lint` and `npm run types` | Format, lint and types                                |
+| Command         | What it does                                                            |
+| --------------- | ----------------------------------------------------------------------- |
+| `npm test`      | Unit tests, on a real Postgres inside Node                              |
+| `npm run e2e`   | Browser tests on a built site, with invented openings                   |
+| `npm run check` | All checks of CI: format, lint, types, unit tests, build, browser tests |
 
 ## Sources
 
