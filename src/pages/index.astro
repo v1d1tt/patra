@@ -1,11 +1,124 @@
 ---
+/*
+  The start page tells one story while the visitor scrolls: one line decides, one stroke
+  leaves, one letter goes out. Only the stroke and the marker move (src/styles/start.css).
+*/
+import { Font } from 'astro:assets'
+import { Demo, Question } from '../client/start.tsx'
+import { PA, STEM, TRA, VIEW_BOX } from '../components/word.ts'
+import { POSTINGS, SENTENCES } from '../data/start.ts'
 import Page from '../layouts/Page.astro'
+import '../styles/start.css'
+
+const title = 'Patra: internships you can take, with the line that proves it'
+const description =
+  'Find tech internships that a student in India can take. Each one shows the exact line that lets you in or stops you. Then write the letter that gets an answer.'
+
+const about = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: 'Patra',
+  url: Astro.site,
+  description,
+  applicationCategory: 'BusinessApplication',
+  operatingSystem: 'Any',
+  isAccessibleForFree: true,
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' },
+})
+
+/** What Patra does not do, and what it does in its place. */
+const NOT = [
+  ['Ask you to sign up', 'Your data stays in your browser.'],
+  ['Apply for you', 'You send each letter yourself.'],
+  ['Read job sites all day', 'It reads public pages when you ask.'],
+  ['Cost money', 'It is free, and the code is public.'],
+]
+const SAY = { theirs: 'Marked.', anyone: 'Struck out.' }
+const MARK = { theirs: 'run take', anyone: 'run cannot' }
 ---
 
-<Page
-  title="Patra: internships you can take, with the line that proves it"
-  description="Find tech internships that a student in India can take. Each one shows the exact line that lets you in or stops you. Then write the letter that gets an answer."
->
-  <h1>Find the internships you can take. Then write the letter that gets an answer.</h1>
-  <p class="acts"><a class="button" href="/find">See openings</a></p>
+<Page title={title} description={description} start>
+  <Fragment slot="head">
+    <Font cssVariable="--font-anek-deva" />
+    <script type="application/ld+json" is:inline set:html={about} />
+  </Fragment>
+
+  <section class="hero">
+    <h1>Find the internships you can take. Then write the letter that gets an answer.</h1>
+    <Question client:load />
+  </section>
+
+  <section class="decides" aria-labelledby="decides">
+    <Demo postings={POSTINGS} client:load>
+      <h2 id="decides">One line decides.</h2>
+      <p>
+        A posting has about forty lines. One of them says if you may apply. Patra reads them all and
+        shows you that one.
+      </p>
+    </Demo>
+  </section>
+
+  <section class="stroke" aria-label="पात्र and पत्र">
+    <div class="stage">
+      <div class="hang was" aria-hidden="true">
+        <svg viewBox={VIEW_BOX}><path d={PA}></path><path class="tra" d={TRA}></path></svg>
+        <svg class="stem" viewBox={VIEW_BOX}><path d={STEM}></path></svg>
+      </div>
+      <p class="means was"><span lang="hi">पात्र</span>: the one who may.</p>
+      <div class="hang is" aria-hidden="true">
+        <svg viewBox={VIEW_BOX}><path d={PA}></path><path class="tra" d={TRA}></path></svg>
+      </div>
+      <p class="means is"><span lang="hi">पत्र</span>: a letter.</p>
+      <p class="say">
+        Take one stroke out of the word for the right person, and the word for a letter is left.
+      </p>
+    </div>
+  </section>
+
+  <section class="letter" aria-labelledby="letter">
+    <div class="told">
+      <h2 id="letter">Write what only they can get.</h2>
+      <p>
+        Companies get the same mail all day. Patra strikes out each sentence that could go to any
+        company, and marks what only this one can get.
+      </p>
+    </div>
+    <div class="mail">
+      {
+        SENTENCES.map(({ text, mark, reason }) => (
+          <div class="row">
+            <p>
+              <span class={MARK[mark as keyof typeof MARK]}>{text}</span>
+            </p>
+            {reason && (
+              <p class="why">
+                <span class="hidden">{SAY[mark as keyof typeof SAY]}</span> {reason}
+              </p>
+            )}
+          </div>
+        ))
+      }
+    </div>
+    <p class="go"><a href="/write">Write a letter</a></p>
+  </section>
+
+  <section class="never" aria-labelledby="never">
+    <h2 id="never">What Patra does not do.</h2>
+    <ul>
+      {
+        NOT.map(([claim, truth]) => (
+          <li>
+            <p class="claim">
+              <span class="run cannot">{claim}</span>
+            </p>
+            <p class="truth">{truth}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="again" aria-label="Show what you can take">
+    <Question client:load />
+  </section>
 </Page>

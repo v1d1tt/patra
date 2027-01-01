@@ -1,6 +1,7 @@
 ---
 import { Font } from 'astro:assets'
 import Logo from '../components/Logo.astro'
+import { PRIVATE_PAGES } from '../data/pages.ts'
 import '../styles/base.css'
 
 const SECTIONS = { find: 'Find', write: 'Write', track: 'Track', you: 'You', guide: 'Guide' }
@@ -9,9 +10,13 @@ interface Props {
   title: string
   description: string
   section?: keyof typeof SECTIONS
+  /** The start page: the logo is the large word, and each section takes the full width. */
+  start?: boolean
 }
-const { title, description, section } = Astro.props
-const address = new URL(Astro.url.pathname.replace(/(.)\/$/, '$1'), Astro.site)
+const { title, description, section, start } = Astro.props
+const path = Astro.url.pathname.replace(/(.)\/$/, '$1')
+const address = new URL(path, Astro.site)
+const picture = new URL('/og.png', Astro.site)
 ---
 
 <!doctype html>
@@ -22,14 +27,29 @@ const address = new URL(Astro.url.pathname.replace(/(.)\/$/, '$1'), Astro.site)
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={address} />
+    {PRIVATE_PAGES.includes(path) && <meta name="robots" content="noindex" />}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Patra" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={address} />
+    <meta property="og:image" content={picture} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Patra. Find the internships you can take." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={picture} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="theme-color" content="#ffffff" />
     <Font cssVariable="--font-anek" preload />
     <slot name="head" />
   </head>
   <body>
     <a class="skip" href="#main">Go to the content</a>
-    <header class="top">
+    <header class:list={['top', { 'top-start': start }]}>
       <a class="logo" href="/"><Logo /><span class="hidden">Patra, start page</span></a>
       <nav aria-label="Main">
         <ul class="menu">
@@ -45,7 +65,7 @@ const address = new URL(Astro.url.pathname.replace(/(.)\/$/, '$1'), Astro.site)
         </ul>
       </nav>
     </header>
-    <main id="main" class="page"><slot /></main>
+    <main id="main" class={start ? 'start' : 'page'}><slot /></main>
     <footer class="foot">
       <p>Patra reads public job pages when you ask, and not before.</p>
       <p><a href="https://github.com/v1d1tt/patra">Source code</a></p>
