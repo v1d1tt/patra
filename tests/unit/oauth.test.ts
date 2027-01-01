@@ -193,6 +193,14 @@ test('a code gives two tokens that are not stored anywhere on the way', async ()
     resource: RESOURCE,
   })
   expect(again.status).toBe(200)
+  const last = (await again.json()) as Record<string, string>
+  // An app may leave the resource out.
+  const without = await ask({
+    grant_type: 'refresh_token',
+    refresh_token: last.refresh_token ?? '',
+    client_id: CLIENT,
+  })
+  expect(without.status).toBe(200)
 })
 
 test.each([

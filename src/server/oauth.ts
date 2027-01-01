@@ -128,7 +128,9 @@ export async function token(db: Db, request: Request): Promise<Response> {
   if (grant !== 'authorization_code' && grant !== 'refresh_token') {
     return refuse('unsupported_grant_type', 'Use authorization_code or refresh_token.')
   }
-  if (value('resource') !== resourceOf(issuerOf(request))) {
+  // Each grant is for /mcp already, so an app may leave the resource out. Another one is refused.
+  const resource = resourceOf(issuerOf(request))
+  if ((form.get('resource') ?? resource) !== resource) {
     return refuse('invalid_target', 'The resource must be the address of /mcp on this server.')
   }
   try {

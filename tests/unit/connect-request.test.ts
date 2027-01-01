@@ -29,6 +29,8 @@ test('a complete request is read', () => {
     state: 'one two',
   })
   expect(read({ state: undefined })?.state).toBeNull()
+  // This server has one resource, so it is clear which one an app without it means.
+  expect(read({ resource: undefined })?.resource).toBe(good.resource)
 })
 
 test.each([
@@ -37,7 +39,7 @@ test.each([
   ['a plain challenge', { code_challenge_method: 'plain' }],
   ['no method', { code_challenge_method: undefined }],
   ['a short challenge', { code_challenge: 'a'.repeat(42) }],
-  ['no resource', { resource: undefined }],
+  ['an empty resource', { resource: '' }],
   ['another server', { resource: 'https://example.com/mcp' }],
   ['another path', { resource: `${ORIGIN}/mcp/` }],
   ['no client', { client_id: undefined }],

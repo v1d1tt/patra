@@ -21,7 +21,8 @@ export function readConnectRequest(search: string, origin: string): ConnectReque
     clientId: value('client_id'),
     redirectUri: value('redirect_uri'),
     challenge: value('code_challenge'),
-    resource: value('resource'),
+    // This server has one resource, so an app may leave it out.
+    resource: query.get('resource') ?? `${origin}/mcp`,
     state: query.get('state'),
   }
   const good =
