@@ -3,4 +3,7 @@
 What was built, how the code runs from file to file, why, and questions that an interviewer can ask.
 
 - [01 Skeleton](01-skeleton.md)
+- [02 Reader](02-reader.md)
+- [03 Sources](03-sources.md)
 - [05 Write](05-write.md)
+- [06 Programs and Guide](06-programs-and-guide.md)

@@ -8,7 +8,7 @@ Patra has two meanings in Hindi, one stroke apart: पात्र (eligible) an
 
 ## Status
 
-The first slice works: ask for openings, see the line that decides, and keep the ones you act on. The plan and the next slices are in [docs/PRD.md](docs/PRD.md).
+You can ask for openings, see the line that decides, write a first message, and keep the ones you act on. The plan is in [docs/PRD.md](docs/PRD.md).
 
 ## Run it
 
@@ -30,4 +30,4 @@ Open http://localhost:4321 and choose 'Look for new openings'. For development, 
 
 ## Sources
 
-Openings come from the public API of [Himalayas](https://himalayas.app). All sites that we checked, and why we use them or not, are in [docs/sources.md](docs/sources.md).
+Openings come from [Himalayas](https://himalayas.app), from the job boards of companies on Ashby, Greenhouse, Lever and Workable, and from four open lists on GitHub. All sites that we checked, and why we use them or not, are in [docs/sources.md](docs/sources.md).

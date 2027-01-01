@@ -69,10 +69,23 @@ export interface Opening {
   facts: Facts
 }
 
+/** An Opening as the Shared List gives it. */
+export interface ListedOpening extends Opening {
+  /** Patra read the full text. When false, it has only the title and the place. */
+  read: boolean
+}
+
+/** The license of a Source that asks for credit. */
+export interface License {
+  name: string
+  url: string
+}
+
 export interface SourceState {
   id: string
   name: string
   home: string
+  license?: License
   /** The time of the last good read. */
   readAt: string | null
   /** The earliest time of the next read. */
@@ -84,5 +97,5 @@ export interface SourceState {
 /** What GET /api/openings returns. It is the same for every visitor. */
 export interface SharedList {
   sources: SourceState[]
-  openings: Opening[]
+  openings: ListedOpening[]
 }
