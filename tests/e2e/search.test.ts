@@ -287,10 +287,14 @@ test('Stop ends the run at TinyFish too', async ({ page }) => {
       ),
     }),
   )
+  // The first stop does not arrive. The page must say so, and must not act as if it did.
+  let stops = 0
   await page.route(`${RUN}/cancel`, route =>
-    route.fulfill({
-      json: { run_id: 'run-1', status: 'CANCELLED', cancelled_at: 't', message: null },
-    }),
+    stops++ === 0
+      ? route.fulfill({ status: 500, json: {} })
+      : route.fulfill({
+          json: { run_id: 'run-1', status: 'CANCELLED', cancelled_at: 't', message: null },
+        }),
   )
   await page.route(RUN, route =>
     route.fulfill({ json: { run_id: 'run-1', status: 'CANCELLED', num_of_steps: 2 } }),
@@ -301,10 +305,12 @@ test('Stop ends the run at TinyFish too', async ({ page }) => {
   await expect(page.getByText('Open the careers page')).toBeVisible()
   await expect(page.getByRole('button', { name: /Spend at most/ })).toHaveCount(0)
   await page.getByRole('button', { name: 'Stop' }).click()
+  await expect(page.getByText('TinyFish did not take the stop.')).toBeVisible()
+  await page.getByRole('button', { name: 'Stop' }).click()
 
   await expect(page.getByText('You stopped the run.')).toContainText('that is $0.032.')
   const cancels = asked.filter(({ url, method }) => url.endsWith('/cancel') && method === 'POST')
-  expect(cancels.map(({ url }) => url)).toEqual([`${RUN}/cancel`])
+  expect(cancels.map(({ url }) => url)).toEqual([`${RUN}/cancel`, `${RUN}/cancel`])
   expect(cancels[0]?.headers['x-api-key']).toBe(KEY)
 })
 
