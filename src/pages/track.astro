@@ -1,0 +1,13 @@
+---
+import Track from '../client/track.tsx'
+import Page from '../layouts/Page.astro'
+---
+
+<Page
+  section="track"
+  title="Your applications | Patra"
+  description="Keep each application, its state and its dates in your own browser."
+>
+  <h1>Your applications</h1>
+  <Track client:only="preact" />
+</Page>

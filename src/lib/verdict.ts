@@ -1,0 +1,128 @@
+import type { Degree, Facts, Range } from './opening.ts'
+import { breakMonths, type Profile } from './profile.ts'
+
+/** take: a line proves it. ask: nothing stops you, but something is not said. */
+export type Answer = 'take' | 'ask' | 'cannot'
+
+export const ANSWERS: Record<Answer, string> = {
+  take: 'You can take it',
+  ask: 'Ask first',
+  cannot: 'You cannot take it',
+}
+
+export interface Reason {
+  /** One short sentence for the Student. For 'ask' it says what to ask. */
+  text: string
+  /** The Proof Line, when the Posting has one. */
+  line: string | null
+}
+
+export interface Verdict {
+  answer: Answer
+  /** The first one is the most important one. */
+  reasons: [Reason, ...Reason[]]
+}
+
+const FULL_TIME = 35
+const LEVEL: Record<Degree, number> = { bachelor: 1, master: 2, phd: 3 }
+const DEGREE_NAME: Record<Degree, string> = {
+  bachelor: "bachelor's",
+  master: "master's",
+  phd: 'PhD',
+}
+
+/** The study year (1 = first) of a four-year degree at a date. Classes start in August. */
+export function studyYear(graduates: number, on: Date): number {
+  const endsIn = on.getMonth() >= 7 ? on.getFullYear() + 1 : on.getFullYear()
+  return 4 - (graduates - endsIn)
+}
+
+const holds = ([from, to]: Range, n: number) => n >= from && n <= to
+const monthName = (month: string) =>
+  new Date(`${month}-01T00:00:00Z`).toLocaleString('en', { month: 'long', timeZone: 'UTC' })
+
+/** What stops the Student for certain. */
+function blockers(facts: Facts, profile: Profile, today: Date): Reason[] {
+  const { place, permit, degree, students, experience, batch, year } = facts
+  const { graduates, home, breakPlace } = profile
+  const found: Reason[] = []
+  const stop = (text: string, line: string) => found.push({ text, line })
+
+  if (place) {
+    const { mode, countries } = place.value
+    const abroad = countries.length > 0 && !countries.includes(home)
+    if (mode === 'remote' && abroad) stop(`It is not open to ${home}.`, place.line)
+    if (mode !== 'remote' && breakPlace === 'remote') {
+      stop('It is not remote, and you want remote work only.', place.line)
+    }
+    if (mode !== 'remote' && abroad && breakPlace === 'home') {
+      stop(`It is not in ${home}, and you want to stay there.`, place.line)
+    }
+    if (mode !== 'remote' && abroad && permit?.value === 'needed') {
+      stop('You must already have the right to work there.', permit.line)
+    }
+  }
+  if (degree && LEVEL[degree.value] > LEVEL[profile.degree]) {
+    stop(`It is for ${DEGREE_NAME[degree.value]} students.`, degree.line)
+  }
+  if (students?.value === false) stop('It asks for a finished degree.', students.line)
+  if (experience && experience.value >= 2) {
+    stop(`It asks for ${experience.value} years of work.`, experience.line)
+  }
+  if (graduates !== null) {
+    if (batch && !holds(batch.value, graduates)) {
+      stop(`It is not for the ${graduates} batch.`, batch.line)
+    }
+    if (year && profile.degree === 'bachelor' && !holds(year.value, studyYear(graduates, today))) {
+      stop('It is not for your year of study.', year.line)
+    }
+  }
+  return found
+}
+
+/** What the Posting leaves open for this Student. */
+function questions(facts: Facts, profile: Profile): Reason[] {
+  const { place, permit, students, experience, batch, year, college, hours, months, starts } = facts
+  const { graduates, home, termHours, breakFrom, breakTo } = profile
+  const found: Reason[] = []
+  const ask = (text: string, line: string | null) => found.push({ text, line })
+
+  const who = batch ?? year ?? students
+  if (!who) ask('Ask if a student in your year may apply. It does not say.', null)
+  else if (graduates === null && (batch || year)) {
+    ask('Add the year you graduate to check this line.', who.line)
+  }
+  if (college) ask('It names certain colleges or courses. Ask if yours counts.', college.line)
+  if (experience?.value === 1) ask('Ask if your own projects count as experience.', experience.line)
+
+  if (!place) ask('Ask where the work is. It does not say.', null)
+  const away = place !== undefined && place.value.mode !== 'remote'
+  if (away && place.value.countries.length > 0 && !place.value.countries.includes(home)) {
+    if (permit?.value !== 'helped') ask('Ask who arranges the work permit.', place.line)
+  }
+
+  const fullTime = hours !== undefined && hours.value[0] >= FULL_TIME
+  const free = breakMonths(profile)
+  if ((fullTime || away) && months && months.value[0] > free) {
+    ask(`Ask if ${free} months is enough. Your break is not longer.`, months.line)
+  } else if (fullTime && !(starts && starts.value >= breakFrom && starts.value <= breakTo)) {
+    ask(`It is full time. Ask if you can start in ${monthName(breakFrom)}.`, hours.line)
+  }
+  if (hours && !fullTime && hours.value[0] > termHours) {
+    ask(`Ask if ${termHours} hours a week is enough.`, hours.line)
+  }
+  return found
+}
+
+/** The Verdict for one Student and one Opening. Plain rules: the same input gives the same answer. */
+export function judge(facts: Facts, profile: Profile, today = new Date()): Verdict {
+  const [stopped, ...moreStops] = blockers(facts, profile, today)
+  if (stopped) return { answer: 'cannot', reasons: [stopped, ...moreStops] }
+  const [open, ...moreOpen] = questions(facts, profile)
+  if (open) return { answer: 'ask', reasons: [open, ...moreOpen] }
+  const letsIn = facts.batch ?? facts.year ?? facts.students
+  return {
+    answer: 'take',
+    reasons: [{ text: 'This line lets you in.', line: letsIn?.line ?? null }],
+  }
+}

@@ -1,0 +1,108 @@
+import { beforeEach, expect, test, vi } from 'vitest'
+import { type Db, openLocal } from '../../src/server/db.ts'
+import { sharedList } from '../../src/server/openings.ts'
+import { refresh, type Step } from '../../src/server/refresh.ts'
+import type { RawPosting, Source } from '../../src/server/sources/source.ts'
+
+let db: Db
+beforeEach(async () => {
+  db = await openLocal('memory://')
+})
+
+const posting = (key: string, more: Partial<RawPosting> = {}): RawPosting => ({
+  key,
+  title: 'Software Engineering Intern',
+  company: 'Example Labs',
+  companyUrl: null,
+  url: `https://example.com/${key}`,
+  lines: ['You are currently enrolled in a degree.'],
+  postedOn: '2026-12-20',
+  closesOn: null,
+  ...more,
+})
+const source = (read: () => RawPosting[]): Source => ({
+  id: 'example',
+  name: 'Example',
+  home: 'https://example.com',
+  async *read() {
+    yield read()
+  },
+})
+async function run(...sources: Source[]) {
+  const steps: Step[] = []
+  await refresh(db, sources, step => steps.push(step))
+  return steps.at(-1)
+}
+const later = (interval: string) =>
+  db.query(`update refreshes set tried_at = tried_at - $1::interval`, [interval])
+const ids = async (...sources: Source[]) =>
+  (await sharedList(db, sources)).openings.map(({ id }) => id)
+
+test('a refresh saves the tech openings with their facts', async () => {
+  const one = source(() => [posting('a'), posting('b', { title: 'Sales Intern' })])
+  expect(await run(one)).toEqual({ source: 'example', state: 'done', open: 2, fresh: 1 })
+  const { openings, sources } = await sharedList(db, [one])
+  expect(openings).toMatchObject([
+    { id: 'example:a', work: ['software'], facts: { students: { value: true } } },
+  ])
+  expect(openings[0]).not.toHaveProperty('lines')
+  expect(sources[0]?.readAt).toMatch(/^20\d\d-.*Z$/)
+})
+
+test('the source rests for four hours, and only one caller reads it', async () => {
+  const read = vi.fn(() => [posting('a')])
+  const one = source(read)
+  await Promise.all([run(one), run(one), run(one)])
+  expect(read).toHaveBeenCalledTimes(1)
+  await later('3 hours 59 minutes')
+  expect(await run(one)).toEqual({ source: 'example', state: 'rests' })
+  await later('2 minutes')
+  expect(await run(one)).toMatchObject({ state: 'done', fresh: 0 })
+})
+
+test('an opening that the source no longer has leaves the list', async () => {
+  let now = [posting('a'), posting('b')]
+  const one = source(() => now)
+  await run(one)
+  now = [posting('b')]
+  await later('5 hours')
+  await run(one)
+  expect(await ids(one)).toEqual(['example:b'])
+  now = [posting('a'), posting('b')]
+  await later('5 hours')
+  await run(one)
+  expect(await ids(one)).toEqual(['example:a', 'example:b'])
+})
+
+test('a broken or empty read keeps the old openings and allows a new try after 10 minutes', async () => {
+  vi.spyOn(console, 'error').mockImplementation(() => {})
+  let now: () => RawPosting[] = () => [posting('a')]
+  const one = source(() => now())
+  await run(one)
+  await later('5 hours')
+  now = () => []
+  expect(await run(one)).toEqual({ source: 'example', state: 'failed' })
+  expect(await ids(one)).toEqual(['example:a'])
+  expect(await run(one)).toEqual({ source: 'example', state: 'rests' })
+  now = () => {
+    throw new Error('down')
+  }
+  await later('11 minutes')
+  expect(await run(one)).toEqual({ source: 'example', state: 'failed' })
+})
+
+test('one broken source does not stop another one', async () => {
+  vi.spyOn(console, 'error').mockImplementation(() => {})
+  const bad = { ...source(() => []), id: 'bad' }
+  const good = source(() => [posting('a')])
+  await run(bad, good)
+  expect(await ids(bad, good)).toEqual(['example:a'])
+})
+
+test('closed openings and openings that nobody checked for a month are not shown', async () => {
+  const one = source(() => [posting('a', { closesOn: '2020-01-01' }), posting('b')])
+  await run(one)
+  expect(await ids(one)).toEqual(['example:b'])
+  await db.query(`update postings set last_seen = now() - interval '31 days'`)
+  expect(await ids(one)).toEqual([])
+})

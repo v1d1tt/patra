@@ -1,0 +1,54 @@
+---
+import { Font } from 'astro:assets'
+import Logo from '../components/Logo.astro'
+import '../styles/base.css'
+
+const SECTIONS = { find: 'Find', write: 'Write', track: 'Track', you: 'You', guide: 'Guide' }
+
+interface Props {
+  title: string
+  description: string
+  section?: keyof typeof SECTIONS
+}
+const { title, description, section } = Astro.props
+const address = new URL(Astro.url.pathname.replace(/(.)\/$/, '$1'), Astro.site)
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={address} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#ffffff" />
+    <Font cssVariable="--font-anek" preload />
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Go to the content</a>
+    <header class="top">
+      <a class="logo" href="/"><Logo /><span class="hidden">Patra, start page</span></a>
+      <nav aria-label="Main">
+        <ul class="menu">
+          {
+            Object.entries(SECTIONS).map(([id, name]) => (
+              <li>
+                <a href={`/${id}`} aria-current={id === section ? 'page' : undefined}>
+                  {name}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+    </header>
+    <main id="main" class="page"><slot /></main>
+    <footer class="foot">
+      <p>Patra reads public job pages when you ask, and not before.</p>
+      <p><a href="https://github.com/v1d1tt/patra">Source code</a></p>
+    </footer>
+  </body>
+</html>
