@@ -10,7 +10,7 @@ Your own Claude or ChatGPT can use Patra for you. It finds openings with the lin
 
 The address that you add is the same for all:
 
-    https://getpatra.vercel.app/mcp
+`https://getpatra.vercel.app/mcp`
 
 ## Claude
 
@@ -35,7 +35,7 @@ Your plan or your workspace can block this. OpenAI's page says more.
 
 Run this command, then run `/mcp`, choose 'patra' and sign in. [Claude Code's steps](https://code.claude.com/docs/en/mcp), read 1 January 2027.
 
-    claude mcp add --transport http patra https://getpatra.vercel.app/mcp
+`claude mcp add --transport http patra https://getpatra.vercel.app/mcp`
 
 ## The Patra page that asks
 

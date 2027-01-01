@@ -78,7 +78,7 @@ export function Connections() {
         Your own Claude or ChatGPT can find openings, track them and save draft letters with your
         data. Add this address there as a connector. <a href="/guide/assistant">See the steps</a>.
       </p>
-      <p class="code">
+      <p class="address">
         <code>{address}</code>
       </p>
       <button type="button" class="act" onClick={copyAddress}>
@@ -91,10 +91,12 @@ export function Connections() {
           <ul class="proofs">
             {list.map(one => (
               <li key={one.id}>
-                <strong>{one.name}</strong> <span class="quiet">{one.host}</span>{' '}
-                <span class="quiet">
+                <p>
+                  <strong>{one.name}</strong> <span class="quiet">{one.host}</span>
+                </p>
+                <p class="quiet">
                   Connected on {dayName(dayOf(new Date(one.madeOn)))}. Last used {ago(one.usedAt)}.
-                </span>{' '}
+                </p>
                 <button
                   type="button"
                   class="act"

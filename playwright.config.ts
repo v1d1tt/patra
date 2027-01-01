@@ -26,6 +26,8 @@ export default defineConfig({
         PORT: String(port),
         LOCAL_DB_DIR: 'memory://',
         FAKE_SOURCES: `http://localhost:${fakePort}`,
+        // The host that stands in for claude.ai and chatgpt.com.
+        FAKE_CLIENTS: `http://localhost:${fakePort}`,
       },
     },
   ],
