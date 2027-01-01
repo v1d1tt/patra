@@ -18,7 +18,11 @@ const GONE = 'The company no longer offers this opening.'
 async function fromBoard(job: BoardJob, names: BoardNames, paste: string): Promise<Reading> {
   const { address, posting } = askBoard(job, names)
   try {
-    const response = await fetch(address, { credentials: 'omit', referrerPolicy: 'no-referrer' })
+    const response = await fetch(address, {
+      credentials: 'omit',
+      referrerPolicy: 'no-referrer',
+      signal: AbortSignal.timeout(20_000),
+    })
     if (response.status === 404) return { sorry: GONE }
     if (!response.ok) throw new Error(`${response.status}`)
     const found = posting(await response.json())

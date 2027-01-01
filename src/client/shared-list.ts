@@ -27,7 +27,9 @@ function waitForOthers() {
 export async function loadList(after?: number) {
   try {
     // The number makes a new address, so the answer is not one from before the Refresh.
-    const response = await fetch(after ? `/api/openings?after=${after}` : '/api/openings')
+    const response = await fetch(after ? `/api/openings?after=${after}` : '/api/openings', {
+      signal: AbortSignal.timeout(20_000),
+    })
     if (!response.ok) throw new Error(`${response.status}`)
     const now: SharedList = await response.json()
     list.value = { is: 'ready', now }
@@ -58,7 +60,11 @@ export async function lookAgain() {
   const had = new Set(before.map(({ id }) => id))
   look.value = { is: 'looking', steps: seen }
   try {
-    const response = await fetch('/api/refresh', { method: 'POST' })
+    const response = await fetch('/api/refresh', {
+      method: 'POST',
+      // The server ends a read after 120 seconds.
+      signal: AbortSignal.timeout(130_000),
+    })
     if (!response.ok || !response.body) throw new Error(`${response.status}`)
     for await (const step of steps(response.body)) {
       seen = { ...seen, [step.source]: step }
@@ -69,5 +75,7 @@ export async function lookAgain() {
     waitForOthers()
   } catch {
     look.value = { is: 'failed' }
+    // The server can go on without this page, and it keeps each Source that it read.
+    await loadList(Date.now())
   }
 }

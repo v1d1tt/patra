@@ -28,7 +28,11 @@ export function LetterEditor({ letter }: { letter: Letter }) {
   }, [letter.opening])
   const opening = openingOf(letter)
   const question = questionOf(opening, profile)
-  const save = (part: Partial<Letter>) => saveLetter({ ...letter, ...part })
+  // A list can load before a save, so the Letter is the one of that moment.
+  const save = (part: Partial<Letter>) => {
+    const now = vault.value.letters.find(({ id }) => id === letter.id) ?? letter
+    saveLetter({ ...now, ...part })
+  }
 
   const use = async (hook: Hook) => {
     const isNew = letter.text === ''
@@ -274,20 +278,19 @@ function Findings({ findings, company }: { findings: Finding[]; company: string 
 
 /** Copy a text, and say that it is done. */
 function Copy({ text, children }: { text: () => string; children: string }) {
-  const [state, set] = useState<'idle' | 'done' | 'failed'>('idle')
+  const [last, set] = useState({ text: '', done: false })
+  const now = text()
+  const copyIt = () =>
+    navigator.clipboard.writeText(now).then(
+      () => set({ text: now, done: true }),
+      () => set({ text: now, done: false }),
+    )
+  // A text that changed after the copy is not copied.
+  const said =
+    last.text !== now || !now ? children : last.done ? 'Copied' : 'Your browser did not copy it'
   return (
-    <button
-      type="button"
-      class="button"
-      aria-live="polite"
-      onClick={() =>
-        navigator.clipboard.writeText(text()).then(
-          () => set('done'),
-          () => set('failed'),
-        )
-      }
-    >
-      {state === 'done' ? 'Copied' : state === 'failed' ? 'Your browser did not copy it' : children}
+    <button type="button" class="button" aria-live="polite" onClick={copyIt}>
+      {said}
     </button>
   )
 }
@@ -316,7 +319,17 @@ function AskAssistant({ pack }: { pack: () => string }) {
 function Send({ letter, onSave }: Pick<TextProps, 'letter' | 'onSave'>) {
   const { kind, subject, text, to, company, sentOn, site, opening, hook } = letter
   const mail = `mailto:?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text.replaceAll('\n', '\r\n'))}`
+  const url = opening ?? site ?? `https://www.google.com/search?q=${encodeURIComponent(company)}`
+  const known = tracked(url)
   if (sentOn) {
+    const notSent = () => {
+      onSave({ sentOn: null })
+      // The list goes back too, but only when nothing happened there since that day.
+      const step = toolStep('applied', 0, null, sentOn)
+      if (known?.state === 'applied' && known.next?.on === step?.on && known.followUps === 0) {
+        changeApplication(known.id, afterState(known, 'saved', dayOf(new Date())))
+      }
+    }
     return (
       <section class="part stack">
         <h2>Sent on {dayName(sentOn)}</h2>
@@ -332,7 +345,7 @@ function Send({ letter, onSave }: Pick<TextProps, 'letter' | 'onSave'>) {
           >
             Write again with a new Hook
           </button>
-          <button type="button" class="act" onClick={() => onSave({ sentOn: null })}>
+          <button type="button" class="act" onClick={notSent}>
             I did not send it
           </button>
         </div>
@@ -342,8 +355,6 @@ function Send({ letter, onSave }: Pick<TextProps, 'letter' | 'onSave'>) {
   const sent = () => {
     const today = dayOf(new Date())
     onSave({ sentOn: today })
-    const url = opening ?? site ?? `https://www.google.com/search?q=${encodeURIComponent(company)}`
-    const known = tracked(url)
     // Something that waits in the list as 'To do' is now sent.
     if (known?.state === 'saved') changeApplication(known.id, afterState(known, 'applied', today))
     track({

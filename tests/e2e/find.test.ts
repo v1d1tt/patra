@@ -176,6 +176,24 @@ test('a visitor who comes during a read gets the new list without a reload', asy
   await expect(page.locator('.opening').first()).toBeVisible()
 })
 
+test('a read that breaks off still shows what the server saved', async ({ page, errors }) => {
+  errors.expect(/ERR_FAILED/)
+  const source = { id: 'a', name: 'A', home: 'https://a.example', license: null, nextAt: null }
+  const empty = { openings: [], sources: [{ ...source, readAt: null, reading: false }] }
+  const read = {
+    openings: [],
+    sources: [{ ...source, readAt: new Date().toISOString(), reading: false }],
+  }
+  await page.route('/api/openings', route => route.fulfill({ json: empty }))
+  await page.route('/api/openings?after=*', route => route.fulfill({ json: read }))
+  await page.route('/api/refresh', route => route.abort())
+  await page.goto('/find')
+  await expect(page.getByText('Not read yet.').first()).toBeVisible()
+  await page.getByRole('button', { name: 'Look for new openings' }).click()
+  await expect(page.getByText('The read stopped. Try again in a minute.')).toBeVisible()
+  await expect(page.getByText(/0 openings from 1 sources\. Read /)).toBeVisible()
+})
+
 test('the page says so when the list does not load', async ({ page, errors }) => {
   errors.expect(/500 \(Internal Server Error\) \S+\/api\/openings/)
   await page.route('/api/openings', route => route.fulfill({ status: 500 }))

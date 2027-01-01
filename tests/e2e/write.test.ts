@@ -107,6 +107,10 @@ test('a student finds a hook, writes, sees what is generic, and sends', async ({
   await page.getByRole('button', { name: 'Copy the text' }).click()
   await expect(page.getByRole('button', { name: 'Copied' })).toBeVisible()
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(letter)
+  // A changed text is not the copied one.
+  await text.fill(`${letter}\n\nP.S. One more line.`)
+  await expect(page.getByRole('button', { name: 'Copied' })).toHaveCount(0)
+  await text.fill(letter)
   const mail = await page
     .getByRole('link', { name: 'Open it in your mail app' })
     .getAttribute('href')
@@ -114,6 +118,18 @@ test('a student finds a hook, writes, sees what is generic, and sends', async ({
 
   await page.getByRole('button', { name: 'I sent it' }).click()
   await expect(page.getByRole('heading', { name: /^Sent on/ })).toBeVisible()
+  // A wrong press goes back in the list too.
+  const states = () =>
+    page.evaluate(() =>
+      JSON.parse(localStorage.getItem('patra.vault') ?? '').applications.map(
+        ({ state }: { state: string }) => state,
+      ),
+    )
+  expect(await states()).toEqual(['applied'])
+  await page.getByRole('button', { name: 'I did not send it' }).click()
+  expect(await states()).toEqual(['saved'])
+  await page.getByRole('button', { name: 'I sent it' }).click()
+  expect(await states()).toEqual(['applied'])
   await page.goto('/track')
   await expect(page.getByText('Quillbase').first()).toBeVisible()
   await page.goto('/write')

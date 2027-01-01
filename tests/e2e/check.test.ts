@@ -69,6 +69,19 @@ test('a pasted posting shows its lines, the Verdict and the signs of a trap', as
   await expect(found.getByText('You cannot take it.')).toBeVisible()
 })
 
+test('the short answer changes with the year of the student and with the company', async ({
+  page,
+}) => {
+  await page.goto('/check')
+  await page.getByLabel('Year you graduate').selectOption(graduates)
+  await check(page, trap)
+  await expect(page.getByText('Checked. 3 signs of a trap. You can take it.')).toBeVisible()
+  await page.getByLabel('Year you graduate').selectOption(String(Number(graduates) + 1))
+  await expect(page.getByText('Checked. 3 signs of a trap. You cannot take it.')).toBeVisible()
+  await page.getByLabel('Company').fill('Quillbase')
+  await expect(page.getByText('Checked. 2 signs of a trap. You cannot take it.')).toBeVisible()
+})
+
 test('an honest posting has no sign, and can go to Track and to Write', async ({ page }) => {
   await page.goto('/check')
   await check(page, honest)
