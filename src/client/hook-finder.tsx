@@ -1,6 +1,7 @@
 import { useState } from 'preact/hooks'
 import YOUNG from '../data/companies.json'
 import { type Found, HOOKS, type Hook, type HookKind } from '../lib/hook.ts'
+import { MOST } from '../lib/vault.ts'
 import { Pick } from './profile-line.tsx'
 import { askGitHub, askHackerNews } from './public-sites.ts'
 import { dayName } from './words.ts'
@@ -51,7 +52,15 @@ export function HookFinder({ company, site, now, onUse }: Props) {
           </label>
           <label class="field">
             <span>The link that shows it</span>
-            <input name="url" type="url" required placeholder="https://" defaultValue={now?.url} />
+            <input
+              name="url"
+              type="url"
+              required
+              pattern="https?://.+"
+              maxLength={MOST.url}
+              placeholder="https://"
+              defaultValue={now?.url}
+            />
           </label>
           <button type="submit" class="button">
             Use this Hook

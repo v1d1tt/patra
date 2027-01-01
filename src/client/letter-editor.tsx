@@ -5,6 +5,7 @@ import { draftPack } from '../lib/draft-pack.ts'
 import { HOOKS, type Hook } from '../lib/hook.ts'
 import { KINDS, marked, type Sentence, swapped } from '../lib/letter.ts'
 import { check, type Finding } from '../lib/letter-check.ts'
+import { afterState, dayOf, toolStep } from '../lib/next-step.ts'
 import type { ListedOpening } from '../lib/opening.ts'
 import { starter } from '../lib/starter.ts'
 import type { Letter } from '../lib/vault.ts'
@@ -13,11 +14,8 @@ import { HookFinder } from './hook-finder.tsx'
 import { startLetter } from './letters.ts'
 import { Pick } from './profile-line.tsx'
 import { list, loadList } from './shared-list.ts'
-import { saveLetter, track, vault } from './vault.ts'
+import { changeApplication, saveLetter, track, tracked, vault } from './vault.ts'
 import { dayName } from './words.ts'
-
-const DAY = 24 * 60 * 60 * 1000
-const dayAfter = (days: number) => new Date(Date.now() + days * DAY).toISOString().slice(0, 10)
 
 /** The Opening that the Letter is about, when the Shared List is on this page. */
 const openingOf = ({ opening }: Letter) =>
@@ -353,14 +351,19 @@ function Send({ letter, onSave }: Pick<TextProps, 'letter' | 'onSave'>) {
     )
   }
   const sent = () => {
-    onSave({ sentOn: dayAfter(0) })
+    const today = dayOf(new Date())
+    onSave({ sentOn: today })
+    const url = opening ?? site ?? `https://www.google.com/search?q=${encodeURIComponent(company)}`
+    const known = tracked(url)
+    // Something that waits in the list as 'To do' is now sent.
+    if (known?.state === 'saved') changeApplication(known.id, afterState(known, 'applied', today))
     track({
       kind: opening ? 'internship' : 'company',
       title: `${KINDS[kind].name}: ${hook?.fact ?? ''}`,
       company,
-      url: opening ?? site ?? `https://www.google.com/search?q=${encodeURIComponent(company)}`,
+      url,
       state: 'applied',
-      next: { on: dayAfter(6), what: 'Write again' },
+      next: toolStep('applied', 0, null, today),
     })
   }
   return (

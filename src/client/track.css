@@ -1,0 +1,56 @@
+.track {
+  max-width: 44rem;
+  margin-top: 2rem;
+  overflow-wrap: anywhere;
+}
+
+.track > * + * {
+  margin-top: var(--gap);
+}
+
+.due > li {
+  padding-top: 1.5rem;
+}
+
+.due .what {
+  font-size: var(--text-proof);
+  font-weight: 560;
+}
+
+.track .step,
+.track .notes,
+.track .items .acts {
+  margin-top: 0.6rem;
+}
+
+.track .notes textarea {
+  min-height: 3.5rem;
+}
+
+.track summary {
+  font-size: 1.5rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+/* The result of a change stays in view, wherever the Student is on the page. */
+.said {
+  position: sticky;
+  bottom: 0;
+  padding: 0.75rem 0 0.5rem;
+  border-top: 3px solid var(--ink);
+  background: var(--paper);
+  font-weight: 600;
+}
+
+.said:empty {
+  padding: 0;
+  border: 0;
+}
+
+@media (max-width: 46rem) {
+  /* On top of the menu, which is fixed at the bottom. */
+  .said {
+    bottom: calc(3.5rem + env(safe-area-inset-bottom));
+  }
+}

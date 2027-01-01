@@ -11,6 +11,7 @@ const MONTHS = Array.from({ length: 18 }, (_, n) => {
 })
 
 interface PickProps {
+  id?: string
   label: string
   value: string
   from: readonly (readonly [value: string, name: string])[]
@@ -18,16 +19,17 @@ interface PickProps {
 }
 
 /** A choice inside a sentence. */
-export function Pick({ label, value, from, onPick }: PickProps) {
+export function Pick({ id, label, value, from, onPick }: PickProps) {
   return (
     <select
+      id={id}
       class={value ? 'pick' : 'pick empty'}
       aria-label={label}
       value={value}
       onChange={event => onPick(event.currentTarget.value)}
     >
-      {from.map(([id, name]) => (
-        <option key={id} value={id}>
+      {from.map(([option, name]) => (
+        <option key={option} value={option}>
           {name}
         </option>
       ))}

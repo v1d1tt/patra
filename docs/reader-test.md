@@ -97,13 +97,30 @@ Half A states no required experience and only 1 limit of college, 3 of degree an
 
 ## The second half
 
-Not measured yet.
+This half has 59 postings, and the rules did not change after this measurement. The weak Facts were students, college, study year and work permit. AI labellers read each posting and made the labels, and no person checked them.
 
-| Fact | Stated | Found right | Missed | Wrong value or line | Invented |
-| ---- | ------ | ----------- | ------ | ------------------- | -------- |
+| Fact       | Stated | Found right | Missed | Wrong value or line | Invented |
+| ---------- | ------ | ----------- | ------ | ------------------- | -------- |
+| students   | 49     | 34          | 11     | 4                   | 0        |
+| batch      | 12     | 10          | 2      | 0                   | 0        |
+| year       | 2      | 0           | 2      | 0                   | 1        |
+| degree     | 4      | 4           | 0      | 0                   | 1        |
+| experience | 0      | 0           | 0      | 0                   | 0        |
+| college    | 3      | 0           | 3      | 0                   | 0        |
+| permit     | 22     | 16          | 4      | 2                   | 2        |
+| hours      | 16     | 11          | 5      | 0                   | 1        |
+| months     | 24     | 18          | 3      | 3                   | 0        |
+| starts     | 25     | 20          | 2      | 3                   | 2        |
+| pay        | 32     | 25          | 5      | 2                   | 0        |
 
-| Place of the work | Graduates | Same Verdict | False take | False cannot |
-| ----------------- | --------- | ------------ | ---------- | ------------ |
+| Place of the work | Graduates | Same Verdict | False take | False cannot          |
+| ----------------- | --------- | ------------ | ---------- | --------------------- |
+| remote, anywhere  | 2027      | 49 of 59     | 1 (80)     | 1 (98)                |
+| remote, anywhere  | 2028      | 51 of 59     | 0          | 2 (98, 104)           |
+| remote, anywhere  | 2030      | 48 of 59     | 1 (91)     | 2 (98, 104)           |
+| on site, abroad   | 2027      | 51 of 59     | 0          | 3 (98, 108, 111)      |
+| on site, abroad   | 2028      | 52 of 59     | 0          | 4 (98, 104, 108, 111) |
+| on site, abroad   | 2030      | 52 of 59     | 0          | 4 (98, 104, 108, 111) |
 
 ## Rules that came from one posting
 
