@@ -15,7 +15,7 @@ The text of one Opening in one Source. An Opening can have more than one Posting
 _Avoid_: Ad, advert, job description
 
 **Source**:
-A site or service that lets the tool read its Postings.
+A site, a service or an open list that lets the tool read its Postings.
 _Avoid_: Portal, board, provider
 
 **Shared List**:

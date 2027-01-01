@@ -44,6 +44,22 @@ test('a student asks for openings, sees the line that decides, and tracks one', 
   await expect(page.getByLabel(/State of AI Engineering Intern/)).toHaveValue('applied')
 })
 
+test('a letter about an opening asks what its posting leaves open', async ({ page }) => {
+  await fillList(page)
+  await page.getByLabel('Year you graduate').selectOption(graduates)
+  await page.getByRole('radio', { name: /Ask first/ }).check()
+  const opening = page.locator('.opening').first()
+  const title = (await opening.getByRole('heading').textContent()) ?? ''
+  await opening.getByRole('button', { name: 'Write to them' }).click()
+
+  await page.getByLabel(/Say it in one sentence/).fill('your docs show the page of 2024 first')
+  await page.getByLabel('The link that shows it').fill('https://example.dev/old-page')
+  await page.getByRole('button', { name: 'Use this Hook' }).click()
+  const text = page.getByLabel('Text of the Email')
+  await expect(text).toHaveValue(/About the .+ role: .+\?/)
+  expect(await text.inputValue()).toContain(`About the ${title} role: `)
+})
+
 test('a second look within four hours does not read the source again', async ({ page }) => {
   await fillList(page)
   const answer = await page.request.post('/api/refresh')

@@ -1,3 +1,4 @@
+import type { Hook } from './hook.ts'
 import { emptyProfile, type Profile } from './profile.ts'
 
 export const STATES = {
@@ -26,14 +27,22 @@ export interface Application {
   changedAt: number
 }
 
-/** One message to one company. */
+/** The first message to one company. */
 export interface Letter {
   id: string
-  company: string
   kind: 'email' | 'note' | 'message' | 'deck'
+  company: string
+  /** The company's own site. */
+  site: string | null
+  /** The address of the Opening that the Letter is about. */
+  opening: string | null
+  /** The person who gets it. */
   to: string
+  hook: Hook | null
   subject: string
   text: string
+  /** The day on which the Student sent it. */
+  sentOn: string | null
   changedAt: number
 }
 
