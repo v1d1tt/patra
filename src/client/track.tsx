@@ -13,7 +13,7 @@ import { type Application, MOST, STATES, type State } from '../lib/vault.ts'
 import { Pick } from './profile-line.tsx'
 import { saveFile } from './save-file.ts'
 import './track.css'
-import { changeApplication, removeApplication, restore, vault } from './vault.ts'
+import { changeApplication, ifKept, removeApplication, restore, vault } from './vault.ts'
 import { dayName } from './words.ts'
 
 /** The id of an element for one Application. A URL can hold spaces, an element id cannot. */
@@ -242,7 +242,7 @@ function Item({ one, today, say, focus, onMove, onRemove }: ItemProps) {
             // The field stays when the Student takes all the text out.
             onFocus={() => open(true)}
             onInput={event => changeApplication(one.id, { notes: event.currentTarget.value })}
-            onChange={() => say('Your notes are saved in this browser.')}
+            onChange={() => say(ifKept('Your notes are saved in this browser.'))}
           />
         </label>
       ) : (

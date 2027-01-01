@@ -298,6 +298,13 @@ test('a change keeps the notes of the Student and adds to them', async () => {
   expect((await call('change_tracked', change)).changed).toBe(false)
   expect((await stored()).applications[0]).toEqual(saved)
 
+  // An own step that is replaced stays in the notes.
+  await call('change_tracked', { link: OPEN, next_step: { on: '2027-02-09', what: 'Apply' } })
+  expect((await stored()).applications[0]).toMatchObject({
+    notes: 'My note.\nSent on Monday.\nBefore: Call Asha',
+    next: { on: '2027-02-09', what: 'Apply' },
+  })
+
   await expect(call('change_tracked', { link: OPEN })).rejects.toThrow('what to change')
   await expect(call('change_tracked', { link: UNSAID, state: 'closed' })).rejects.toThrow('link')
 })

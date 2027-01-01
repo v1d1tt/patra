@@ -176,7 +176,10 @@ export async function useCode(typed: string): Promise<'joined' | 'typo' | 'none'
     try {
       const remote = await fetchCopy(await keysOf(bytes))
       if (!remote) return 'none'
-      receive(merge(load(), remote.vault))
+      // The Profile of the copy wins: a new device has only the year that the start page asked.
+      const here = load()
+      const mine = remote.vault.profileChangedAt ? { ...here, profileChangedAt: 0 } : here
+      receive(merge(mine, remote.vault))
       write({ code: writeCode(bytes), savedAt: Date.now() })
       return 'joined'
     } catch (error) {

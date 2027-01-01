@@ -7,6 +7,7 @@ import {
   exchangeCode,
   LIVES,
   listConnections,
+  MOST_REFRESH_TOKENS,
   openToken,
   refreshTokens,
 } from '../../src/server/connections.ts'
@@ -181,6 +182,19 @@ test('a used refresh token works for 60 seconds, and then its use ends the conne
     expect(await openToken(db, tokens?.access ?? '')).toBeNull()
     expect(await refreshTokens(db, tokens?.refresh ?? '', CLIENT)).toBeNull()
   }
+})
+
+test('one connection keeps only the newest 200 refresh tokens, and the last one works', async () => {
+  let tokens = await connected(await student())
+  const first = tokens.refresh
+  for (let n = 0; n < MOST_REFRESH_TOKENS + 5; n++) {
+    await wait(1)
+    tokens = (await refreshTokens(db, tokens.refresh, CLIENT)) ?? tokens
+  }
+  const [kept] = await db.query("select count(*)::int as n from tokens where kind = 'refresh'")
+  expect(kept).toEqual({ n: MOST_REFRESH_TOKENS })
+  expect(await refreshTokens(db, first, CLIENT)).toBeNull()
+  expect(await refreshTokens(db, tokens.refresh, CLIENT)).not.toBeNull()
 })
 
 test('a refresh token ends after 90 days', async () => {

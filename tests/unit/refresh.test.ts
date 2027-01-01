@@ -148,3 +148,35 @@ test('closed openings and openings that nobody checked for a month are not shown
   await db.query(`update postings set last_seen = now() - interval '31 days'`)
   expect(await ids(one)).toEqual([])
 })
+
+test('a posting whose page could not be read keeps its lines, its Facts and its last day', async () => {
+  const good = posting('a', { lines: ['Only for the 2027 batch.'], closesOn: '2099-03-01' })
+  await run(source(() => [good]))
+  const before = (await sharedList(db, [])).openings[0]
+  expect(before?.facts.batch?.value).toEqual([2027, 2027])
+  await later('5 hours')
+  await run(source(() => [posting('a', { lines: [], title: 'Software Intern' })]))
+  const after = (await sharedList(db, [])).openings[0]
+  expect(after).toMatchObject({ title: 'Software Intern', facts: before?.facts, read: true })
+  expect(after?.closesOn).toBe('2099-03-01')
+})
+
+test.each([
+  ['a NUL', { lines: ['You are a student\u0000.'] }],
+  ['half of an emoji', { lines: ['You are a student \ud83d'], company: 'Labs \ud83d' }],
+  ['a year of five digits', { postedOn: '+055000-01', closesOn: 'soon' }],
+  ['a title that no person writes', { title: `Software Intern ${'x, '.repeat(200)}` }],
+])('one posting with %s does not stop its source', async (_, bad) => {
+  expect(await run(source(() => [posting('a'), posting('b', bad)]))).toMatchObject({
+    state: 'done',
+  })
+  expect(await ids()).toContain('example:a')
+})
+
+test('a posting that is gone for 60 days is deleted', async () => {
+  await run(source(() => [posting('a'), posting('b')]))
+  await db.query(`update postings set gone_at = now() - interval '61 days' where id = 'example:a'`)
+  await db.query(`update postings set gone_at = now() - interval '59 days' where id = 'example:b'`)
+  await refresh(db, [], () => {})
+  expect(await db.query('select id from postings')).toEqual([{ id: 'example:b' }])
+})

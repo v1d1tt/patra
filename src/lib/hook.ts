@@ -65,9 +65,11 @@ const recent = (time: unknown, now: number) =>
 const safe = (url: unknown) => (typeof url === 'string' && url.startsWith('https://') ? url : null)
 const list = (value: unknown): Record<string, unknown>[] => (Array.isArray(value) ? value : [])
 
+const exact = (name: string) => name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+
 /** A text names a company when the name stands in it as a whole word. */
 export function names(text: string, company: string): boolean {
-  const plain = company.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+  const plain = exact(company)
   return (
     company !== '' && new RegExp(`(^|[^\\p{L}\\p{N}])${plain}($|[^\\p{L}\\p{N}])`, 'iu').test(text)
   )
@@ -78,7 +80,9 @@ const hostOf = (url: unknown) =>
 
 /**
  * Stories on Hacker News about the company. The answer comes from hn.algolia.com. A story on the
- * company's own site counts always. A short name such as 'Port' is no proof on its own.
+ * company's own site counts always. A short name such as 'Port' is no proof on its own, and no
+ * more is a common word such as 'Cardboard': some title then has it in small letters. For these,
+ * only a title that presents the company counts, such as 'Launch HN: Port (YC S26)'.
  */
 export function fromHackerNews(
   answer: unknown,
@@ -87,10 +91,15 @@ export function fromHackerNews(
   now = Date.now(),
 ): Found[] {
   const own = hostOf(site)
-  return list((answer as { hits?: unknown } | null)?.hits).flatMap(hit => {
+  const hits = list((answer as { hits?: unknown } | null)?.hits)
+  const isWord = hits.some(hit => String(hit.title ?? '').includes(company.toLowerCase()))
+  const isWeak =
+    (own !== null && company.length <= 4) || (isWord && company !== company.toLowerCase())
+  const presents = new RegExp(`^(Show|Launch) HN: ${exact(company)}( ?[(,:\u2013\u2014]| -|$)`, 'i')
+  return hits.flatMap(hit => {
     const title = String(hit.title ?? '')
     const isTheirs = own !== null && hostOf(hit.url) === own
-    const isNamed = names(title, company) && (own === null || company.length > 4)
+    const isNamed = company !== '' && (isWeak ? presents.test(title) : names(title, company))
     if (!(isTheirs || isNamed) || !recent(hit.created_at, now)) return []
     const url = `https://news.ycombinator.com/item?id=${encodeURIComponent(String(hit.objectID))}`
     return [{ kind: 'launch', fact: title, url, on: day(hit.created_at), from: 'Hacker News' }]
