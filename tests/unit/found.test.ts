@@ -12,6 +12,7 @@ test('a line about the location gives the Place, with that exact line', () => {
 
 test('a city in another line is not the Place', () => {
   expect(placeInText(['Our head office is in Pune.', 'Location: to be decided'])).toBeUndefined()
+  expect(placeInText(['Our offices', 'Pune', 'Delhi'])).toBeUndefined()
 })
 
 test('a pasted text gives its lines, and the first link that is not a chat', () => {
