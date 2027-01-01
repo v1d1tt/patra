@@ -1,14 +1,24 @@
 import { signal } from '@preact/signals'
-import { dayOf, toolStep } from '../lib/next-step.ts'
+import { dayOf } from '../lib/next-step.ts'
 import type { Profile } from '../lib/profile.ts'
 import {
   type Application,
   completeVault,
   emptyVault,
   type Letter,
-  MOST,
   type Vault,
 } from '../lib/vault.ts'
+import {
+  after,
+  applicationAt,
+  type NewApplication,
+  withApplication,
+  withApplicationChange,
+  withLetter,
+  withTracked,
+} from '../lib/vault-change.ts'
+
+export type { NewApplication }
 
 const KEY = 'patra.vault'
 /** The Vault Code of a Student who made a Locked Copy. */
@@ -60,12 +70,6 @@ window.addEventListener('storage', event => {
   if (event.key === COPY_KEY) startCopy()
 })
 
-/**
- * The time of a change. It is after the time that it changes, also when the clock of this
- * device is behind the clock of the other one.
- */
-const after = (before = 0) => Math.max(Date.now(), before + 1)
-
 export function changeProfile(part: Partial<Profile>) {
   change({
     profile: { ...vault.value.profile, ...part },
@@ -73,53 +77,20 @@ export function changeProfile(part: Partial<Profile>) {
   })
 }
 
-export type NewApplication = Pick<Application, 'kind' | 'title' | 'company' | 'url'> &
-  Partial<Application>
-
 /** Start to track an Opening, a Program or a company. The same one is never added twice. */
 export function track(thing: NewApplication) {
-  // A link that the check of a Vault refuses would make the Locked Copy unreadable.
-  if (tracked(thing.url) || !/^https?:\/\//i.test(thing.url) || thing.url.length > MOST.url) return
-  const closesOn = thing.closesOn ?? null
-  restore({
-    from: null,
-    state: 'saved',
-    notes: '',
-    followUps: 0,
-    next: toolStep('saved', 0, closesOn, dayOf(new Date())),
-    ...thing,
-    // A longer text would make the Locked Copy unreadable.
-    title: thing.title.slice(0, MOST.title),
-    company: thing.company.slice(0, MOST.company),
-    closesOn,
-    id: thing.url,
-    changedAt: 0,
-  })
+  const part = withTracked(vault.value, thing, dayOf(new Date()))
+  if (part) change(part)
 }
 
 /** Put an Application in the list: a new one, or one that was just removed. */
-export function restore(application: Application) {
-  const { id } = application
-  change({
-    applications: [
-      { ...application, changedAt: after(vault.value.removed[id]) },
-      ...vault.value.applications.filter(other => other.id !== id),
-    ],
-  })
-}
+export const restore = (application: Application) =>
+  change(withApplication(vault.value, application))
 
-export const tracked = (url: string) =>
-  vault.value.applications.find(application => application.url === url)
+export const tracked = (url: string) => applicationAt(vault.value, url)
 
-export function changeApplication(id: string, part: Partial<Application>) {
-  change({
-    applications: vault.value.applications.map(application =>
-      application.id === id
-        ? { ...application, ...part, changedAt: after(application.changedAt) }
-        : application,
-    ),
-  })
-}
+export const changeApplication = (id: string, part: Partial<Application>) =>
+  change(withApplicationChange(vault.value, id, part))
 
 export function removeApplication(id: string) {
   change({
@@ -129,10 +100,7 @@ export function removeApplication(id: string) {
 }
 
 /** Save a Letter. A new one comes first in the list. */
-export function saveLetter(letter: Letter) {
-  const others = vault.value.letters.filter(({ id }) => id !== letter.id)
-  change({ letters: [{ ...letter, changedAt: after(letter.changedAt) }, ...others] })
-}
+export const saveLetter = (letter: Letter) => change(withLetter(vault.value, letter))
 
 export function removeLetter(id: string) {
   const before = vault.value.letters.find(letter => letter.id === id)

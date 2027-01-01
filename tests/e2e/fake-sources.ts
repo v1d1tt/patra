@@ -21,12 +21,24 @@ const answers: Record<string, unknown> = {
   '/apply.workable.com/api/v1/widget/accounts/richpanel-1': fake.workableBoard,
 }
 
+/** An invented Assistant, for the test of a connection. */
+const own = `http://localhost:${process.argv[2]}`
+const assistant = {
+  client_id: `${own}/assistant/client.json`,
+  client_name: 'Invented Assistant',
+  redirect_uris: [`${own}/assistant/callback`],
+}
+
 /** Stands in for the real Sources, so that the tests never call them. */
 createServer((request, response) => {
   const url = new URL(request.url ?? '/', 'http://localhost')
   const send = (status: number, body: string, type = 'application/json') => {
     response.writeHead(status, { 'content-type': type })
     response.end(body)
+  }
+  if (url.pathname === '/assistant/client.json') return send(200, JSON.stringify(assistant))
+  if (url.pathname === '/assistant/callback') {
+    return send(200, '<!doctype html><title>The app has the answer</title>', 'text/html')
   }
   if (url.pathname === `/${page.host}${page.pathname}`)
     return send(200, fake.jobPage(), 'text/html')

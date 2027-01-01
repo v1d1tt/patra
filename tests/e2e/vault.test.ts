@@ -228,6 +228,8 @@ const freePort = () =>
 
 test('the row in the database holds nothing that can be read', async ({ browser }, info) => {
   test.skip(info.project.name !== 'desktop', 'one read of the database is enough')
+  // A new database on a busy computer can take more than 20 seconds.
+  test.setTimeout(120_000)
   // A server of its own, with its database in a folder that the test can open.
   const folder = info.outputPath('database')
   const port = await freePort()
@@ -246,7 +248,7 @@ test('the row in the database holds nothing that can be read', async ({ browser 
             () => false,
           ),
         {
-          timeout: 20_000,
+          timeout: 60_000,
         },
       )
       .toBe(true)

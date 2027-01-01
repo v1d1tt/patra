@@ -1,15 +1,13 @@
 import { useEffect, useState } from 'preact/hooks'
 import YOUNG from '../data/companies.json'
 import { slidesOf } from '../lib/deck.ts'
-import { draftPack } from '../lib/draft-pack.ts'
+import { draftPack, questionOf } from '../lib/draft-pack.ts'
 import { HOOKS, type Hook } from '../lib/hook.ts'
 import { KINDS, marked, type Sentence, swapped } from '../lib/letter.ts'
 import { check, type Finding } from '../lib/letter-check.ts'
 import { afterState, dayOf, toolStep } from '../lib/next-step.ts'
-import type { ListedOpening } from '../lib/opening.ts'
 import { starter } from '../lib/starter.ts'
 import type { Letter } from '../lib/vault.ts'
-import { judge } from '../lib/verdict.ts'
 import { HookFinder } from './hook-finder.tsx'
 import { startLetter } from './letters.ts'
 import { Pick } from './profile-line.tsx'
@@ -21,15 +19,6 @@ import { dayName } from './words.ts'
 const openingOf = ({ opening }: Letter) =>
   list.value.is === 'ready' ? list.value.now.openings.find(({ url }) => url === opening) : undefined
 
-/** The question that the Posting leaves open, or the plain question for a company without one. */
-function questionOf(opening: ListedOpening | undefined): string {
-  if (!opening) return 'Would you take an intern for this?'
-  const { reasons } = judge(opening.facts, vault.value.profile, new Date(), opening.read)
-  const question = reasons.find(reason => reason.question)?.question
-  if (!question) return `Who reads the applications for the ${opening.title} role?`
-  return `About the ${opening.title} role: ${question.charAt(0).toLowerCase()}${question.slice(1)}`
-}
-
 /** One Letter: its Hook, its text with a mark on each sentence, and what to fix. */
 export function LetterEditor({ letter }: { letter: Letter }) {
   const { profile, letters } = vault.value
@@ -38,14 +27,14 @@ export function LetterEditor({ letter }: { letter: Letter }) {
     if (letter.opening) loadList()
   }, [letter.opening])
   const opening = openingOf(letter)
-  const question = questionOf(opening)
+  const question = questionOf(opening, profile)
   const save = (part: Partial<Letter>) => saveLetter({ ...letter, ...part })
 
   const use = async (hook: Hook) => {
     const isNew = letter.text === ''
     // The first text asks what the Opening leaves open, so the list must be there.
     if (isNew && letter.opening && !opening) await loadList()
-    const question = questionOf(openingOf(letter))
+    const question = questionOf(openingOf(letter), profile)
     save({ hook, ...(isNew && starter({ ...letter, hook, question }, profile)) })
     find(false)
   }
