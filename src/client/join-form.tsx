@@ -2,7 +2,8 @@ import { useState } from 'preact/hooks'
 import { TROUBLE, type Trouble, useCode } from './copy.ts'
 
 const JOIN = {
-  joined: 'This device now has the copy. What was here is in it too.',
+  joined:
+    'This device now has the copy. Its Profile is used here. Your list and Letters from here are in it too.',
   typo: 'This is not a Vault Code. It has 26 letters and digits. Check each one.',
   none: 'No copy has this code. Check each letter.',
   offline: 'No network. Try again when you are online.',

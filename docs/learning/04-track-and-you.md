@@ -34,4 +34,4 @@ No new package. zod 4.6.7 was there and is now used. The script of the copy is a
 
 **Two devices change the same note. What happens?** The record with the newer time wins, as a whole. The other text is lost. Changes of different records both stay. A merge of single fields would need a time for each field, and one Student does not type on two devices at once.
 
-**Why does the server limit the size of the table and not only of one copy?** 512 KB for each copy and 200 new copies a day still add up. So above 300 MB no write may add bytes, and a copy can still shrink or keep its size.
+**Why does the server limit the size of the table and not only of one copy?** 512 KB for each copy and 60 new copies a day still add up. So above 300 MB no write may add bytes, and a copy can still shrink or keep its size.

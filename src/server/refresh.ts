@@ -11,6 +11,8 @@ export type Step =
   | { source: string; state: 'rests' }
 
 const TIME_FOR_ONE_SOURCE = 90_000
+/** The new row of a posting has no lines, and the old one has them. */
+const UNREAD = 'cardinality(excluded.lines) = 0 and cardinality(p.lines) > 0'
 
 /**
  * Take the right to read one Source. Only one caller gets it: the check and the change are one
@@ -34,7 +36,8 @@ async function claim(db: Db, source: string): Promise<boolean> {
 
 /**
  * Save what the Source has now. Postings that it no longer has are marked as gone, but not
- * those whose id starts as one in `keep`: they could not be read.
+ * those whose id starts as one in `keep`: they could not be read. A posting that comes without
+ * its lines keeps the lines and Facts of the last good read.
  */
 async function save(db: Db, source: string, rows: Row[], keep: string[]): Promise<number> {
   const [count] = await db.query<{ fresh: number }>(
@@ -49,8 +52,10 @@ async function save(db: Db, source: string, rows: Row[], keep: string[]): Promis
          "postedOn", "closesOn", now(), now() from read
        on conflict (id) do update set title = excluded.title, company = excluded.company,
          company_url = excluded.company_url, url = excluded.url, work = excluded.work,
-         lines = excluded.lines, facts = excluded.facts, posted_on = excluded.posted_on,
-         closes_on = excluded.closes_on, last_seen = now(), gone_at = null
+         lines = case when ${UNREAD} then p.lines else excluded.lines end,
+         facts = case when ${UNREAD} then p.facts else excluded.facts end,
+         closes_on = case when ${UNREAD} then p.closes_on else excluded.closes_on end,
+         posted_on = excluded.posted_on, last_seen = now(), gone_at = null
        returning p.first_seen = now() as fresh
      ), gone as (
        update postings set gone_at = now()
@@ -96,5 +101,6 @@ async function readOne(db: Db, source: Source, tell: (step: Step) => void) {
 
 /** Read each Source that is old enough, all at the same time. */
 export async function refresh(db: Db, sources: Source[], tell: (step: Step) => void) {
+  await db.query("delete from postings where gone_at < now() - interval '60 days'")
   await Promise.all(sources.map(source => readOne(db, source, tell)))
 }

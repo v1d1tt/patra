@@ -614,10 +614,14 @@ const readPaid: Rule<'paid'> = line =>
 
 const QUESTION = /\?\W*$|^(are|do|will|would|have|can) you\b/i
 
+/** No person writes a longer line. Some rules are slow on one of 100,000 characters. */
+const LONGEST_LINE = 2000
+
 /** Read the Facts of a Posting with fixed rules. Every Fact keeps the exact line. */
 export function readFacts(lines: string[], place?: Fact<Place>): Facts {
+  const short = lines.filter(line => line.length <= LONGEST_LINE)
   // A question, as in a form, states nothing.
-  const said = mark(lines).filter(({ text }) => !QUESTION.test(text))
+  const said = mark(short).filter(({ text }) => !QUESTION.test(text))
   const asked = said.filter(({ soft }) => !soft)
   const found: { [K in keyof Facts]: Facts[K] | undefined } = {
     place,

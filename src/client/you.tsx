@@ -9,7 +9,7 @@ import { copy, deleteAll, forget, makeCopy, TROUBLE } from './copy.ts'
 import { JoinForm } from './join-form.tsx'
 import { ProfileLine } from './profile-line.tsx'
 import { saveFile } from './save-file.ts'
-import { change, changeProfile, vault } from './vault.ts'
+import { change, changeProfile, ifKept, vault } from './vault.ts'
 import { clock, dayName } from './words.ts'
 import './you.css'
 
@@ -101,7 +101,7 @@ function Details() {
           </label>
         ))}
       </fieldset>
-      <p role="status">{now !== atStart && SAVED}</p>
+      <p role="status">{now !== atStart && ifKept(SAVED)}</p>
     </section>
   )
 }
@@ -197,7 +197,7 @@ function About() {
           onInput={event => changeProfile({ about: event.currentTarget.value })}
         />
       </label>
-      <p role="status">{about !== atStart && SAVED}</p>
+      <p role="status">{about !== atStart && ifKept(SAVED)}</p>
     </section>
   )
 }

@@ -231,6 +231,28 @@ const freePort = () =>
     })
   })
 
+test('a new device gets the Profile of the copy, also after it chose a year', async ({
+  browser,
+  errors,
+}) => {
+  errors.expect(NO_COPY_YET)
+  const first = await (await browser.newContext()).newPage()
+  await first.goto('/you')
+  await about(first).fill('I like compilers')
+  await about(first).blur()
+  const code = await makeCode(first)
+  const second = await (await browser.newContext()).newPage()
+  await second.goto('/find')
+  await second.getByLabel('Year you graduate').selectOption('2031')
+  await useCode(second, code)
+  await expect(second.getByText(/This device now has the copy/)).toBeVisible()
+  await expect(about(second)).toHaveValue('I like compilers')
+  await first.reload()
+  await expect(about(first)).toHaveValue('I like compilers')
+  await first.context().close()
+  await second.context().close()
+})
+
 test('the row in the database holds nothing that can be read', async ({
   browser,
   errors,

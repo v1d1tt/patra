@@ -552,3 +552,11 @@ test('a very long hostile line is read in a short time', () => {
   for (const unit of units) readFacts([TITLE, unit.repeat(20_000 / unit.length)])
   expect(performance.now() - started).toBeLessThan(2000)
 })
+
+test('a line that no person writes is not read, and takes no time', () => {
+  const start = performance.now()
+  expect(
+    readFacts(['Software Intern', '1,'.repeat(50_000), 'You are a student.']).students?.value,
+  ).toBe(true)
+  expect(performance.now() - start).toBeLessThan(500)
+})
