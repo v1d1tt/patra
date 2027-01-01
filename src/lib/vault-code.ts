@@ -1,5 +1,6 @@
-// The Vault Code, and the lock of a Locked Copy. The browser runs this. The server never gets
-// the code or the key: it gets only the lookup id and bytes that it cannot open.
+// The Vault Code, and the lock of a Locked Copy. The browser runs this, and it sends the server
+// only the lookup id and bytes that the server cannot open. The server runs it only for a
+// connected Assistant, whose token opens the Vault Code for one request (docs/adr/0004).
 
 /** Crockford base32: no I, L, O or U, so that a person does not mix up letters. */
 const LETTERS = '0123456789ABCDEFGHJKMNPQRSTVWXYZ'
@@ -63,7 +64,10 @@ export interface Keys {
   key: CryptoKey
 }
 
-/** The two things that a code gives. One says nothing about the other. */
+/**
+ * The two things that a code gives. One says nothing about the other. The code is a Vault Code,
+ * or the 32 bytes of a token of an Assistant.
+ */
 export async function keysOf(code: Bytes): Promise<Keys> {
   const base = await crypto.subtle.importKey('raw', code, 'HKDF', false, [
     'deriveBits',
