@@ -27,7 +27,8 @@ export function changeProfile(part: Partial<Profile>) {
   change({ profile: { ...vault.value.profile, ...part }, profileChangedAt: Date.now() })
 }
 
-type NewApplication = Pick<Application, 'kind' | 'title' | 'company' | 'url'> & Partial<Application>
+export type NewApplication = Pick<Application, 'kind' | 'title' | 'company' | 'url'> &
+  Partial<Application>
 
 /** Start to track an Opening, a Program or a company. The same one is never added twice. */
 export function track(thing: NewApplication) {

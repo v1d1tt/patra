@@ -1,0 +1,33 @@
+---
+/** The pages that find something. Each one has one line here. */
+const PAGES = [['/find', 'Internships']] as const
+
+const here = Astro.url.pathname.replace(/(.)\/$/, '$1')
+---
+
+{
+  PAGES.length > 1 && (
+    <nav aria-label="Find">
+      <ul class="acts find-menu">
+        {PAGES.map(([path, name]) => (
+          <li>
+            <a href={path} aria-current={path === here ? 'page' : undefined}>
+              {name}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  )
+}
+
+<style>
+  .find-menu {
+    margin-bottom: 2rem;
+  }
+
+  a[aria-current] {
+    font-weight: 700;
+    text-decoration: none;
+  }
+</style>

@@ -1,7 +1,7 @@
 import { spawn } from 'node:child_process'
 
 // All checks of CI on this computer. Parts that do not need each other run at the same time.
-const groups = [['lint', 'types', 'test'], ['build'], ['e2e']]
+const groups = [['lint', 'types', 'test', 'build'], ['e2e']]
 
 function run(part: string): Promise<boolean> {
   const start = Date.now()

@@ -6,21 +6,6 @@
   max-width: 44rem;
 }
 
-.opening .proof {
-  margin-top: 0.6rem;
-  quotes: none;
-}
-
-.opening .verdict {
-  margin-top: 0.6rem;
-}
-
-.opening .others {
-  margin-top: 0.35rem;
-  padding-left: 1.1rem;
-  list-style: square;
-}
-
 .opening .acts {
   margin-top: 0.6rem;
 }
