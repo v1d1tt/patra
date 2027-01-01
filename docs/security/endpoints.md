@@ -20,6 +20,7 @@ All routes are open to everyone, so each row says what a stranger can do with it
 | `/.well-known/oauth-protected-resource` | ALL | none | The address of `/mcp` and its issuer. Public. | As all routes. | None: it reads no database. CORS is open, as RFC 9728 expects. |
 | `/.well-known/oauth-protected-resource/mcp` | ALL | none | The same. | As all routes. | The same. |
 | `/.well-known/oauth-authorization-server` | ALL | none | The addresses and methods of the sign-in. Public. | As all routes. | The same. |
+| `/mcp` | ALL | An access token as bearer, and a call of MCP. | The result of a tool. 401 without a good token. 403 for a web page that is not on the list. The tools delete nothing and send nothing. | 256 KB. No stream stays open. As all routes. | A stolen access token opens one Vault for at most 1 hour, and the Student can disconnect it. The Vault Code is in memory only while the request runs. Lines of postings can try to steer the app: each result says that they are data. |
 
 ## Rules of `/api/vault`
 

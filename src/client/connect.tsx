@@ -122,7 +122,8 @@ function Question({ asked, client }: { asked: ConnectRequest; client: Client }) 
       <p>It can:</p>
       <ul>
         <li>read your Profile, your list and your Letters</li>
-        <li>add or change entries and Letters</li>
+        <li>add entries to your list, and change them</li>
+        <li>save a Letter as a new draft</li>
       </ul>
       <p>It cannot:</p>
       <ul>
