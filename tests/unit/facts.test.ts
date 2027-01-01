@@ -352,6 +352,9 @@ test('the place comes from the Source and stays as it is', () => {
 
 each('year', [
   ['Allowed students: B. Tech 3rd year, final years, MCA and pass outs.', [3, 4]],
+  ['Final year students may join in the first week of June.', [4, 4]],
+  ['Final year students of Tier II colleges.', [4, 4]],
+  ['3rd year students with a CGPA of 7 and below may not apply.', [3, 3]],
   ['Who can apply: pre-final and final year.', [3, 4]],
   ['Eligibility: 2nd/3rd yr only.', [2, 3]],
   ['B.E. III year students.', [3, 3]],
@@ -404,6 +407,11 @@ each('batch', [
 each('degree', [
   ['Currently pursuing a PhD after completing a Bachelor’s degree.', 'phd'],
   ['Preference will be given to students who are pursuing their MS degree.', undefined],
+  ["Pursuit of a master's or PhD degree in a quantitative field.", 'master'],
+  [
+    "Enrolled in a Bachelor's or Master's program (or holding a completed Bachelor's degree).",
+    undefined,
+  ],
   ["We prefer students who are pursuing a Master's degree.", undefined],
 ])
 
@@ -443,6 +451,8 @@ each('permit', [
   ['Visa Sponsorship', undefined],
   ['Visa', undefined],
   ['Visa support and relocation', 'helped'],
+  ['We use E-Verify to confirm that you are authorized to work in the U.S.', undefined],
+  ['We use E-Verify. You must be authorized to work in the U.S.', 'needed'],
 ])
 
 each('hours', [

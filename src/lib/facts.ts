@@ -190,7 +190,9 @@ const FINAL_SEMESTER =
 const ALL_YEARS =
   /\b(all|any) years?\b[^.]{0,30}\b(welcome|apply|eligible|considered)\b|\ball years of study\b/i
 const AND_ABOVE = /\b(and above|or above|onwards|or higher|or later|up to (a |the )?(master|ph))/i
-const AND_BELOW = /\b(and|or) (below|under|lower)\b/i
+const AND_BELOW = /\b(years?|yrs?)( students?)? (and|or) (below|under|lower)\b/i
+// Only these words say which years: 'apply in the first week' does not.
+const NAMED_YEARS = new RegExp(String.raw`${YEARS}|\b${CLASS}\b|\blast year\b`, 'gi')
 
 const readYear: Rule<Range> = line => {
   const said = plain(line)
@@ -208,7 +210,8 @@ const readYear: Rule<Range> = line => {
   if (semester) return [Math.ceil(Number(semester) / 2), 5]
   if (FINAL_SEMESTER.test(said)) return [4, 4]
   if (!YEAR_OF_STUDY.some(rule => rule.test(said))) return undefined
-  const named = ORDINALS.filter(([word]) => word.test(said)).map(([, year]) => year)
+  const words = said.match(NAMED_YEARS)?.join(' ') ?? ''
+  const named = ORDINALS.filter(([word]) => word.test(words)).map(([, year]) => year)
   if (named.length === 0) return undefined
   const from = AND_BELOW.test(said) ? 1 : Math.min(...named)
   return [from, AND_ABOVE.test(said) ? 5 : Math.max(...named)]
@@ -223,13 +226,13 @@ const MASTER_SHORT = /\bM\.?S\b(?!\.? (Office|Excel|Word|SQL|Access|Azure|Teams)
 const MASTER = /\bmaster['’]s\b|\bmasters\b|\bmaster of\b|\bm\.?\s?tech\b|\bm\.?\s?sc\b/i
 const PHD = /\bph\.?\s?d\b|\bdoctora(l|te)\b/i
 const ASKED_FOR =
-  /\b(pursuing|studying( for)?|enrolled in|working towards?|completing|seeking|looking for|open to|must (be|have)|require[sd]?)\s+(?:(?!(?:to|with|by|our|from)\b)[\w'’,/()-]+\s+){0,4}?\(?(ph\.?\s?d|doctora|master|m\.?s\b|m\.?\s?sc|m\.?\s?tech)|^(a |an )?(current )?(ph\.?\s?d|doctoral|master['’]?s) (student|candidate)|\b(ph\.?\s?d|master['’]?s)( degree)? (is )?required|\b(ph\.?\s?d|doctoral|master['’]?s|m\.?\s?tech|m\.?\s?sc)\b[^.]{0,20}\b(students|candidates) only\b|\b(internship|position|role|program(me)?|opportunity) is (open )?(only )?(for|to) ([\w-]+ ){0,2}?(ph\.?\s?d|doctoral|master['’]?s)\b|\b(mba|postgraduate|graduate) students only\b/i
+  /\b(pursuing|pursuit of|studying( for)?|enrolled in|working towards?|completing|seeking|looking for|open to|must (be|have)|require[sd]?)\s+(?:(?!(?:to|with|by|our|from)\b)[\w'’,/()-]+\s+){0,4}?\(?(ph\.?\s?d|doctora|master|m\.?s\b|m\.?\s?sc|m\.?\s?tech)|^(a |an )?(current )?(ph\.?\s?d|doctoral|master['’]?s) (student|candidate)|\b(ph\.?\s?d|master['’]?s)( degree)? (is )?required|\b(ph\.?\s?d|doctoral|master['’]?s|m\.?\s?tech|m\.?\s?sc)\b[^.]{0,20}\b(students|candidates) only\b|\b(internship|position|role|program(me)?|opportunity) is (open )?(only )?(for|to) ([\w-]+ ){0,2}?(ph\.?\s?d|doctoral|master['’]?s)\b|\b(mba|postgraduate|graduate) students only\b/i
 
 // 'You hold a Bachelor's and pursue an MS': the bachelor is done, so it offers nothing.
 const HAS_BACHELOR =
   /\b(hold(s|ing)?|has|have|completed|completing|earned|obtained|after)\s+(completed )?(a |an |your |their )?(bachelor['’]?s?|b\.?\s?tech|BS|BE|undergraduate)( degree)?(?![\w'’]*\s*(or\b|\/|,))/i
 const PURSUES_HIGHER =
-  /\b(pursuing|enrolled in|studying( for)?)\b[^.]{0,40}\b(ph\.?\s?d|doctora|master|m\.?s\b|m\.?\s?tech)/i
+  /\b(pursuing|enrolled in|studying( for)?)\b(?:(?!bachelor|undergrad|b\.?\s?tech)[^.]){0,40}?\b(ph\.?\s?d|doctora|master|m\.?s\b|m\.?\s?tech)/i
 // In a title, 'MS' is a degree only in such a place: 'MS Dynamics' is a product.
 const TITLE_MS =
   /[(/|]\s*M\.?S\b|\bM\.?S\s*[)/]|\bM\.?S\.?\s*(,|or\b|and\b|&)\s*P[hH]|\bM\.?S\.? ([Ss]tudent|[Ii]ntern|[Cc]andidate)/
@@ -329,6 +332,8 @@ const MUST_HAVE = [
 ]
 /** An export rule that also takes those who can get an approval asks for no permit. */
 const OPEN_WAY = /\beligible to obtain\b[^.]{0,60}\bauthori[sz]ations?\b/i
+/** 'We use E-Verify' tells how the employer checks a hire. It is no refusal to sponsor. */
+const checkOnly = (line: string) => /\bE-?Verify\b/i.test(line) && !/\bmust\b/i.test(line)
 /** A promise to treat all alike names visas, but it asks for nothing. */
 const ALL_ALIKE = /\bdiscriminat\w+|\bequal (opportunity|employment)\b|\bwithout regard\b/i
 /** International students on CPT or OPT are welcome: that is not a demand. */
@@ -354,7 +359,7 @@ const plain = (line: string) => line.replace(/\b([A-Z])\./g, '$1')
 const needs = (demand: RegExp): Rule<'needed'> => {
   return line => {
     if (NONE_NEEDED.test(line) || ALL_ALIKE.test(line) || welcomes(line)) return undefined
-    if (OPEN_WAY.test(line)) return undefined
+    if (OPEN_WAY.test(line) || checkOnly(line)) return undefined
     const parts = plain(line).split(/;|\. /)
     return parts.some(part => !UNSURE.test(part) && demand.test(part)) ? 'needed' : undefined
   }
