@@ -1,0 +1,2458 @@
+[
+  {
+    "id": "gsoc",
+    "name": "Google Summer of Code",
+    "organiser": "Google",
+    "kind": "open source",
+    "url": "https://developers.google.com/open-source/gsoc/faq",
+    "datesUrl": "https://developers.google.com/open-source/gsoc/timeline",
+    "checkedOn": "2027-01-01",
+    "read": true,
+    "opens": "2027-03-15",
+    "closes": "2027-03-30",
+    "usual": null,
+    "anyTime": false,
+    "pay": "A stipend, when you pass the evaluations",
+    "place": "Online",
+    "length": "8 to 22 weeks",
+    "needs": "A project proposal. You must be 18 or older and new to open source.",
+    "note": null,
+    "check": null,
+    "ownWords": {
+      "line": "Please be aware that using AI to write your GSoC proposal could result in an automatic rejection by the organization, depending on their individual guidance."
+    },
+    "facts": {
+      "place": {
+        "value": {
+          "mode": "remote",
+          "countries": [],
+          "cities": []
+        },
+        "line": "Google Summer of Code (GSoC) is a global, online program focused on introducing new contributors to open source software development by connecting them with experienced mentors within established organizations."
+      },
+      "students": {
+        "value": true,
+        "line": "Student or Open source beginner"
+      },
+      "pay": {
+        "value": "paid",
+        "line": "Yes, Google provides a stipend for participants who pass their evaluations and are eligible to receive stipends."
+      }
+    }
+  },
+  {
+    "id": "lfx",
+    "name": "LFX Mentorship",
+    "organiser": "Linux Foundation",
+    "kind": "open source",
+    "url": "https://mentorship.linuxfoundation.org",
+    "checkedOn": "2027-01-01",
+    "read": true,
+    "opens": null,
+    "closes": null,
+    "usual": null,
+    "anyTime": false,
+    "pay": "Some programs pay a stipend",
+    "place": null,
+    "length": null,
+    "needs": "You must be 18 or older.",
+    "note": "Each program on the site has its own dates.",
+    "check": null,
+    "ownWords": null,
+    "facts": {
+      "students": {
+        "value": true,
+        "line": "Anyone 18 or older who has not previously completed an LFX mentorship."
+      }
+    }
+  },
+  {
+    "id": "sok",
+    "name": "Season of KDE",
+    "organiser": "KDE",
+    "kind": "open source",
+    "url": "https://mentorship.kde.org/sok/",
+    "checkedOn": "2027-01-01",
+    "read": true,
+    "opens": "2026-12-15",
+    "closes": "2027-01-14",
+    "usual": null,
+    "anyTime": false,
+    "pay": "No pay is named",
+    "place": null,
+    "length": "January to March",
+    "needs": "A proposal. Talk to the mentor of the project first.",
+    "note": null,
+    "check": null,
+    "ownWords": null,
+    "facts": {
+      "students": {
+        "value": true,
+        "line": "SoK offers everyone an opportunity to participate in both code and non-code projects which benefit the KDE ecosystem."
+      }
+    }
+  },
+  {
+    "id": "outreachy",
+    "name": "Outreachy",
+    "organiser": "Outreachy",
+    "kind": "open source",
+    "url": "https://www.outreachy.org/docs/applicant/",
+    "checkedOn": "2027-01-01",
+    "read": true,
+    "opens": null,
+    "closes": null,
+    "usual": 2,
+    "anyTime": false,
+    "pay": "USD 7,000 for three months",
+    "place": "Remote",
+    "length": "3 months, May to August for students in India",
+    "needs": "An application, then a contribution to a project.",
+    "note": "If you were a Google Summer of Code intern, you cannot take it.",
+    "check": {
+      "text": "It is for people who face under-representation or bias in tech. Check that this is you.",
+      "line": "We invite anyone from any background who faces under-representation, systemic bias, or discrimination in the technology industry of their country to apply."
+    },
+    "ownWords": null,
+    "facts": {
+      "place": {
+        "value": {
+          "mode": "remote",
+          "countries": [],
+          "cities": []
+        },
+        "line": "Outreachy is a paid, remote internship program. Outreachy's goal is to support people from groups underrepresented in tech. We help newcomers to free software and open source make their first contributions."
+      },
+      "students": {
+        "value": true,
+        "line": "Students in India are considered to be in the northern hemisphere, regardless of where their university is located."
+      },
+      "pay": {
+        "value": "paid",
+        "line": "Outreachy provides internships to work open source. People apply from all around the world. Interns work remotely, and are not required to move. Interns are paid a stipend of $7,000 USD for the three month internship."
+      },
+      "hours": {
+        "value": [30, 30],
+        "line": "You must be available for a full-time internship. Outreachy interns work 30 hours per week. The internship runs from Dec. 7, 2026 to March 8, 2027."
+      }
+    }
+  },
+  {
+    "id": "sob",
+    "name": "Summer of Bitcoin",
+    "organiser": "Summer of Bitcoin",
+    "kind": "open source",
+    "url": "https://www.summerofbitcoin.org/",
+    "checkedOn": "2027-01-01",
+    "read": true,
+    "opens": "2027-02-01",
+    "closes": null,
+    "usual": null,
+    "anyTime": false,
+    "pay": "A stipend in bitcoin",
+    "place": "Online",
+    "length": null,
+    "needs": null,
+    "note": "A pull request of low quality that an AI wrote can ban you from it.",
+    "check": null,
+    "ownWords": null,
+    "facts": {
+      "place": {
+        "value": {
+          "mode": "remote",
+          "countries": [],
+          "cities": []
+        },
+        "line": "A global, online summer internship program focused on introducing university students to bitcoin open-source development and design"
+      },
+      "students": {
+        "value": true,
+        "line": "A global, online summer internship program focused on introducing university students to bitcoin open-source development and design"
+      }
+    }
+  },
+  {
+    "id": "c4gt",
+    "name": "C4GT Dedicated Mentoring Program",
+    "organiser": "Code for GoodTech",
+    "kind": "open source",
+    "url": "https://codeforgoodtech.in/dmp-2026",
+    "checkedOn": "2027-01-01",
+    "read": false,
+    "opens": null,
+    "closes": null,
+    "usual": null,
+    "anyTime": false,
+    "pay": null,
+    "place": null,
+    "length": null,
+    "needs": null,
+    "note": null,
+    "check": null,
+    "ownWords": null,
+    "facts": {}
+  },
+  {
+    "id": "fossasia",
+    "name": "FOSSASIA coding programs",
+    "organiser": "FOSSASIA",
+    "kind": "open source",
+    "url": "https://fossasia.org/labs",
+    "checkedOn": "2027-01-01",
+    "read": true,
+    "opens": null,
+    "closes": null,
+    "usual": null,
+    "anyTime": false,
+    "pay": null,
+    "place": null,
+    "length": null,
+    "needs": null,
+    "note": "Contribute to a project first.",
+    "check": null,
+    "ownWords": null,
+    "facts": {
+      "students": {
+        "value": true,
+        "line": "FOSSASIA runs internship and coding programs for students to write code for our open source projects."
+      }
+    }
+  },
+  {
+    "id": "foss-united-soc",
+    "name": "Season of Commits",
+    "organiser": "FOSS United",
+    "kind": "open source",
+    "url": "https://forum.fossunited.org/t/season-of-commits-2026/7501",
+    "checkedOn": "2027-01-01",
+    "read": true,
+    "opens": null,
+    "closes": null,
+    "usual": null,
+    "anyTime": true,
+    "pay": "A small stipend",
+    "place": null,
+    "length": null,
+    "needs": null,
+    "note": "There is no application form. You join through a partner project or the FOSS Hack event.",
+    "check": null,
+    "ownWords": null,
+    "facts": {
+      "pay": {
+        "value": "paid",
+        "line": "The FOSS United Foundation provides a small stipend to support the work of the participants."
+      }
+    }
+  },
+  {
+    "id": "processing",
+    "name": "Processing Foundation Fellowship",
+    "organiser": "Processing Foundation",
+    "kind": "open source",
+    "url": "https://processingfoundation.org/programs/fellowships/",
+    "checkedOn": "2027-01-01",
+    "read": true,
+    "opens": null,
+    "closes": null,
+    "usual": null,
+    "anyTime": false,
+    "pay": null,
+    "place": null,
+    "length": null,
+    "needs": null,
+    "note": null,
+    "check": {
+      "text": "It names artists, educators and coders. Read if a student may apply.",
+      "line": "Since 2013, the Processing Foundation Fellowship has supported emerging artists, educators, and coders in imagining more just and equitable relationships with technology."
+    },
+    "ownWords": null,
+    "facts": {}
+  },
+  {
+    "id": "cohere",
+    "name": "Cohere Labs open science community",
+    "organiser": "Cohere",
+    "kind": "open source",
+    "url": "https://cohere.com/research",
+    "checkedOn": "2027-01-01",
+    "read": true,
+    "opens": null,
+    "closes": null,
+    "usual": null,
+    "anyTime": true,
+    "pay": null,
+    "place": null,
+    "length": null,
+    "needs": null,
+    "note": "It is a community, not an internship.",
+    "check": null,
+    "ownWords": null,
+    "facts": {
+      "students": {
+        "value": true,
+        "line": "You can also apply to join our open science community or follow us on LinkedIn and Twitter."
+      }
+    }
+  },
+  {
+    "id": "mats",
+    "name": "MATS",
+    "organiser": "MATS",
+    "kind": "AI safety",
+    "url": "https://www.matsprogram.org/faq",
+    "checkedOn": "2027-01-01",
+    "read": true,
+    "opens": "2026-12-17",
+    "closes": "2027-01-10",
+    "usual": null,
+    "anyTime": false,
+    "pay": "USD 6,400 a month, housing and travel",
+    "place": "Berkeley or London",
+    "length": "12 weeks from June, 40 hours a week",
+    "needs": "An application. Referees are asked at the last stage.",
+    "note": null,
+    "check": null,
+    "ownWords": {
+      "line": "LLMs may not be used to write any part of your application unless specific work tests or forms explicitly permit it. MATS monitors for LLM use, and applicants found to have used LLMs may be disqualified."
+    },
+    "facts": {
+      "place": {
+        "value": {
+          "mode": "on site",
+          "countries": ["United States", "United Kingdom"],
+          "cities": ["Berkeley", "London"]
+        },
+        "line": "The Summer 2027 program is a 40 hours per week commitment over 12 weeks and takes place in person in Berkeley, CA and London, UK (plus a small pilot office in DC)."
+      },
+      "students": {
+        "value": true,
+        "line": "Applicants who will be 18 years or older before the program start date are eligible to apply. Both US and non-US citizens are eligible to apply."
+      },
+      "permit": {
+        "value": "helped",
+        "line": "MATS is a scientific and educational seminar and independent research program, and provides J-1 visas for non-American participants."
+      },
+      "hours": {
+        "value": [40, 40],
+        "line": "The 12-week program requires fellows to commit 40 hours per week to their MATS research."
+      },
+      "months": {
+        "value": [3, 3],
+        "line": "Program dates: June 1 to August 20, 2027."
+      },
+      "starts": {
+        "value": "2027-06",
+        "line": "Stage 1 applications open on December 17, 2026 and close on January 10, 2027, EOD AoE. Offers start going out in mid-March, and the program starts on June 1, 2027."
+      },
+      "pay": {
+        "value": "paid",
+        "line": "MATS provides a stipend of $6,400/month for the 12-week main program. Fellows who take part for less than 40 hours per week, or for less than 12 weeks, receive a stipend in proportion to their participation."
+      }
+    }
+  },
+  {
+    "id": "spar",
+    "name": "SPAR",
+    "organiser": "Kairos",
+    "kind": "AI safety",
+    "url": "https://sparai.org/",
+    "checkedOn": "2027-01-01",
+    "read": true,
+    "opens": null,
+    "closes": "2027-01-13",
+    "usual": null,
+    "anyTime": false,
+    "pay": "Unpaid. Some projects give a stipend.",
+    "place": "Online",
+    "length": "3 months, 5 to 40 hours a week",
+    "needs": "An application for each project that you choose.",
+    "note": null,
+    "check": null,
+    "ownWords": {
+      "line": "Every free-response answer must be written by you, without AI writing, rewriting, or polishing (including Grammarly-style tools and AI translation)."
+    },
+    "facts": {
+      "place": {
+        "value": {
+          "mode": "remote",
+          "countries": [],
+          "cities": []
+        },
+        "line": "It's virtual and can be done part-time or full-time, so you can participate from anywhere."
+      },
+      "students": {
+        "value": true,
+        "line": "The program is open to undergraduate, graduate/PhD students, and professionals of different experience levels."
+      },
+      "hours": {
+        "value": [5, 40],
+        "line": "Spend 5-40 hours/week with your team on projects tackling large-scale risks from advanced AI. Receive structured support and regular feedback."
+      },
+      "months": {
+        "value": [3, 3],
+        "line": "SPAR is a three-month, flexible fellowship where experienced professionals and talented students work on AI safety, policy and fieldbuilding projects with professionals in the field."
+      },
+      "pay": {
+        "value": "unpaid",
+        "line": "If it helps, we can provide a letter confirming that SPAR is an unpaid volunteer program."
+      }
+    }
+  },
+  {
+    "id": "pivotal",
+    "name": "Pivotal AI Safety Fellowship",
+    "organiser": "Pivotal Research",
+    "kind": "AI safety",
+    "url": "https://www.pivotal-research.org/fellowships/ai-safety-fellowship",
+    "checkedOn": "2027-01-01",
+    "read": true,
+    "opens": null,
+    "closes": "2027-01-25",
+    "usual": null,
+    "anyTime": false,
+    "pay": "GBP 15,000 to 18,000, travel and housing",
+    "place": "London",
+    "length": "15 weeks from May, full time",
+    "needs": "An application, then a video interview and a work task.",
+    "note": "It can help with a visa, but it does not promise one.",
+    "check": null,
+    "ownWords": null,
+    "facts": {
+      "place": {
+        "value": {
+          "mode": "on site",
+          "countries": ["United Kingdom"],
+          "cities": ["London"]
+        },
+        "line": "It's an in-person programme in London. We make rare exceptions for people with a strong independent research track record. If you can't fully be in-person, apply either way and flag it in the form."
+      },
+      "students": {
+        "value": true,
+        "line": "Anyone 18 or older. We've had fellows from ML, philosophy, policy, physics, and biology. Your background matters less than motivation and ability."
+      },
+      "hours": {
+        "value": [40, 40],
+        "line": "The fellowship is full-time. Small side commitments are usually fine and you can mention them in your application."
+      },
+      "months": {
+        "value": [3, 4],
+        "line": "Spend 15 weeks in London doing high-impact AI safety research with expert mentorship."
+      },
+      "starts": {
+        "value": "2027-05",
+        "line": "17 May – 27 Aug 2027"
+      },
+      "pay": {
+        "value": "paid",
+        "line": "£15k–£18k stipend. Plus travel to London, £1,800/month housing for fellows based outside of London, and the compute you need for your research to succeed."
+      }
+    }
+  },
+  {
+    "id": "apart",
+    "name": "Apart Research Fellowship",
+    "organiser": "Apart Research",
+    "kind": "AI safety",
+    "url": "https://apartresearch.com/fellowships",
+    "checkedOn": "2027-01-01",
+    "read": true,
+    "opens": null,
+    "closes": null,
+    "usual": null,
+    "anyTime": false,
+    "pay": "No stipend, but compute and travel",
+    "place": "Online",
+    "length": "6 to 16 weeks, at least 10 hours a week",
+    "needs": null,
+    "note": "You join the main fellowship by invitation, after a weekend research sprint.",
+    "check": null,
+    "ownWords": null,
+    "facts": {
+      "place": {
+        "value": {
+          "mode": "remote",
+          "countries": [],
+          "cities": []
+        },
+        "line": "Both Fellowships are remote and part-time with compute, travel and publication support, requiring a minimum 10-hour per week commitment."
+      },
+      "students": {
+        "value": true,
+        "line": "Our current participants have a median of 4.3 years of professional experience; 74% are working professionals and 26% students. No formal credentials are required: you advance on your research output."
+      },
+      "hours": {
+        "value": [10, 10],
+        "line": "Both Fellowships are remote and part-time with compute, travel and publication support, requiring a minimum 10-hour per week commitment."
+      },
+      "pay": {
+        "value": "unpaid",
+        "line": "No stipend by default. Both programs cover API credits, compute and travel to present your work, and we help you apply for external funding. Some Partnered Fellowships pay stipends or prizes; their pages say."
+      }
+    }
+  },
+  {
+    "id": "era",
+    "name": "ERA:AI Fellowship",
+    "organiser": "ERA",
+    "kind": "AI safety",
+    "url": "https://erafellowship.org/",
+    "checkedOn": "2027-01-01",
+    "read": true,
+    "opens": null,
+    "closes": null,
+    "usual": null,
+    "anyTime": false,
+    "pay": "A paid stipend, meals, travel and visa",
+    "place": "Cambridge, UK",
+    "length": "10 weeks",
+    "needs": null,
+    "note": "Applications for the Winter 2027 round are closed.",
+    "check": null,
+    "ownWords": null,
+    "facts": {
+      "place": {
+        "value": {
+          "mode": "on site",
+          "countries": ["United Kingdom"],
+          "cities": ["Cambridge"]
+        },
+        "line": "The next iteration of the Cambridge ERA:AI Fellowships will be held in Cambridge, UK, for 10-weeks starting in January 2027."
+      },
+      "students": {
+        "value": true,
+        "line": "We welcome talented individuals from around the world at any career stage, who are motivated to contribute to AI safety and governance research."
+      },
+      "permit": {
+        "value": "helped",
+        "line": "Fellows are paid a competitive stipend. We also provide meals during working hours, and cover transport, visas, and some other research-related expenses for the duration of the Fellowship."
+      },
+      "months": {
+        "value": [2, 3],
+        "line": "The next iteration of the Cambridge ERA:AI Fellowships will be held in Cambridge, UK, for 10-weeks starting in January 2027."
+      },
+      "pay": {
+        "value": "paid",
+        "line": "Fellows are paid a competitive stipend. We also provide meals during working hours, and cover transport, visas, and some other research-related expenses for the duration of the Fellowship."
+      }
+    }
+  },
+  {
+    "id": "bluedot",
+    "name": "BlueDot Impact courses",
+    "organiser": "BlueDot Impact",
+    "kind": "AI safety",
+    "url": "https://bluedot.org/courses",
+    "checkedOn": "2027-01-01",
+    "read": true,
+    "opens": null,
+    "closes": null,
+    "usual": null,
+    "anyTime": true,
+    "pay": "Nothing. It is a course.",
+    "place": "Online",
+    "length": null,
+    "needs": null,
+    "note": "It is a course, not an internship. Each round has its own last day.",
+    "check": null,
+    "ownWords": null,
+    "facts": {
+      "place": {
+        "value": {
+          "mode": "remote",
+          "countries": [],
+          "cities": []
+        },
+        "line": "Online AI safety courses and project sprints"
+      },
+      "students": {
+        "value": true,
+        "line": "For anyone serious about making AI go well. Most people start here."
+      }
+    }
+  },
+  {
+    "id": "aisc",
+    "name": "AI Safety Camp",
+    "organiser": "AI Safety Camp",
+    "kind": "AI safety",
+    "url": "https://www.aisafety.camp/",
+    "checkedOn": "2027-01-01",
+    "read": true,
+    "opens": "2026-11-15",
+    "closes": "2026-11-29",
+    "usual": null,
+    "anyTime": false,
+    "pay": null,
+    "place": "Online",
+    "length": "January to April, 10 hours a week",
+    "needs": null,
+    "note": null,
+    "check": null,
+    "ownWords": null,
+    "facts": {
+      "place": {
+        "value": {
+          "mode": "remote",
+          "countries": [],
+          "cities": []
+        },
+        "line": "AI Safety Camp (AISC) is an online part time AI safety research program. You join AISC by joining one of the projects, and you join a project by applying here."
+      },
+      "hours": {
+        "value": [10, 10],
+        "line": "When you apply for a project, keep in mind that all collaborators are expected to work 10 hours/week and join weekly meetings."
+      }
+    }
+  },
+  {
+    "id": "lasr",
+    "name": "LASR Labs",
+    "organiser": "Arcadia Impact",
+    "kind": "AI safety",
+    "url": "https://arcadiaimpact.org/lasr",
+    "checkedOn": "2027-01-01",
+    "read": true,
+    "opens": null,
+    "closes": null,
+    "usual": null,
+    "anyTime": false,
+    "pay": null,
+    "place": "London",
+    "length": "13 weeks, 40 hours a week",
+    "needs": null,
+    "note": "The January 2027 round is closed. The next ones are in summer and autumn 2027.",
+    "check": null,
+    "ownWords": null,
+    "facts": {
+      "place": {
+        "value": {
+          "mode": "on site",
+          "countries": ["United Kingdom"],
+          "cities": ["London"]
+        },
+        "line": "In person, London"
+      },
+      "permit": {
+        "value": "helped",
+        "line": "You will be given support with visas. If you’re not a UK national and you would like to apply to the programme, feel free to email erin[at]lasrlabs.org for more information."
+      },
+      "hours": {
+        "value": [40, 40],
+        "line": "This is a full time programme with an expectation of 40 hours per week work."
+      },
+      "months": {
+        "value": [3, 3],
+        "line": "13 weeks"
+      }
+    }
+  },
+  {
+    "id": "lossfunk",
+    "name": "Lossfunk Residency",
+    "organiser": "Lossfunk",
+    "kind": "AI safety",
+    "url": "https://lossfunk.com/residency/",
+    "checkedOn": "2027-01-01",
+    "read": true,
+    "opens": null,
+    "closes": null,
+    "usual": null,
+    "anyTime": true,
+    "pay": null,
+    "place": "Bengaluru, some days each week",
+    "length": "6 weeks, 15 hours a week or more",
+    "needs": null,
+    "note": "New batches open through the year.",
+    "check": null,
+    "ownWords": null,
+    "facts": {
+      "place": {
+        "value": {
+          "mode": "hybrid",
+          "countries": ["India"],
+          "cities": ["Bengaluru"]
+        },
+        "line": "Apply to join Lossfunk Residency, a six-week on-site program in Bangalore for creators and builders. You can either join it full-time, or part time along with your day job."
+      },
+      "hours": {
+        "value": [15, 15],
+        "line": "We expect you to spend at least 15 hours a week on your project + work from the hackhouse at least a few days in a week."
+      },
+      "months": {
+        "value": [1, 2],
+        "line": "It's a 6-week residency."
+      }
+    }
+  },
+  {
+    "id": "caltech",
+    "name": "Caltech SURF",
+    "organiser": "Caltech",
+    "kind": "research abroad",
+    "url": "https://sfp.caltech.edu/undergraduate-research/programs/surf/eligibility_requirements",
+    "datesUrl": "https://sfp.caltech.edu/undergraduate-research/programs/surf/application_information",
+    "checkedOn": "2027-01-01",
+    "read": true,
+    "opens": null,
+    "closes": "2027-02-22",
+    "usual": null,
+    "anyTime": false,
+    "pay": null,
+    "place": "Pasadena, United States",
+    "length": "10 weeks in summer",
+    "needs": "A Caltech mentor, a proposal and two recommendation letters.",
+    "note": null,
+    "check": {
+      "text": "You need a grade average of 2.5 of 4 and a mentor at Caltech.",
+      "line": "Have a cumulative GPA of at least 2.5/4.0 (for non-U.S. scales, try using a site like Scholaro)"
+    },
+    "ownWords": null,
+    "facts": {
+      "place": {
+        "value": {
+          "mode": "on site",
+          "countries": ["United States"],
+          "cities": ["Pasadena"]
+        },
+        "line": "International students are eligible to participate in SURF on the Caltech campus."
+      },
+      "students": {
+        "value": true,
+        "line": "Be a continuing undergraduate student and eligible for fall term registration* (students in an integrated BS and Masters program are eligible only if a BS degree has not been conferred)"
+      },
+      "months": {
+        "value": [2, 3],
+        "line": "To participate in the project for the full ten-week period"
+      }
+    }
+  },
+  {
+    "id": "oist",
+    "name": "OIST Research Internship",
+    "organiser": "OIST",
+    "kind": "research abroad",
+    "url": "https://www.oist.jp/admissions/research-internship/apply-research-internship",
+    "checkedOn": "2027-01-01",
+    "read": false,
+    "opens": null,
+    "closes": null,
+    "usual": null,
+    "anyTime": false,
+    "pay": null,
+    "place": null,
+    "length": null,
+    "needs": null,
+    "note": null,
+    "check": null,
+    "ownWords": null,
+    "facts": {}
+  },
+  {
+    "id": "ista-sci",
+    "name": "ISTA Scientific Internship",
+    "organiser": "ISTA Austria",
+    "kind": "research abroad",
+    "url": "https://phd.pages.ista.ac.at/scientific-internships/",
+    "checkedOn": "2027-01-01",
+    "read": true,
+    "opens": null,
+    "closes": null,
+    "usual": null,
+    "anyTime": true,
+    "pay": null,
+    "place": "Klosterneuburg, Austria",
+    "length": "2 months or more",
+    "needs": "Email a group leader. Start at least 3 months after that.",
+    "note": null,
+    "check": null,
+    "ownWords": null,
+    "facts": {
+      "place": {
+        "value": {
+          "mode": "on site",
+          "countries": ["Austria"],
+          "cities": ["Klosterneuburg"]
+        },
+        "line": "If you are offered employment as an intern at ISTA and you are not from an EU/EEA country or Switzerland, you will need to apply for a visa in order to legally work and reside in Austria."
+      },
+      "students": {
+        "value": true,
+        "line": "Students from any country in the world who are either pursuing or have obtained a bachelor’s or a master’s degree in the natural or computer sciences, mathematics or any related discipline are eligible to apply for a scientific intern position at ISTA."
+      }
+    }
+  },
+  {
+    "id": "mpi-cs",
+    "name": "Max Planck computer science internships",
+    "organiser": "Max Planck Institutes",
+    "kind": "research abroad",
+    "url": "https://www.cis.mpg.de/internships/",
+    "checkedOn": "2027-01-01",
+    "read": true,
+    "opens": null,
+    "closes": null,
+    "usual": null,
+    "anyTime": true,
+    "pay": "A stipend, housing and travel",
+    "place": "Germany",
+    "length": null,
+    "needs": "CV, transcripts and one reference.",
+    "note": "Summer places close on 1 November of the year before. Other months have no fixed last day.",
+    "check": {
+      "text": "It expects what you learn in the first three years of a computer science degree.",
+      "line": "Internships are open to exceptional Bachelors, Masters, and Doctoral students worldwide with a basic background in Computer Science (roughly, the first three years of a standard Computer Science Bachelors program by the start of the internship) and an interest in CS research."
+    },
+    "ownWords": null,
+    "facts": {
+      "place": {
+        "value": {
+          "mode": "on site",
+          "countries": ["Germany"],
+          "cities": []
+        },
+        "line": "If you are selected for an internship and need a visa to come to Germany for your internship, we will provide you necessary documents to obtain the visa."
+      },
+      "students": {
+        "value": true,
+        "line": "Internships are open to exceptional Bachelors, Masters, and Doctoral students worldwide, as well as exceptional individuals from industry interested in gaining academic research experience in computer science."
+      },
+      "pay": {
+        "value": "paid",
+        "line": "All interns receive a monthly stipend that is sufficient to comfortably cover living costs."
+      }
+    }
+  },
+  {
+    "id": "cactus",
+    "name": "CaCTüS Summer Internship",
+    "organiser": "Max Planck, Tübingen",
+    "kind": "research abroad",
+    "url": "https://projects.tuebingen.mpg.de/program",
+    "checkedOn": "2027-01-01",
+    "read": true,
+    "opens": null,
+    "closes": null,
+    "usual": null,
+    "anyTime": false,
+    "pay": "A monthly salary and flights",
+    "place": "Tübingen or Stuttgart",
+    "length": "3 months from July",
+    "needs": null,
+    "note": null,
+    "check": {
+      "text": "It is for students who face personal, money, region or social barriers.",
+      "line": "The CaCTüS Internship specifically addresses motivated students who are constrained by personal, financial, regional or societal issues that negatively affect their future education."
+    },
+    "ownWords": null,
+    "facts": {
+      "place": {
+        "value": {
+          "mode": "on site",
+          "countries": ["Germany"],
+          "cities": ["Tübingen"]
+        },
+        "line": "Interns will have the chance to come to Tübingen or Stuttgart for a paid, three-months internship."
+      },
+      "year": {
+        "value": [2, 5],
+        "line": "students that have not yet finished their Bachelor’s degree must have completed at least 4 semesters (i.e. 2 years) of their studies before the internship starts"
+      },
+      "permit": {
+        "value": "helped",
+        "line": "We will support accepted students who require a visa in the process as best as we can."
+      },
+      "months": {
+        "value": [3, 3],
+        "line": "are available for the entire duration of 90 days between 1st July and 30th September 2027 (note: due to visa regulations you cannot extend your stay in the country beyond 90 days)."
+      },
+      "starts": {
+        "value": "2027-07",
+        "line": "are available for the entire duration of 90 days between 1st July and 30th September 2027 (note: due to visa regulations you cannot extend your stay in the country beyond 90 days)."
+      },
+      "pay": {
+        "value": "paid",
+        "line": "Interns will have the chance to come to Tübingen or Stuttgart for a paid, three-months internship."
+      }
+    }
+  },
+  {
+    "id": "eth-ssrf",
+    "name": "ETH Student Summer Research Fellowship",
+    "organiser": "ETH Zurich",
+    "kind": "research abroad",
+    "url": "https://inf.ethz.ch/studies/summer-research-fellowship/how-to-apply.html",
+    "checkedOn": "2027-01-01",
+    "read": true,
+    "opens": "2026-11-01",
+    "closes": "2026-12-16",
+    "usual": null,
+    "anyTime": false,
+    "pay": "CHF 4,000, travel and visa",
+    "place": "Zurich, Switzerland",
+    "length": "July and August",
+    "needs": null,
+    "note": null,
+    "check": {
+      "text": "You must finish your degree the year after the fellowship or after that.",
+      "line": "Your expected graduation date in your current study programme (bachelor or master) is earliest in spring the year after the fellowship"
+    },
+    "ownWords": null,
+    "facts": {
+      "place": {
+        "value": {
+          "mode": "on site",
+          "countries": ["Switzerland"],
+          "cities": ["Zurich"]
+        },
+        "line": "How to apply – Department of Computer Science | ETH Zurich"
+      },
+      "year": {
+        "value": [2, 3],
+        "line": "You will have completed two years of study by start of the programme (master students naturally satisfy this condition)"
+      },
+      "permit": {
+        "value": "helped",
+        "line": "Fellows will receive a stipend of CHF 4,000 to cover housing and living expenses. Travel and visa expenses will be covered as well. Students can claim the travel costs against receipts at the beginning of the programme."
+      },
+      "months": {
+        "value": [2, 2],
+        "line": "The programme will take place from 2nd July – 27 August 2027."
+      },
+      "starts": {
+        "value": "2027-07",
+        "line": "The programme will take place from 2nd July – 27 August 2027."
+      },
+      "pay": {
+        "value": "paid",
+        "line": "Fellows will receive a stipend of CHF 4,000 to cover housing and living expenses. Travel and visa expenses will be covered as well. Students can claim the travel costs against receipts at the beginning of the programme."
+      }
+    }
+  },
+  {
+    "id": "epfl",
+    "name": "Summer@EPFL",
+    "organiser": "EPFL",
+    "kind": "research abroad",
+    "url": "https://summer.epfl.ch/",
+    "checkedOn": "2027-01-01",
+    "read": true,
+    "opens": "2027-11",
+    "closes": "2027-11-28",
+    "usual": null,
+    "anyTime": false,
+    "pay": "CHF 1,800 a month and travel",
+    "place": "Lausanne, Switzerland",
+    "length": "2 to 3 months in summer",
+    "needs": null,
+    "note": null,
+    "check": null,
+    "ownWords": null,
+    "facts": {
+      "place": {
+        "value": {
+          "mode": "on site",
+          "countries": ["Switzerland"],
+          "cities": ["Lausanne"]
+        },
+        "line": "A summer fellowship at EPFL is a highly motivating learning experience in a competitive research environment, and it is also a great way to get familiar with another culture, to start building a network of connections in Switzerland, and to get prepared for a global career!"
+      },
+      "year": {
+        "value": [2, 5],
+        "line": "At the time of application, applicants must be enrolled in the 2nd year Bachelor or above (therefore, all applicants must have successfully completed at least their 1st year of the Bachelor's programme)."
+      },
+      "college": {
+        "value": true,
+        "line": "Fellowships are awarded to students enrolled in BSc, BTech, MSc, MTech, or equivalent programmes in Computer Science, Computer Engineering, Telecommunications, or Electrical Engineering."
+      },
+      "pay": {
+        "value": "paid",
+        "line": "Accepted students will receive a living allowance of CHF 1,800.- per month (pro rata to the actual duration) and a refund of travelling costs (2nd class train ticket or low-cost/economy airfare)."
+      }
+    }
+  },
+  {
+    "id": "utrip",
+    "name": "UTRIP",
+    "organiser": "University of Tokyo",
+    "kind": "research abroad",
+    "url": "https://www.s.u-tokyo.ac.jp/en/utrip/apply-now/",
+    "checkedOn": "2027-01-01",
+    "read": true,
+    "opens": "2026-11-12",
+    "closes": "2026-12-25",
+    "usual": null,
+    "anyTime": false,
+    "pay": null,
+    "place": "Tokyo",
+    "length": "6 weeks in summer, full time",
+    "needs": "One recommendation letter and an English test score.",
+    "note": null,
+    "check": null,
+    "ownWords": null,
+    "facts": {
+      "place": {
+        "value": {
+          "mode": "on site",
+          "countries": ["Japan"],
+          "cities": ["Tokyo"]
+        },
+        "line": "Be able to present coverage of a health insurance plan that is effective during the internship program before arriving in Japan."
+      },
+      "year": {
+        "value": [2, 5],
+        "line": "Have completed at least one full year in a Bachelor's degree program at the time of application."
+      },
+      "months": {
+        "value": [1, 2],
+        "line": "To participate in the project for the full six-week period"
+      }
+    }
+  },
+  {
+    "id": "kaust",
+    "name": "KAUST Visiting Student Research Program",
+    "organiser": "KAUST",
+    "kind": "research abroad",
+    "url": "https://admissions.kaust.edu.sa/study/internships",
+    "checkedOn": "2027-01-01",
+    "read": true,
+    "opens": null,
+    "closes": null,
+    "usual": null,
+    "anyTime": true,
+    "pay": "USD 1,000 a month, housing and flights",
+    "place": "Saudi Arabia",
+    "length": "2 to 6 months",
+    "needs": "One letter from a teacher, transcripts and a passport. There is no fee.",
+    "note": null,
+    "check": null,
+    "ownWords": null,
+    "facts": {
+      "place": {
+        "value": {
+          "mode": "on site",
+          "countries": ["Saudi Arabia"],
+          "cities": []
+        },
+        "line": "Kingdom of Saudi Arabia"
+      },
+      "year": {
+        "value": [3, 5],
+        "line": "Undergraduate students in 3rd year or above and master’s students."
+      },
+      "months": {
+        "value": [2, 6],
+        "line": "No, internships must be a minimum of 2 and a maximum of 6 months in duration."
+      },
+      "pay": {
+        "value": "paid",
+        "line": "USD $1000 Monthly Stipend"
+      }
+    }
+  },
+  {
+    "id": "mitacs",
+    "name": "Mitacs Globalink Research Internship",
+    "organiser": "Mitacs",
+    "kind": "research abroad",
+    "url": "https://www.mitacs.ca/our-programs/globalink-research-internship-students/",
+    "checkedOn": "2027-01-01",
+    "read": true,
+    "opens": null,
+    "closes": null,
+    "usual": null,
+    "anyTime": false,
+    "pay": "Flights, housing and food money",
+    "place": "Canada",
+    "length": "12 weeks, May to October",
+    "needs": "3 to 10 projects in at least three provinces.",
+    "note": "Applications for summer 2027 are closed. Indian nationals only. In 2027, students of IITs cannot apply.",
+    "check": {
+      "text": "Only listed colleges in India can apply. Check that yours is on the list.",
+      "line": "– If your institution is not listed, you are not eligible to apply."
+    },
+    "ownWords": null,
+    "facts": {
+      "place": {
+        "value": {
+          "mode": "on site",
+          "countries": ["Canada"],
+          "cities": []
+        },
+        "line": "Funding to contribute to the cost of a round-trip airfare to Canada (amount varies depending on country of origin)"
+      },
+      "students": {
+        "value": true,
+        "line": "Be enrolled in a full-time undergraduate or combined undergraduate/master’s program at an eligible institution (see list of eligible institutions by country)"
+      },
+      "months": {
+        "value": [3, 3],
+        "line": "Be available to complete an internship lasting 12 consecutive weeks between May 1 and October 31."
+      }
+    }
+  },
+  {
+    "id": "cern-summer",
+    "name": "CERN Summer Student Programme",
+    "organiser": "CERN",
+    "kind": "research abroad",
+    "url": "https://careers.cern/jobs/cern-summer-student-programme-2026-member-and-non-member-state",
+    "checkedOn": "2027-01-01",
+    "read": true,
+    "opens": null,
+    "closes": "2027-01-21",
+    "usual": null,
+    "anyTime": false,
+    "pay": null,
+    "place": "Geneva, Switzerland",
+    "length": "8 to 13 weeks in summer",
+    "needs": "A reference letter and transcripts.",
+    "note": null,
+    "check": null,
+    "ownWords": null,
+    "facts": {
+      "place": {
+        "value": {
+          "mode": "on site",
+          "countries": ["Switzerland"],
+          "cities": ["Geneva"]
+        },
+        "line": "Geneva, Switzerland SUMM-2027 Ideal start date: 14/06/2027"
+      },
+      "year": {
+        "value": [3, 5],
+        "line": "You are a Bachelor’s or Master’s student (not a PhD candidate) , and you have completed at least 6 semesters (3 academic years) of full-time university studies in the required field by the start of the summer."
+      }
+    }
+  },
+  {
+    "id": "cern-openlab",
+    "name": "CERN openlab Summer Student",
+    "organiser": "CERN openlab",
+    "kind": "research abroad",
+    "url": "https://openlab.web.cern.ch/faqs-summer-student-programme",
+    "checkedOn": "2027-01-01",
+    "read": true,
+    "opens": null,
+    "closes": null,
+    "usual": null,
+    "anyTime": false,
+    "pay": "CHF 94 a day and a travel sum",
+    "place": "Geneva, Switzerland",
+    "length": "9 weeks from June",
+    "needs": null,
+    "note": null,
+    "check": null,
+    "ownWords": null,
+    "facts": {
+      "place": {
+        "value": {
+          "mode": "on site",
+          "countries": ["Switzerland"],
+          "cities": ["Geneva"]
+        },
+        "line": "Switzerland"
+      },
+      "year": {
+        "value": [3, 5],
+        "line": "→ You are a Bachelor or Master student (not PhD) with a strong computing profile and will have completed, by summer 2027, at least 6 semesters (3 academic years) of full-time studies in the field at university level."
+      },
+      "months": {
+        "value": [2, 3],
+        "line": "The programme lasts nine weeks, starting on 21 or 28 June 2027."
+      },
+      "pay": {
+        "value": "paid",
+        "line": "→ The total sum of the scholarship is of 94 CHF per calendar day (net of tax)."
+      }
+    }
+  },
+  {
+    "id": "ntu-gcf",
+    "name": "NTU Global Connect Fellowship",
+    "organiser": "NTU Singapore",
+    "kind": "research abroad",
+    "url": "https://www.ntu.edu.sg/about-us/global/global-connect-fellowship",
+    "checkedOn": "2027-01-01",
+    "read": true,
+    "opens": "2027-01-15",
+    "closes": "2027-02-15",
+    "usual": null,
+    "anyTime": false,
+    "pay": "SGD 5,000 and a room",
+    "place": "Singapore",
+    "length": "July and August",
+    "needs": null,
+    "note": null,
+    "check": null,
+    "ownWords": null,
+    "facts": {
+      "place": {
+        "value": {
+          "mode": "on site",
+          "countries": ["Singapore"],
+          "cities": []
+        },
+        "line": "As a Global Research Fellow, you will take part in cutting-edge research carried out at NTU Singapore, a world-leading research-intensive public university."
+      },
+      "batch": {
+        "value": [2027, 2028],
+        "line": "Final year Bachelor's or Master's students graduating in 2027 or 2028 are eligible for GCF Intake. The Fellowship will be for 2 months. All applicants will be informed of the result of their application by end May 2027."
+      },
+      "months": {
+        "value": [2, 2],
+        "line": "Final year Bachelor's or Master's students graduating in 2027 or 2028 are eligible for GCF Intake. The Fellowship will be for 2 months. All applicants will be informed of the result of their application by end May 2027."
+      }
+    }
+  },
+  {
+    "id": "tigp",
+    "name": "Taiwan International Internship Program",
+    "organiser": "Academia Sinica",
+    "kind": "research abroad",
+    "url": "https://tigp.sinica.edu.tw/pages/3127",
+    "checkedOn": "2027-01-01",
+    "read": true,
+    "opens": "2026-12-15",
+    "closes": "2027-01-15",
+    "usual": null,
+    "anyTime": false,
+    "pay": "NTD 30,000 a month and half of the airfare",
+    "place": "Taipei",
+    "length": "2 months, May to August",
+    "needs": null,
+    "note": null,
+    "check": null,
+    "ownWords": null,
+    "facts": {
+      "place": {
+        "value": {
+          "mode": "on site",
+          "countries": ["Taiwan"],
+          "cities": ["Taipei"]
+        },
+        "line": "NTD 30,000/month stipend (before tax) and half of the cheapest route round-trip airfare of an economy class from the intern's hometown to Taipei."
+      },
+      "year": {
+        "value": [4, 5],
+        "line": "Undergraduate students in their final year"
+      },
+      "months": {
+        "value": [2, 2],
+        "line": "Internship Duration: 2 months"
+      },
+      "pay": {
+        "value": "paid",
+        "line": "NTD 30,000/month stipend (before tax) and half of the cheapest route round-trip airfare of an economy class from the intern's hometown to Taipei."
+      }
+    }
+  },
+  {
+    "id": "riken-ipa",
+    "name": "RIKEN International Program Associate",
+    "organiser": "RIKEN",
+    "kind": "research abroad",
+    "url": "https://www.riken.jp/en/careers/programs/ipa/",
+    "checkedOn": "2027-01-01",
+    "read": true,
+    "opens": null,
+    "closes": null,
+    "usual": 4,
+    "anyTime": false,
+    "pay": "A daily allowance and housing",
+    "place": "Japan",
+    "length": null,
+    "needs": null,
+    "note": "Calls open in April and September.",
+    "check": null,
+    "ownWords": null,
+    "facts": {
+      "degree": {
+        "value": "phd",
+        "line": "A graduate student enrolled in a PhD program at a Japanese or an overseas university which has entered into a joint graduate school partnership program with RIKEN, or is in the process of entering into an agreement."
+      }
+    }
+  },
+  {
+    "id": "jncasr",
+    "name": "JNCASR Summer Research Fellowship",
+    "organiser": "JNCASR",
+    "kind": "research in India",
+    "url": "https://www.jncasr.ac.in/academic/fandeprogrammes/srfp/",
+    "checkedOn": "2027-01-01",
+    "read": true,
+    "opens": null,
+    "closes": null,
+    "usual": null,
+    "anyTime": false,
+    "pay": "Rs 12,500 a month and travel",
+    "place": "Bengaluru",
+    "length": "2 months, April to July",
+    "needs": "65% marks, and Mathematics in Class 10 and 12.",
+    "note": null,
+    "check": {
+      "text": "It names subjects for each course, and computer science is not one. Ask if yours counts.",
+      "line": "Students pursuing undergraduate or postgraduate programmes in Science, Engineering, Pharmacy, Technology, Medicine, Agriculture or Veterinary Sciences are eligible to apply."
+    },
+    "ownWords": null,
+    "facts": {
+      "students": {
+        "value": true,
+        "line": "Students pursuing undergraduate or postgraduate programmes in Science, Engineering, Pharmacy, Technology, Medicine, Agriculture or Veterinary Sciences are eligible to apply."
+      },
+      "place": {
+        "value": {
+          "mode": "on site",
+          "countries": ["India"],
+          "cities": ["Bengaluru"]
+        },
+        "line": "The programme provides undergraduate and postgraduate students in Science and Engineering with an opportunity to undertake two months of research training under the guidance of scientists at the Centre and other premier institutes in the country in areas of their interest during April to July."
+      },
+      "months": {
+        "value": [2, 2],
+        "line": "The programme provides undergraduate and postgraduate students in Science and Engineering with an opportunity to undertake two months of research training under the guidance of scientists at the Centre and other premier institutes in the country in areas of their interest during April to July."
+      },
+      "pay": {
+        "value": "paid",
+        "line": "Selected students receive a fellowship of ₹12,500 per month, along with travel support."
+      }
+    }
+  },
+  {
+    "id": "surge",
+    "name": "SURGE",
+    "organiser": "IIT Kanpur",
+    "kind": "research in India",
+    "url": "https://iitk.ac.in/ooa/surge/",
+    "checkedOn": "2027-01-01",
+    "read": true,
+    "opens": null,
+    "closes": null,
+    "usual": 1,
+    "anyTime": false,
+    "pay": "Rs 16,000. You also pay fees and hostel charges.",
+    "place": "Kanpur",
+    "length": "8 weeks, May to July",
+    "needs": "A proposal, two recommendation letters and Rs 750.",
+    "note": null,
+    "check": {
+      "text": "You need a CPI of 6.0 or more.",
+      "line": "Minimum CPI: 6.0 (60%)"
+    },
+    "ownWords": null,
+    "facts": {
+      "place": {
+        "value": {
+          "mode": "on site",
+          "countries": ["India"],
+          "cities": ["Kanpur"]
+        },
+        "line": "Students report to IIT Kanpur for the SURGE Inauguration and roughly eight weeks of hands-on research under faculty mentors."
+      },
+      "year": {
+        "value": [3, 3],
+        "line": "B.Tech / B.E. / B.Arch / BS - V/VI sem; Five-year Dual Degree - V/VI sem; B.Sc / B.A. - III/IV sem"
+      },
+      "months": {
+        "value": [2, 2],
+        "line": "Students report to IIT Kanpur for the SURGE Inauguration and roughly eight weeks of hands-on research under faculty mentors."
+      },
+      "pay": {
+        "value": "paid",
+        "line": "Awarded to selected candidates only, paid during the programme duration."
+      }
+    }
+  },
+  {
+    "id": "iitgn-srip",
+    "name": "Summer Research Internship Program",
+    "organiser": "IIT Gandhinagar",
+    "kind": "research in India",
+    "url": "https://srip.iitgn.ac.in/info/guidelines",
+    "checkedOn": "2027-01-01",
+    "read": true,
+    "opens": null,
+    "closes": "2026-03-05",
+    "usual": null,
+    "anyTime": false,
+    "pay": "Rs 2,000 a week",
+    "place": "Gandhinagar",
+    "length": "8 weeks or more",
+    "needs": null,
+    "note": null,
+    "check": null,
+    "ownWords": null,
+    "facts": {
+      "students": {
+        "value": true,
+        "line": "For whom (Eligibility): Students pursuing a bachelor’s or master’s degree at a prominent institution in India."
+      },
+      "college": {
+        "value": true,
+        "line": "For whom (Eligibility): Students pursuing a bachelor’s or master’s degree at a prominent institution in India."
+      },
+      "place": {
+        "value": {
+          "mode": "on site",
+          "countries": ["India"],
+          "cities": ["Gandhinagar"]
+        },
+        "line": "In-person/offline mode: In this mode, the students are expected to work on the project in-person and interact with the faculty mentor on a regular basis while staying on campus."
+      },
+      "months": {
+        "value": [2, 3],
+        "line": "Duration: At least 8 weeks within summer break of IITGN. The last date for receiving applications is March 5, 2026."
+      },
+      "pay": {
+        "value": "paid",
+        "line": "Weekly stipend of Rs. 2000 will be paid after completion of the internship. The stipend for faculty funded projects, however, may vary."
+      }
+    }
+  },
+  {
+    "id": "iitr-spark",
+    "name": "SPARK",
+    "organiser": "IIT Roorkee",
+    "kind": "research in India",
+    "url": "https://spark.iitr.ac.in/",
+    "checkedOn": "2027-01-01",
+    "read": false,
+    "opens": null,
+    "closes": null,
+    "usual": null,
+    "anyTime": false,
+    "pay": null,
+    "place": null,
+    "length": null,
+    "needs": null,
+    "note": null,
+    "check": null,
+    "ownWords": null,
+    "facts": {}
+  },
+  {
+    "id": "iith-sure",
+    "name": "SURE",
+    "organiser": "IIT Hyderabad",
+    "kind": "research in India",
+    "url": "https://iith.ac.in/news/2026/02/27/Summer-Undergraduate-Research-Exposure/",
+    "checkedOn": "2027-01-01",
+    "read": true,
+    "opens": null,
+    "closes": "2026-03-14",
+    "usual": null,
+    "anyTime": false,
+    "pay": "Rs 7,500 a month and a free room",
+    "place": "Hyderabad",
+    "length": "1 to 2 months, May to July, full time",
+    "needs": "A certificate of your rank from the head of your college.",
+    "note": null,
+    "check": {
+      "text": "Your marks must be at the top of your class.",
+      "line": "Selection may depend upon consistently brilliant academic performance (Relative rank in the class/University), work carried out by the student besides his regular academic work, participation/recognition in competitions such as Olympiads, National Talent Search Exams, and performance in the interview."
+    },
+    "ownWords": null,
+    "facts": {
+      "year": {
+        "value": [2, 3],
+        "line": "Should be a first year MSc (Maths/Physics/Chemistry/Biology) OR MA first Year OR the 2nd/3rd Year B.Tech./B.Des. (All branches) OR the 3rd/4th Year Integrated B.Tech.-M.Tech. program."
+      },
+      "place": {
+        "value": {
+          "mode": "on site",
+          "countries": ["India"],
+          "cities": ["Hyderabad"]
+        },
+        "line": "Hostel accommodation provided in IITH student hostels."
+      },
+      "hours": {
+        "value": [40, 40],
+        "line": "The applicant should be able to work full time (minimum one month) for the Internship. Part-time/online internship is not allowed."
+      },
+      "months": {
+        "value": [1, 2],
+        "line": "The applicant should be able to work full time (minimum one month) for the Internship. Part-time/online internship is not allowed."
+      }
+    }
+  },
+  {
+    "id": "iiserb",
+    "name": "IISER Bhopal Summer Internship",
+    "organiser": "IISER Bhopal",
+    "kind": "research in India",
+    "url": "https://iiserb.ac.in/assets/all_upload/doaa/IISER_Bhopal_Summer_Internship.pdf",
+    "checkedOn": "2027-01-01",
+    "read": false,
+    "opens": null,
+    "closes": null,
+    "usual": null,
+    "anyTime": false,
+    "pay": null,
+    "place": null,
+    "length": null,
+    "needs": null,
+    "note": null,
+    "check": null,
+    "ownWords": null,
+    "facts": {}
+  },
+  {
+    "id": "iisermohali",
+    "name": "IISER Mohali Summer Research Program",
+    "organiser": "IISER Mohali",
+    "kind": "research in India",
+    "url": "https://www.iisermohali.ac.in/admission-news/summer-research-program",
+    "checkedOn": "2027-01-01",
+    "read": true,
+    "opens": null,
+    "closes": "2026-04-25",
+    "usual": null,
+    "anyTime": false,
+    "pay": "No general stipend",
+    "place": "Mohali",
+    "length": "6 to 8 weeks",
+    "needs": null,
+    "note": null,
+    "check": {
+      "text": "It names BSc and MSc students. Ask if your degree counts.",
+      "line": "Selected students at the level of BSc (Second Year/Third Year), MSc (First Year) or equivalent will be able to spend 6-8 weeks at IISER Mohali during the summer in order to work on specific summer projects with IISER Mohali faculty."
+    },
+    "ownWords": null,
+    "facts": {
+      "year": {
+        "value": [2, 3],
+        "line": "Selected students at the level of BSc (Second Year/Third Year), MSc (First Year) or equivalent will be able to spend 6-8 weeks at IISER Mohali during the summer in order to work on specific summer projects with IISER Mohali faculty."
+      },
+      "place": {
+        "value": {
+          "mode": "on site",
+          "countries": ["India"],
+          "cities": ["Mohali"]
+        },
+        "line": "Selected students at the level of BSc (Second Year/Third Year), MSc (First Year) or equivalent will be able to spend 6-8 weeks at IISER Mohali during the summer in order to work on specific summer projects with IISER Mohali faculty."
+      },
+      "months": {
+        "value": [2, 2],
+        "line": "Duration: The minimum period of summer research is six weeks and the maximum period is eight weeks."
+      }
+    }
+  },
+  {
+    "id": "iiserpune",
+    "name": "IISER Pune Summer Student Programmes",
+    "organiser": "IISER Pune",
+    "kind": "research in India",
+    "url": "https://www.iiserpune.ac.in/SummerStudentProgrammes",
+    "checkedOn": "2027-01-01",
+    "read": true,
+    "opens": null,
+    "closes": null,
+    "usual": null,
+    "anyTime": false,
+    "pay": null,
+    "place": "Pune",
+    "length": null,
+    "needs": null,
+    "note": null,
+    "check": null,
+    "ownWords": null,
+    "facts": {
+      "students": {
+        "value": true,
+        "line": "IISER Pune invites applications from research oriented students to participate in its Summer Student Programmes."
+      },
+      "place": {
+        "value": {
+          "mode": "on site",
+          "countries": ["India"],
+          "cities": ["Pune"]
+        },
+        "line": "Successful applicants will have an opportunity to participate in the research programmes of IISER-Pune faculty."
+      }
+    }
+  },
+  {
+    "id": "iitd-srf",
+    "name": "IIT Delhi Summer Research Fellowship",
+    "organiser": "IIT Delhi",
+    "kind": "research in India",
+    "url": "https://home.iitd.ac.in/uploads/PROSPECTUS%202026-27.pdf",
+    "checkedOn": "2027-01-01",
+    "read": true,
+    "opens": null,
+    "closes": null,
+    "usual": 3,
+    "anyTime": false,
+    "pay": null,
+    "place": "Delhi",
+    "length": null,
+    "needs": null,
+    "note": "Adverts come in March or October.",
+    "check": null,
+    "ownWords": null,
+    "facts": {
+      "students": {
+        "value": true,
+        "line": "Admission of UG Students to PG Programmes with Advanced Standing In order to expose students from other Engineering Colleges / Institutes to the ongoing research activities at IIT Delhi, Institute has Summer Research Fellowship programme for undergraduate students from other Engineering Institutes."
+      },
+      "place": {
+        "value": {
+          "mode": "on site",
+          "countries": ["India"],
+          "cities": ["Delhi"]
+        },
+        "line": "Admission of UG Students to PG Programmes with Advanced Standing In order to expose students from other Engineering Colleges / Institutes to the ongoing research activities at IIT Delhi, Institute has Summer Research Fellowship programme for undergraduate students from other Engineering Institutes."
+      }
+    }
+  },
+  {
+    "id": "iiitd",
+    "name": "IIIT Delhi Summer Internships",
+    "organiser": "IIIT Delhi",
+    "kind": "research in India",
+    "url": "https://iiitd.ac.in/placement/summer-internships",
+    "checkedOn": "2027-01-01",
+    "read": true,
+    "opens": "2026-02-18",
+    "closes": "2026-03-15",
+    "usual": null,
+    "anyTime": false,
+    "pay": null,
+    "place": "Delhi",
+    "length": null,
+    "needs": null,
+    "note": "The page does not say if students of other colleges may apply.",
+    "check": null,
+    "ownWords": null,
+    "facts": {
+      "place": {
+        "value": {
+          "mode": "on site",
+          "countries": ["India"],
+          "cities": ["Delhi"]
+        },
+        "line": "Summer Internships Offered @ IIIT-Delhi 2026 | IIIT-Delhi"
+      }
+    }
+  },
+  {
+    "id": "ias-srfp",
+    "name": "Science Academies Summer Research Fellowship",
+    "organiser": "IASc, INSA and NASI",
+    "kind": "research in India",
+    "url": "https://webjapps.ias.ac.in/fellowship2027/index.html",
+    "checkedOn": "2027-01-01",
+    "read": true,
+    "opens": null,
+    "closes": "2026-11-30",
+    "usual": null,
+    "anyTime": false,
+    "pay": "Train fare and a monthly fellowship",
+    "place": null,
+    "length": "2 months",
+    "needs": "The email of a teacher who recommends you.",
+    "note": null,
+    "check": null,
+    "ownWords": null,
+    "facts": {
+      "students": {
+        "value": true,
+        "line": "Applications are invited from motivated students and teachers from all universities and colleges affiliated to UGC/AICTE/MCI/Accredited Institutions/Private Universities for these Fellowships."
+      },
+      "place": {
+        "value": {
+          "mode": "on site",
+          "countries": ["India"],
+          "cities": []
+        },
+        "line": "The three national Science Academies offer several two-month Summer Fellowships to enable students/teachers (studying/teaching in India) to work with scientists associated with the three Academies during 2027."
+      },
+      "months": {
+        "value": [2, 2],
+        "line": "The three national Science Academies offer several two-month Summer Fellowships to enable students/teachers (studying/teaching in India) to work with scientists associated with the three Academies during 2027."
+      },
+      "pay": {
+        "value": "paid",
+        "line": "The selected students/teachers will be provided with entitled round trip train fare and a monthly fellowship to meet their living expenses at the place of work under the Fellowship program."
+      }
+    }
+  },
+  {
+    "id": "iitm-sfp",
+    "name": "IIT Madras Summer Fellowship",
+    "organiser": "IIT Madras",
+    "kind": "research in India",
+    "url": "https://ed.iitm.ac.in/summerfellowship.html",
+    "checkedOn": "2027-01-01",
+    "read": true,
+    "opens": null,
+    "closes": null,
+    "usual": null,
+    "anyTime": true,
+    "pay": null,
+    "place": "Chennai",
+    "length": null,
+    "needs": null,
+    "note": null,
+    "check": null,
+    "ownWords": null,
+    "facts": {
+      "year": {
+        "value": [4, 5],
+        "line": "B.Tech. students who have completed their 6th semester from any recognized institution."
+      },
+      "place": {
+        "value": {
+          "mode": "on site",
+          "countries": ["India"],
+          "cities": ["Chennai"]
+        },
+        "line": "A research internship opportunity for undergraduate students to work with faculty at IIT Madras."
+      }
+    }
+  },
+  {
+    "id": "cftri",
+    "name": "CSIR-CFTRI short-term internship",
+    "organiser": "CSIR-CFTRI",
+    "kind": "research in India",
+    "url": "https://cftri.res.in/internship",
+    "checkedOn": "2027-01-01",
+    "read": true,
+    "opens": null,
+    "closes": null,
+    "usual": null,
+    "anyTime": true,
+    "pay": "No pay. You pay a fee.",
+    "place": "Mysuru",
+    "length": null,
+    "needs": "60% marks. Apply a month before you want to start.",
+    "note": null,
+    "check": {
+      "text": "You pay a fee for this internship. Read the amount on the page first.",
+      "line": "Students belonging to SC/ST categories get a 50% concession on the fee."
+    },
+    "ownWords": null,
+    "facts": {
+      "students": {
+        "value": true,
+        "line": "Students must be currently pursuing an undergraduate or postgraduate degree, with at least 60% marks (50% for SC/ST candidates) in the completed semesters of that degree."
+      },
+      "place": {
+        "value": {
+          "mode": "on site",
+          "countries": ["India"],
+          "cities": ["Mysuru"]
+        },
+        "line": "Details for applying for a summer or short-term internship at CSIR-CFTRI, Mysuru, effective from November 2025."
+      }
+    }
+  },
+  {
+    "id": "isro",
+    "name": "ISRO internship",
+    "organiser": "ISRO",
+    "kind": "government",
+    "url": "https://www.isro.gov.in/InternshipAndProjects.html",
+    "checkedOn": "2027-01-01",
+    "read": true,
+    "opens": null,
+    "closes": null,
+    "usual": null,
+    "anyTime": false,
+    "pay": null,
+    "place": null,
+    "length": "45 days at most",
+    "needs": null,
+    "note": "The page has a second scheme, for project work, which needs 6 semesters.",
+    "check": {
+      "text": "You need 60% marks or a CGPA of 6.32.",
+      "line": "The student should possess an aggregate of a minimum of 60% or a CGPA of 6.32 on a scale of 10."
+    },
+    "ownWords": null,
+    "facts": {
+      "students": {
+        "value": true,
+        "line": "Internship opportunity shall be extended for UG/ PG/ PhD students (a Citizen of India) pursuing from a recognized University/ Institution (India/Abroad) in the disciplines of Science/Technology or have completed within six months of the application."
+      }
+    }
+  },
+  {
+    "id": "barc",
+    "name": "BARC project training",
+    "organiser": "BARC",
+    "kind": "government",
+    "url": "https://barc.gov.in/student",
+    "checkedOn": "2027-01-01",
+    "read": true,
+    "opens": null,
+    "closes": null,
+    "usual": null,
+    "anyTime": true,
+    "pay": null,
+    "place": "Mumbai",
+    "length": null,
+    "needs": "Apply through your college, 15 days to 3 months before you start.",
+    "note": null,
+    "check": {
+      "text": "You need 60% marks and no backlog, and your college sends the form.",
+      "line": "HRDD, BARC forwards applications from maximum 3 eligible bonafide meritorious (60% and above, no backlogs) students for practical training/projects post 5th semester in engineering or 1st year of PG in sciences to suitable Departments of BARC for screening and approval of Competent Authority of BARC."
+    },
+    "ownWords": null,
+    "facts": {
+      "year": {
+        "value": [3, 4],
+        "line": "Only those students after 5th semester and before final sem exam"
+      },
+      "place": {
+        "value": {
+          "mode": "on site",
+          "countries": ["India"],
+          "cities": ["Mumbai"]
+        },
+        "line": "In order to encourage the growth of scientific/technological research in the country, the undergraduate and post-graduate science and engineering students are welcome to visit BARC campus at Trombay to get a glimpse of its world class facilities."
+      }
+    }
+  },
+  {
+    "id": "meity-diis",
+    "name": "Digital India Internship Scheme",
+    "organiser": "Ministry of Electronics and IT",
+    "kind": "government",
+    "url": "https://intern.meity.gov.in/know_your_eligibility",
+    "datesUrl": "https://intern.meity.gov.in/public/assets/Files/DIIS-2026.pdf",
+    "checkedOn": "2027-01-01",
+    "read": true,
+    "opens": "2026-04-10",
+    "closes": "2026-04-29",
+    "usual": null,
+    "anyTime": false,
+    "pay": "Rs 10,000 a month",
+    "place": "New Delhi, and the mentor may allow online",
+    "length": "2 to 3 months in summer",
+    "needs": "Your college must sponsor you.",
+    "note": null,
+    "check": {
+      "text": "You need 60% marks in your last degree or certificate.",
+      "line": "Indian students from recognized universities in India who have secured at least 60% marks in the last held degree or certificate examination and pursuing:"
+    },
+    "ownWords": null,
+    "facts": {
+      "year": {
+        "value": [3, 3],
+        "line": "Note:- The students who are in the last semester or who will pass out in summer 2026 will not be eligible for the internship. Only students who are in the second last year will be eligible."
+      },
+      "college": {
+        "value": true,
+        "line": "B.E/B.Tech/M.E/M.Tech/M.Sc. (Computer Science/ Information Technology/ Electronics/ Communications)"
+      },
+      "place": {
+        "value": {
+          "mode": "on site",
+          "countries": ["India"],
+          "cities": ["New Delhi"]
+        },
+        "line": "PLACE OF INTERNSHIP: The internship will be offered at New Delhi. 7."
+      },
+      "pay": {
+        "value": "paid",
+        "line": "TOKEN STIPEND: (i) (ii) A token stipend of Rs.10,000/- per month would be paid to an Intern, subject to satisfactory performance, duly certified by his Supervisor/Mentor."
+      }
+    }
+  },
+  {
+    "id": "negd",
+    "name": "NeGD internship, not technical",
+    "organiser": "National e-Governance Division",
+    "kind": "government",
+    "url": "https://www.meity.gov.in/static/uploads/2026/05/cbc2303a97076679d2c51cef3159ea9a.pdf",
+    "checkedOn": "2027-01-01",
+    "read": true,
+    "opens": null,
+    "closes": "2026-06-07",
+    "usual": null,
+    "anyTime": false,
+    "pay": null,
+    "place": null,
+    "length": null,
+    "needs": "60% marks. The call is for work that is not technical.",
+    "note": null,
+    "check": null,
+    "ownWords": null,
+    "facts": {
+      "year": {
+        "value": [3, 4],
+        "line": "Or who are pursuing pre-final or final year of Engineering in the 10+2+4 pattern of education Or who are pursuing pre-final or final year of Diploma/Certificate course."
+      }
+    }
+  },
+  {
+    "id": "bhashini",
+    "name": "BHASHINI internship",
+    "organiser": "Digital India BHASHINI Division",
+    "kind": "government",
+    "url": "https://meity.gov.in/static/uploads/2026/12/f980521198411c4ff3852a01e6ab95f5.pdf",
+    "checkedOn": "2027-01-01",
+    "read": true,
+    "opens": null,
+    "closes": "2026-12-15",
+    "usual": null,
+    "anyTime": false,
+    "pay": "Rs 20,000 a month",
+    "place": "Noida",
+    "length": "2 to 3 months",
+    "needs": "Your college must sponsor you.",
+    "note": null,
+    "check": {
+      "text": "You need 60% marks and two years of study done.",
+      "line": "Indian students enrolled at recognized universities in India who have attained a minimum of 60% marks in their most recently completed degree, or who are currently pursuing a degree program and have completed at least two years of study: a) For Technical domain: B.S/B.E/B.Tech/M.E/M.Tech (Computer Science & Engineering (CSE)/ Computer Science (CS)/ IT/ Electronics & Communications (EC)/ Electronics/ Electrical or equivalent) Or M.Sc."
+    },
+    "ownWords": null,
+    "facts": {
+      "students": {
+        "value": true,
+        "line": "Indian students enrolled at recognized universities in India who have attained a minimum of 60% marks in their most recently completed degree, or who are currently pursuing a degree program and have completed at least two years of study: a) For Technical domain: B.S/B.E/B.Tech/M.E/M.Tech (Computer Science & Engineering (CSE)/ Computer Science (CS)/ IT/ Electronics & Communications (EC)/ Electronics/ Electrical or equivalent) Or M.Sc."
+      },
+      "place": {
+        "value": {
+          "mode": "on site",
+          "countries": ["India"],
+          "cities": ["Noida"]
+        },
+        "line": "PLACE OF INTERNSHIP: The internship will be offered at Noida."
+      },
+      "months": {
+        "value": [2, 3],
+        "line": "The minimum duration of internship shall be two months, extendable up to three months, depending on the performance of the candidate, requirement of DIBD and time the intern is willing to spend with DIBD."
+      },
+      "pay": {
+        "value": "paid",
+        "line": "STIPEND: A monthly stipend of ₹20,000 will be provided."
+      }
+    }
+  },
+  {
+    "id": "aicte",
+    "name": "AICTE National Internship Portal",
+    "organiser": "AICTE",
+    "kind": "government",
+    "url": "https://internship.aicte-india.org/",
+    "checkedOn": "2027-01-01",
+    "read": true,
+    "opens": null,
+    "closes": null,
+    "usual": null,
+    "anyTime": true,
+    "pay": "Each posting sets its own",
+    "place": null,
+    "length": null,
+    "needs": null,
+    "note": "It is a portal with many postings, and each one has its own rules. It is free.",
+    "check": null,
+    "ownWords": null,
+    "facts": {
+      "students": {
+        "value": true,
+        "line": "National Internship Portal by AICTE,Ministry of Education, Government of India.Internships for AICTE, UGC, IGNOUand other students."
+      }
+    }
+  },
+  {
+    "id": "indiaai",
+    "name": "IndiaAI Fellowship for B.Tech",
+    "organiser": "IndiaAI",
+    "kind": "government",
+    "url": "https://indiaai.gov.in/article/meity-invites-ai-fellowship-nominations-from-premier-institutes-under-the-indiaai-mission",
+    "checkedOn": "2027-01-01",
+    "read": true,
+    "opens": null,
+    "closes": null,
+    "usual": null,
+    "anyTime": false,
+    "pay": null,
+    "place": null,
+    "length": null,
+    "needs": "Your college must nominate you.",
+    "note": null,
+    "check": null,
+    "ownWords": null,
+    "facts": {
+      "college": {
+        "value": true,
+        "line": "The IndiaAI Mission has announced the availability of fellowships for students enrolled in B.Tech or M.Tech programs at the top 50 engineering universities, as ranked by the National Institutional Ranking Framework (NIRF)."
+      },
+      "year": {
+        "value": [4, 5],
+        "line": "B.Tech Students: Must be pursuing a full-time B.Tech program and have completed their third year."
+      }
+    }
+  },
+  {
+    "id": "grid",
+    "name": "Flipkart GRiD",
+    "organiser": "Flipkart",
+    "kind": "company",
+    "url": "https://mycareernet.co/events/flipkart-earlycareers-grid-8-0/",
+    "checkedOn": "2027-01-01",
+    "read": true,
+    "opens": null,
+    "closes": null,
+    "usual": null,
+    "anyTime": false,
+    "pay": "Prizes",
+    "place": "Online",
+    "length": null,
+    "needs": null,
+    "note": "It is a contest. Interviews for summer internships are for 3rd year students.",
+    "check": null,
+    "ownWords": null,
+    "facts": {
+      "place": {
+        "value": {
+          "mode": "remote",
+          "countries": ["India"],
+          "cities": []
+        },
+        "line": "It is a remote online challenge."
+      },
+      "students": {
+        "value": true,
+        "line": "All engineering colleges across India"
+      },
+      "batch": {
+        "value": [2027, 2030],
+        "line": "2027–2030 for Bachelor's/Master's"
+      }
+    }
+  },
+  {
+    "id": "adobe-hack",
+    "name": "Adobe University Hackathon",
+    "organiser": "Adobe",
+    "kind": "company",
+    "url": "https://careers.adobe.com/us/en/adobe-hackathon",
+    "checkedOn": "2027-01-01",
+    "read": true,
+    "opens": null,
+    "closes": null,
+    "usual": null,
+    "anyTime": false,
+    "pay": "Prizes. Some get an intern interview.",
+    "place": null,
+    "length": null,
+    "needs": "A team of 2 or 3 students of one college.",
+    "note": null,
+    "check": null,
+    "ownWords": null,
+    "facts": {
+      "students": {
+        "value": true,
+        "line": "Adobe’s hackathon is open to all students who are currently enrolled in the following academic programs:"
+      }
+    }
+  },
+  {
+    "id": "imagine-cup",
+    "name": "Imagine Cup",
+    "organiser": "Microsoft",
+    "kind": "company",
+    "url": "https://imaginecup.microsoft.com/en-us",
+    "checkedOn": "2027-01-01",
+    "read": false,
+    "opens": null,
+    "closes": null,
+    "usual": null,
+    "anyTime": false,
+    "pay": null,
+    "place": null,
+    "length": null,
+    "needs": null,
+    "note": null,
+    "check": null,
+    "ownWords": null,
+    "facts": {}
+  },
+  {
+    "id": "mlss",
+    "name": "Amazon ML Summer School",
+    "organiser": "Amazon",
+    "kind": "company",
+    "url": "https://press.aboutamazon.com/in/2026/8/amazons-machine-learning-summer-school-turns-five-over-12-000-students-trained-in-ai-ml-skills-across-india",
+    "checkedOn": "2027-01-01",
+    "read": true,
+    "opens": null,
+    "closes": null,
+    "usual": null,
+    "anyTime": false,
+    "pay": "Free course. No pay.",
+    "place": "Online",
+    "length": "4 weekends",
+    "needs": null,
+    "note": "It is a course, not an internship.",
+    "check": null,
+    "ownWords": null,
+    "facts": {
+      "place": {
+        "value": {
+          "mode": "remote",
+          "countries": ["India"],
+          "cities": []
+        },
+        "line": "Amazon Machine Learning Summer School (MLSS) is a free, virtual, immersive program that teaches core AI & ML disciplines to engineering students across India, delivered by Amazon scientists over four weekends each year"
+      },
+      "students": {
+        "value": true,
+        "line": "Amazon Machine Learning Summer School (MLSS) is a free, virtual, immersive program that teaches core AI & ML disciplines to engineering students across India, delivered by Amazon scientists over four weekends each year"
+      }
+    }
+  },
+  {
+    "id": "ms-india",
+    "name": "Microsoft internship in India",
+    "organiser": "Microsoft",
+    "kind": "company",
+    "url": "https://careers.microsoft.com/v2/global/en/internship_eligibility",
+    "checkedOn": "2027-01-01",
+    "read": true,
+    "opens": null,
+    "closes": null,
+    "usual": null,
+    "anyTime": false,
+    "pay": null,
+    "place": null,
+    "length": null,
+    "needs": null,
+    "note": null,
+    "check": {
+      "text": "You need one more calendar year of study after the internship.",
+      "line": "Program Rules: Candidates must have one additional calendar year remaining following the completion of the internship."
+    },
+    "ownWords": null,
+    "facts": {
+      "place": {
+        "value": {
+          "mode": "on site",
+          "countries": ["India"],
+          "cities": []
+        },
+        "line": "India"
+      },
+      "year": {
+        "value": [3, 3],
+        "line": "Candidate Eligibility: Candidates must be enrolled in STEM, Management or similar course and currently in their pre-final year of graduation (3rd year of bachelors degree or 1st year of masters degree)."
+      }
+    }
+  },
+  {
+    "id": "deshaw",
+    "name": "D. E. Shaw summer internship",
+    "organiser": "D. E. Shaw India",
+    "kind": "company",
+    "url": "https://www.deshawindia.com/careers/work-with-us",
+    "checkedOn": "2027-01-01",
+    "read": true,
+    "opens": null,
+    "closes": null,
+    "usual": null,
+    "anyTime": false,
+    "pay": null,
+    "place": "Hyderabad, Bengaluru and Gurugram",
+    "length": null,
+    "needs": null,
+    "note": null,
+    "check": {
+      "text": "These internships go through campus placement offices only. Ask yours.",
+      "line": "Our internship roles are routed only through campus placement offices at various colleges. We will contact the placement office in your college if we plan to visit your campus."
+    },
+    "ownWords": null,
+    "facts": {
+      "place": {
+        "value": {
+          "mode": "on site",
+          "countries": ["India"],
+          "cities": []
+        },
+        "line": "India"
+      },
+      "students": {
+        "value": true,
+        "line": "We’ve also designed an exceptional Summer Internship Program for talented and intellectually curious students to gain exposure to our business through hands-on work experience."
+      }
+    }
+  },
+  {
+    "id": "jpm",
+    "name": "JPMorganChase summer internship",
+    "organiser": "JPMorganChase",
+    "kind": "company",
+    "url": "https://www.jpmorganchase.com/careers/explore-opportunities/students-and-graduates",
+    "checkedOn": "2027-01-01",
+    "read": true,
+    "opens": null,
+    "closes": null,
+    "usual": null,
+    "anyTime": false,
+    "pay": null,
+    "place": null,
+    "length": "10 to 12 weeks",
+    "needs": null,
+    "note": null,
+    "check": null,
+    "ownWords": null,
+    "facts": {
+      "year": {
+        "value": [3, 3],
+        "line": "These opportunities last from 10 to 12 weeks and are offered to undergraduate students in their next-to-last year."
+      },
+      "months": {
+        "value": [2, 3],
+        "line": "These opportunities last from 10 to 12 weeks and are offered to undergraduate students in their next-to-last year."
+      }
+    }
+  },
+  {
+    "id": "atlassian",
+    "name": "Atlassian summer internship in India",
+    "organiser": "Atlassian",
+    "kind": "company",
+    "url": "https://www.atlassian.com/company/careers/earlycareers",
+    "checkedOn": "2027-01-01",
+    "read": true,
+    "opens": null,
+    "closes": null,
+    "usual": 7,
+    "anyTime": false,
+    "pay": null,
+    "place": null,
+    "length": "May to August",
+    "needs": null,
+    "note": "In India it takes applications from July to December.",
+    "check": null,
+    "ownWords": null,
+    "facts": {
+      "place": {
+        "value": {
+          "mode": "on site",
+          "countries": ["India"],
+          "cities": []
+        },
+        "line": "India"
+      },
+      "year": {
+        "value": [3, 3],
+        "line": "Designed for students in their penultimate year of undergraduate or postgraduate studies, Atlassian's Internship Program is a remarkable opportunity to explore a career with a leading technology company."
+      }
+    }
+  },
+  {
+    "id": "sarvam",
+    "name": "Sarvam AI intern roles",
+    "organiser": "Sarvam AI",
+    "kind": "company",
+    "url": "https://www.sarvam.ai/careers",
+    "checkedOn": "2027-01-01",
+    "read": true,
+    "opens": null,
+    "closes": null,
+    "usual": null,
+    "anyTime": false,
+    "pay": null,
+    "place": "Bengaluru",
+    "length": null,
+    "needs": null,
+    "note": "On 1 January 2027 the careers page listed one intern role. No study year rule was found.",
+    "check": null,
+    "ownWords": null,
+    "facts": {}
+  },
+  {
+    "id": "ev",
+    "name": "Emergent Ventures",
+    "organiser": "Mercatus Center",
+    "kind": "builder",
+    "url": "https://www.mercatus.org/emergent-ventures",
+    "checkedOn": "2027-01-01",
+    "read": false,
+    "opens": null,
+    "closes": null,
+    "usual": null,
+    "anyTime": false,
+    "pay": null,
+    "place": null,
+    "length": null,
+    "needs": null,
+    "note": null,
+    "check": null,
+    "ownWords": {
+      "line": null
+    },
+    "facts": {}
+  },
+  {
+    "id": "zfellows",
+    "name": "Z Fellows",
+    "organiser": "Z Fellows",
+    "kind": "builder",
+    "url": "https://www.zfellows.com/",
+    "checkedOn": "2027-01-01",
+    "read": true,
+    "opens": null,
+    "closes": null,
+    "usual": null,
+    "anyTime": true,
+    "pay": "A USD 10,000 investment, not pay",
+    "place": "Mostly online, last day in the United States",
+    "length": "1 week",
+    "needs": null,
+    "note": null,
+    "check": null,
+    "ownWords": null,
+    "facts": {
+      "place": {
+        "value": {
+          "mode": "hybrid",
+          "countries": ["United States"],
+          "cities": []
+        },
+        "line": "Cohorts are mostly virtual, with the last day of the program in-person in SF or NYC. Most Z Fellows end up coming to SF or NYC for the entire week."
+      },
+      "students": {
+        "value": true,
+        "line": "There have been Z Fellow high school dropouts, college students, and people with full-time jobs .... there's no age restriction to apply!"
+      }
+    }
+  },
+  {
+    "id": "sus",
+    "name": "Startup School",
+    "organiser": "Y Combinator",
+    "kind": "builder",
+    "url": "https://www.startupschool.org/",
+    "checkedOn": "2027-01-01",
+    "read": true,
+    "opens": null,
+    "closes": null,
+    "usual": null,
+    "anyTime": true,
+    "pay": "Free course. No pay.",
+    "place": "Online",
+    "length": "About 7 weeks, 1 to 2 hours a week",
+    "needs": null,
+    "note": null,
+    "check": null,
+    "ownWords": null,
+    "facts": {
+      "place": {
+        "value": {
+          "mode": "remote",
+          "countries": [],
+          "cities": []
+        },
+        "line": "Startup School is a free online course on how to start a startup."
+      },
+      "students": {
+        "value": true,
+        "line": "It's for anyone at the early stages of building a startup, turning a side project into a company, or anyone curious to learn about becoming a founder."
+      },
+      "hours": {
+        "value": [1, 2],
+        "line": "Go at your own pace. It will take approximately 7 weeks if you spend 1-2 hours/week."
+      }
+    }
+  },
+  {
+    "id": "yc",
+    "name": "Y Combinator batch",
+    "organiser": "Y Combinator",
+    "kind": "builder",
+    "url": "https://www.ycombinator.com/apply",
+    "checkedOn": "2027-01-01",
+    "read": true,
+    "opens": null,
+    "closes": "2027-02-22",
+    "usual": null,
+    "anyTime": false,
+    "pay": null,
+    "place": "San Francisco",
+    "length": "March to June",
+    "needs": null,
+    "note": null,
+    "check": {
+      "text": "It is for a startup. It is not an internship.",
+      "line": "During and after the batch, we introduce founders to people who can help with any challenge."
+    },
+    "ownWords": null,
+    "facts": {
+      "place": {
+        "value": {
+          "mode": "on site",
+          "countries": ["United States"],
+          "cities": ["San Francisco"]
+        },
+        "line": "The batch will take place in-person at YC's campus in San Francisco. It starts with a 3-day, in-person kick-off and features regular meetups in San Francisco. For more information, please read our FAQs."
+      }
+    }
+  },
+  {
+    "id": "ef",
+    "name": "Entrepreneurs First",
+    "organiser": "Entrepreneurs First",
+    "kind": "builder",
+    "url": "https://apply.joinef.com/app/summer-27-bangalore",
+    "checkedOn": "2027-01-01",
+    "read": true,
+    "opens": null,
+    "closes": "2027-01-11",
+    "usual": null,
+    "anyTime": false,
+    "pay": null,
+    "place": "Bengaluru",
+    "length": "12 weeks from May, full time",
+    "needs": null,
+    "note": "It is for people who want to start a company.",
+    "check": null,
+    "ownWords": null,
+    "facts": {
+      "place": {
+        "value": {
+          "mode": "on site",
+          "countries": ["India"],
+          "cities": ["Bengaluru"]
+        },
+        "line": "Apply to the Summer program in Bangalore."
+      },
+      "hours": {
+        "value": [40, 40],
+        "line": "This cohort starts in May 2027. It is full-time and in person."
+      },
+      "starts": {
+        "value": "2027-05",
+        "line": "This cohort starts in May 2027. It is full-time and in person."
+      }
+    }
+  },
+  {
+    "id": "antler",
+    "name": "Antler India AI Residency",
+    "organiser": "Antler",
+    "kind": "builder",
+    "url": "https://india.antler.co/",
+    "checkedOn": "2027-01-01",
+    "read": true,
+    "opens": null,
+    "closes": null,
+    "usual": null,
+    "anyTime": false,
+    "pay": null,
+    "place": "India",
+    "length": null,
+    "needs": null,
+    "note": null,
+    "check": {
+      "text": "It is for people who found a company. It is not an internship.",
+      "line": "The Antler India AI Residency is a high-intensity program designed to back India’s most ambitious AI founders from day zero."
+    },
+    "ownWords": null,
+    "facts": {}
+  }
+]

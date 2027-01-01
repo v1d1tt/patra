@@ -1,0 +1,16 @@
+---
+import Programs from '../client/programs.tsx'
+import FindMenu from '../components/FindMenu.astro'
+import Page from '../layouts/Page.astro'
+---
+
+<Page
+  section="find"
+  title="Student programs | Patra"
+  description="Open source, research, fellowship and contest programs that a student in India can apply to, with the dates and the line from the official page."
+>
+  <FindMenu />
+  <Programs client:only="preact">
+    <p slot="fallback">The list needs JavaScript. It loads now if your browser allows it.</p>
+  </Programs>
+</Page>
