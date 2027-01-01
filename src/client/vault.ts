@@ -1,7 +1,14 @@
 import { signal } from '@preact/signals'
 import { dayOf, toolStep } from '../lib/next-step.ts'
 import type { Profile } from '../lib/profile.ts'
-import { type Application, completeVault, emptyVault, MOST, type Vault } from '../lib/vault.ts'
+import {
+  type Application,
+  completeVault,
+  emptyVault,
+  type Letter,
+  MOST,
+  type Vault,
+} from '../lib/vault.ts'
 
 const KEY = 'patra.vault'
 /** The Vault Code of a Student who made a Locked Copy. */
@@ -118,5 +125,19 @@ export function removeApplication(id: string) {
   change({
     applications: vault.value.applications.filter(application => application.id !== id),
     removed: { ...vault.value.removed, [id]: after(tracked(id)?.changedAt) },
+  })
+}
+
+/** Save a Letter. A new one comes first in the list. */
+export function saveLetter(letter: Letter) {
+  const others = vault.value.letters.filter(({ id }) => id !== letter.id)
+  change({ letters: [{ ...letter, changedAt: after(letter.changedAt) }, ...others] })
+}
+
+export function removeLetter(id: string) {
+  const before = vault.value.letters.find(letter => letter.id === id)
+  change({
+    letters: vault.value.letters.filter(letter => letter.id !== id),
+    removed: { ...vault.value.removed, [id]: after(before?.changedAt) },
   })
 }

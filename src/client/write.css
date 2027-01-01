@@ -1,0 +1,241 @@
+.lead {
+  margin-top: 1rem;
+}
+
+.part {
+  margin-top: 3rem;
+}
+
+.note {
+  margin-top: 1.25rem;
+  max-width: 40em;
+}
+
+.other {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 1rem;
+  align-items: end;
+  max-width: 48rem;
+  margin-top: 2rem;
+}
+
+.companies,
+.letters {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr));
+  gap: 0 var(--gap);
+}
+
+.companies .acts,
+.letters .acts {
+  margin-top: 0.4rem;
+}
+
+.first {
+  overflow-wrap: anywhere;
+}
+
+.letter-to {
+  margin: 0.4rem 0 0.6rem;
+}
+
+/* The person, inside the sentence. */
+.who {
+  field-sizing: content;
+  min-width: 4ch;
+  cursor: text;
+}
+
+.who::placeholder {
+  color: var(--ink);
+  opacity: 1;
+}
+
+.who:placeholder-shown {
+  background: var(--mark);
+}
+
+.finder {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 21rem;
+  gap: var(--gap);
+  align-items: start;
+}
+
+.finder h2 {
+  max-width: 24em;
+}
+
+.own {
+  display: grid;
+  gap: 1rem;
+  justify-items: start;
+  margin-top: 1.5rem;
+  max-width: 40rem;
+}
+
+.own .field {
+  width: 100%;
+}
+
+.found {
+  display: grid;
+  gap: 1rem;
+}
+
+.found a {
+  overflow-wrap: anywhere;
+}
+
+.links {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.org {
+  display: flex;
+  gap: 1rem;
+  align-items: end;
+}
+
+.hook {
+  margin-top: 1rem;
+  max-width: 44em;
+}
+
+.desk {
+  margin-top: 2rem;
+}
+
+.text {
+  display: grid;
+  gap: 1rem;
+}
+
+/*
+  The marks lie behind the text. Both have the same letters in the same box, so each mark is
+  under its own sentence. The marks also give the box its height.
+*/
+.paper {
+  display: grid;
+  border: 2px solid var(--ink);
+  border-top-width: var(--bar);
+  font-size: var(--text-proof);
+  line-height: 1.5;
+}
+
+.paper > * {
+  grid-area: 1 / 1;
+  width: 100%;
+  min-height: 16rem;
+  margin: 0;
+  padding: 1rem 1.1rem;
+  border: 0;
+  font: inherit;
+  letter-spacing: inherit;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+}
+
+.paper textarea {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  resize: none;
+  background: none;
+}
+
+.marks {
+  color: transparent;
+}
+
+.theirs {
+  background: var(--mark);
+}
+
+.anyone {
+  text-decoration: line-through 2px var(--strike);
+}
+
+.swap {
+  display: block;
+  min-height: 16rem;
+  padding: 1rem 1.1rem;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+}
+
+.findings h2 {
+  font-size: var(--text-name);
+}
+
+.slides {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+  gap: 1rem;
+}
+
+.slides li {
+  display: grid;
+  align-content: start;
+  gap: 0.35rem;
+  aspect-ratio: 16 / 9;
+  padding: 1.1rem 0.8rem 0.5rem;
+  overflow: hidden;
+  border: 1px solid var(--hair);
+  background: linear-gradient(var(--ink), var(--ink)) 0 0.5rem / 100% 3px no-repeat;
+  font-size: 0.75rem;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.slides b {
+  font-size: 0.9375rem;
+}
+
+.slides li:first-child b {
+  justify-self: start;
+  background: var(--mark);
+}
+
+.send {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
+  align-items: end;
+}
+
+/* The links stand on the line of the words in the button. */
+.send > a,
+.send > .act {
+  padding-bottom: 0.7rem;
+}
+
+.send ::file-selector-button {
+  margin-right: 0.75rem;
+  padding: 0.3rem 0.7rem 0.2rem;
+  border: 0;
+  background: var(--ink);
+  color: var(--paper);
+  font: inherit;
+  cursor: pointer;
+}
+
+@media (max-width: 62rem) {
+  .finder {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* First the text, then what to fix in it. */
+  .desk > aside {
+    order: 0;
+  }
+}
+
+@media (max-width: 40rem) {
+  .other {
+    grid-template-columns: 1fr;
+    justify-items: stretch;
+  }
+}

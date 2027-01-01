@@ -25,7 +25,7 @@ export default defineConfig({
         HOST: 'localhost',
         PORT: String(port),
         LOCAL_DB_DIR: 'memory://',
-        HIMALAYAS_URL: `http://localhost:${fakePort}/himalayas`,
+        FAKE_SOURCES: `http://localhost:${fakePort}`,
       },
     },
   ],

@@ -26,6 +26,17 @@ test('a line lets the student in', () => {
   expect(answer({ ...open, batch })).toEqual(['take', 'Batch 2027 to 2029'])
 })
 
+test('a posting that Patra did not read is not said to leave things out', () => {
+  const { answer, reasons } = judge({ place: open.place }, student, today, false)
+  expect([answer, reasons[0].text]).toEqual([
+    'ask',
+    'Patra has only the title and the place. Look in the posting for who may apply.',
+  ])
+  const texts = judge({}, student, today, false).reasons.map(({ text }) => text)
+  expect(texts.join(' ')).not.toContain('It does not say')
+  expect(texts).toContain('Look in the posting for where it is.')
+})
+
 test('no line about who may apply means ask first', () => {
   expect(answer({ place: open.place })).toEqual([
     'ask',

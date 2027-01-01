@@ -32,8 +32,11 @@ async function claim(db: Db, source: string): Promise<boolean> {
   return rows.length === 1
 }
 
-/** Save what the Source has now. Postings that it no longer has are marked as gone. */
-async function save(db: Db, source: string, rows: Row[]): Promise<number> {
+/**
+ * Save what the Source has now. Postings that it no longer has are marked as gone, but not
+ * those whose id starts as one in `keep`: they could not be read.
+ */
+async function save(db: Db, source: string, rows: Row[], keep: string[]): Promise<number> {
   const [count] = await db.query<{ fresh: number }>(
     `with read as (
        select distinct on (id) * from jsonb_to_recordset($2::jsonb) as r(
@@ -52,9 +55,12 @@ async function save(db: Db, source: string, rows: Row[]): Promise<number> {
      ), gone as (
        update postings set gone_at = now()
        where source = $1 and gone_at is null and id not in (select id from read)
+         and not exists (
+           select from jsonb_array_elements_text($3::jsonb) as k(start)
+           where starts_with(postings.id, k.start))
      )
      select count(*) filter (where fresh)::int as fresh from saved`,
-    [source, JSON.stringify(rows)],
+    [source, JSON.stringify(rows), JSON.stringify(keep)],
   )
   return count?.fresh ?? 0
 }
@@ -64,14 +70,16 @@ async function readOne(db: Db, source: Source, tell: (step: Step) => void) {
   let error: string | null = null
   try {
     const postings: RawPosting[] = []
+    const keep: string[] = []
+    const signal = AbortSignal.timeout(TIME_FOR_ONE_SOURCE)
     tell({ source: source.id, state: 'reading', seen: 0 })
-    for await (const part of source.read(AbortSignal.timeout(TIME_FOR_ONE_SOURCE))) {
+    for await (const part of source.read(signal, start => keep.push(`${source.id}:${start}`))) {
       postings.push(...part)
       tell({ source: source.id, state: 'reading', seen: postings.length })
     }
     // A Source with no internship at all has changed or is broken. Keep the old Openings.
     if (postings.length === 0) throw new Error('the source gave no postings')
-    const fresh = await save(db, source.id, readPostings(source.id, postings))
+    const fresh = await save(db, source.id, readPostings(source.id, postings), keep)
     tell({ source: source.id, state: 'done', open: postings.length, fresh })
   } catch (cause) {
     error = cause instanceof Error ? cause.message : String(cause)

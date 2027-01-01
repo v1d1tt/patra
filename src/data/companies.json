@@ -1,0 +1,93 @@
+{
+  "checkedOn": "2027-01-01",
+  "companies": [
+    {
+      "name": "Cardboard",
+      "site": "https://www.cardboard.ai",
+      "what": "AI video editor in the browser and on Mac",
+      "reason": "Its engineering jobs are in Bengaluru.",
+      "proof": "https://jobs.ashbyhq.com/cardboard",
+      "github": "Cardboard-Inc"
+    },
+    {
+      "name": "Autter",
+      "site": "https://autter.dev",
+      "what": "Security checks for AI-written code",
+      "reason": "Works remote, with hours that overlap with India.",
+      "proof": "https://autter.dev/careers/backend-engineer",
+      "github": "Autter-dev"
+    },
+    {
+      "name": "Rox",
+      "site": "https://www.rox.com",
+      "what": "AI agents for sales teams",
+      "reason": "Hires backend engineers in Bengaluru.",
+      "proof": "https://jobs.ashbyhq.com/Rox-Data-Corp/6e6b44f9-8bc2-4dfa-9432-5a0d2931a113",
+      "github": null
+    },
+    {
+      "name": "fal",
+      "site": "https://fal.ai",
+      "what": "APIs for image and video models",
+      "reason": "Has jobs in India and remote jobs for the whole world.",
+      "proof": "https://jobs.ashbyhq.com/fal-ai",
+      "github": "fal-ai"
+    },
+    {
+      "name": "Manufact",
+      "site": "https://manufact.com",
+      "what": "Open source MCP framework and cloud",
+      "reason": "Takes new graduates, helps with the visa, and has public code.",
+      "proof": "https://www.ycombinator.com/companies/manufact/jobs/4cyWd6S-developer-advocate-partnerships-devrel",
+      "github": "mcp-use"
+    },
+    {
+      "name": "Qontext",
+      "site": "https://qontext.ai",
+      "what": "Context store for the AI agents of a company",
+      "reason": "Had a software internship in Berlin.",
+      "proof": "https://jobs.ashbyhq.com/qontext/db01a1b4-896a-4d06-a756-ec0b3c9278ee",
+      "github": "qontext-ai"
+    },
+    {
+      "name": "PostHog",
+      "site": "https://posthog.com",
+      "what": "Open source product analytics",
+      "reason": "Public code with a list of first issues for new people.",
+      "proof": "https://github.com/PostHog/posthog/contribute",
+      "github": "PostHog"
+    },
+    {
+      "name": "Firecrawl",
+      "site": "https://www.firecrawl.dev",
+      "what": "Web data API for AI agents",
+      "reason": "Public code that you can read, test and fix.",
+      "proof": "https://github.com/firecrawl/firecrawl",
+      "github": "firecrawl"
+    },
+    {
+      "name": "NetBird",
+      "site": "https://netbird.io",
+      "what": "Open source private network",
+      "reason": "Public code that you can read, test and fix.",
+      "proof": "https://github.com/netbirdio/netbird",
+      "github": "netbirdio"
+    },
+    {
+      "name": "Raindrop",
+      "site": "https://www.raindrop.ai",
+      "what": "Monitoring for AI agents",
+      "reason": "Public code that you can read, test and fix.",
+      "proof": "https://github.com/raindrop-ai/workshop",
+      "github": "raindrop-ai"
+    },
+    {
+      "name": "Port",
+      "site": "https://www.port.io",
+      "what": "Developer platform for AI agents",
+      "reason": "Public connectors, and you can write one more.",
+      "proof": "https://github.com/port-labs/ocean",
+      "github": "port-labs"
+    }
+  ]
+}

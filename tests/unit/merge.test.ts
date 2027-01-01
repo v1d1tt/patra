@@ -29,9 +29,13 @@ const letter = (id: string, changedAt: number, text: string) => ({
   id,
   company: 'Example',
   kind: 'email' as const,
+  site: null,
+  opening: null,
   to: '',
+  hook: null,
   subject: '',
   text,
+  sentOn: null,
   changedAt,
 })
 

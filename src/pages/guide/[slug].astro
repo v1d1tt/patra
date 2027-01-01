@@ -1,0 +1,40 @@
+---
+import { getCollection, render } from 'astro:content'
+import Page from '../../layouts/Page.astro'
+import '../../styles/guide.css'
+
+export async function getStaticPaths() {
+  const pages = await getCollection('guide')
+  return pages.map(page => ({ params: { slug: page.id }, props: { page } }))
+}
+
+const { title, description, tools } = Astro.props.page.data
+const { Content } = await render(Astro.props.page)
+const NAMES = {
+  '/find': 'Find',
+  '/programs': 'Programs',
+  '/write': 'Write',
+  '/track': 'Track',
+  '/you': 'You',
+}
+---
+
+<Page section="guide" title={`${title} | Patra`} description={description}>
+  <article class="guide">
+    <h1>{title}</h1>
+    <Content />
+    <nav aria-label="Do this in Patra">
+      <h2>Do this in Patra</h2>
+      <ul class="acts">
+        {
+          tools.map(path => (
+            <li>
+              <a href={path}>Open {NAMES[path]}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+    <p><a href="/guide">All pages of the guide</a></p>
+  </article>
+</Page>

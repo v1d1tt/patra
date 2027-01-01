@@ -10,6 +10,7 @@ Track shows what to do next for each Application, and puts the dates in a calend
 4. `src/client/copy.ts` gets the copy, merges it with this browser (`src/lib/merge.ts`) and puts it back. It does this when a page opens, 2 seconds after the last change, when the page becomes visible and when the network comes back.
 5. `/api/vault` calls `src/server/vaults.ts`. The table has the hash of a lookup id, bytes, a version and times.
 6. What comes from a copy or a file passes `src/lib/vault-check.ts` before use.
+7. A Letter that is marked 'I sent it' on Write gets its day and its next step from the same `next-step.ts`.
 
 ## Choices
 

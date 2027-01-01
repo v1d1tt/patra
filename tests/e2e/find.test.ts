@@ -6,7 +6,7 @@ const graduates = String(new Date().getFullYear() + 2)
 /** One worker may have asked for the Refresh already. Then the list is there. */
 async function fillList(page: Page) {
   await page.goto('/find')
-  await expect(page.getByText(/openings from Himalayas/)).toBeVisible()
+  await expect(page.getByText(/openings from 9 sources/)).toBeVisible()
   const look = page.getByRole('button', { name: 'Look for new openings' })
   if (await look.isVisible()) await look.click()
   await expect(page.getByText(/You can look again at/)).toBeVisible()
@@ -44,10 +44,123 @@ test('a student asks for openings, sees the line that decides, and tracks one', 
   await expect(page.getByLabel(/State of AI Engineering Intern/)).toHaveValue('applied')
 })
 
+test('a letter about an opening asks what its posting leaves open', async ({ page }) => {
+  await fillList(page)
+  await page.getByLabel('Year you graduate').selectOption(graduates)
+  await page.getByRole('radio', { name: /Ask first/ }).check()
+  const opening = page.locator('.opening').first()
+  const title = (await opening.getByRole('heading').textContent()) ?? ''
+  await opening.getByRole('button', { name: 'Write to them' }).click()
+
+  await page.getByLabel(/Say it in one sentence/).fill('your docs show the page of 2024 first')
+  await page.getByLabel('The link that shows it').fill('https://example.dev/old-page')
+  await page.getByRole('button', { name: 'Use this Hook' }).click()
+  const text = page.getByLabel('Text of the Email')
+  await expect(text).toHaveValue(/About the .+ role: .+\?/)
+  expect(await text.inputValue()).toContain(`About the ${title} role: `)
+})
+
 test('a second look within four hours does not read the source again', async ({ page }) => {
   await fillList(page)
   const answer = await page.request.post('/api/refresh')
-  expect(await answer.text()).toBe('{"source":"himalayas","state":"rests"}\n')
+  const steps = (await answer.text()).trim().split('\n')
+  expect(steps).toHaveLength(9)
+  for (const step of steps) expect(JSON.parse(step).state).toBe('rests')
+})
+
+test('an opening from a list that Patra could not read says what it has', async ({ page }) => {
+  await fillList(page)
+  await page.getByLabel('Year you graduate').selectOption(graduates)
+  await page.getByRole('radio', { name: /Ask first/ }).check()
+  await page.getByRole('button', { name: /^Show \d+ more/ }).click()
+  const unread = page.locator('.opening', { hasText: 'Software Intern, Chip Tools' })
+  await expect(unread).toContainText('Patra has only the title and the place.')
+  await expect(unread).not.toContainText('It does not say')
+  await expect(unread.getByRole('link', { name: 'Open the posting' })).toHaveAttribute(
+    'href',
+    'https://careers.example.com/jobs/77',
+  )
+  // The text of a job page is read: it says who may apply.
+  const read = page.locator('.opening', { hasText: 'Machine Learning Intern' }).filter({
+    hasText: 'Example Research',
+  })
+  await page.getByRole('radio', { name: /^You can \d/ }).check()
+  await expect(read).toContainText('You are currently enrolled in a degree.')
+})
+
+test('the page names each source, and the license that asks for credit', async ({ page }) => {
+  await fillList(page)
+  await page.getByText('Sources', { exact: true }).click()
+  const sources = page.locator('.sources li')
+  await expect(sources).toHaveCount(9)
+  await expect(sources.filter({ hasText: 'Himalayas' }).getByRole('link')).toHaveAttribute(
+    'href',
+    'https://himalayas.app',
+  )
+  await expect(
+    sources.filter({ hasText: 'Dougal Paw list' }).getByRole('link', { name: 'CC BY 4.0' }),
+  ).toHaveAttribute('href', 'https://creativecommons.org/licenses/by/4.0/')
+  await expect(sources.filter({ hasText: 'Greenhouse' })).toContainText('Read ')
+  await expect(sources.filter({ hasText: 'Lever' })).toContainText('Not read yet.')
+})
+
+test('one short sentence says how the read goes and what it brought', async ({ page }) => {
+  await fillList(page)
+  const full = await (await page.request.get('/api/openings')).json()
+  const source = { readAt: null, nextAt: null, reading: false }
+  const empty = {
+    openings: [],
+    sources: full.sources.map((one: object) => ({ ...one, ...source })),
+  }
+  const steps = [
+    { source: 'himalayas', state: 'done', open: 100, fresh: 3 },
+    { source: 'ashby', state: 'reading', seen: 40 },
+    { source: 'lever', state: 'failed' },
+    { source: 'greenhouse', state: 'rests' },
+  ]
+  let release = () => {}
+  const held = new Promise<void>(done => {
+    release = done
+  })
+  await page.route('/api/openings', route => route.fulfill({ json: empty }))
+  await page.route('/api/openings?after=*', async route => {
+    await held
+    await route.fulfill({ json: full })
+  })
+  await page.route('/api/refresh', route =>
+    route.fulfill({ body: steps.map(step => `${JSON.stringify(step)}\n`).join('') }),
+  )
+  await page.reload()
+  await page.getByRole('button', { name: 'Look for new openings' }).click()
+  await expect(page.getByText('Read 3 of 9 sources, 140 postings.')).toBeVisible()
+  release()
+  await expect(
+    page.getByText(
+      `${full.openings.length} new openings. Lever did not answer, its old openings stay.`,
+    ),
+  ).toBeVisible()
+})
+
+test('the button while somebody else reads gets the new list when that read ends', async ({
+  page,
+}) => {
+  await fillList(page)
+  const full = await (await page.request.get('/api/openings')).json()
+  const as = (more: object) => full.sources.map((one: object) => ({ ...one, ...more }))
+  const old = { openings: [], sources: as({ readAt: null, nextAt: null, reading: false }) }
+  let asked = 0
+  await page.route('/api/openings', route => route.fulfill({ json: old }))
+  await page.route('/api/openings?after=*', route =>
+    route.fulfill({
+      json: asked++ === 0 ? { openings: [], sources: as({ reading: true }) } : full,
+    }),
+  )
+  await page.route('/api/refresh', route =>
+    route.fulfill({ body: '{"source":"himalayas","state":"rests"}\n' }),
+  )
+  await page.reload()
+  await page.getByRole('button', { name: 'Look for new openings' }).click()
+  await expect(page.getByText(`${full.openings.length} new openings.`)).toBeVisible()
 })
 
 test('a visitor who comes during a read gets the new list without a reload', async ({ page }) => {
@@ -68,7 +181,7 @@ test('the page says so when the list does not load', async ({ page }) => {
   await expect(page.getByText('The list did not load.')).toBeVisible()
   await page.unroute('/api/openings')
   await page.getByRole('button', { name: 'Try again' }).click()
-  await expect(page.getByText(/openings from Himalayas/)).toBeVisible()
+  await expect(page.getByText(/openings from 9 sources/)).toBeVisible()
 })
 
 for (const path of ['/', '/find', '/write', '/track', '/you', '/guide', '/no-such-page']) {

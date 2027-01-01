@@ -183,9 +183,10 @@ test('an opening that is tracked in Find gets the step to apply 2 days before it
   page,
 }) => {
   await page.goto('/find')
-  await expect(page.getByText(/openings from Himalayas/)).toBeVisible()
+  await expect(page.getByText(/openings from \d+ sources/)).toBeVisible()
   const look = page.getByRole('button', { name: 'Look for new openings' })
   if (await look.isVisible()) await look.click()
+  await expect(page.getByText(/You can look again at/)).toBeVisible()
   const first = page.locator('.opening').first()
   await first.getByRole('button', { name: 'Track it' }).click()
   await first.getByRole('link', { name: 'In your list' }).click()
@@ -315,4 +316,27 @@ test('the You page with a copy has no accessibility or script error', async ({ p
   await page.getByRole('button', { name: 'Delete all' }).click()
   await noErrorAndNoSideScroll(page)
   expect(errors).toEqual([])
+})
+
+test('a Letter that is sent from Write shows in Track as sent, with the day to write again', async ({
+  page,
+}) => {
+  await page.goto('/write')
+  await page.locator('form.other').getByLabel('Company').fill('Example Forge')
+  await page.locator('form.other').getByRole('button', { name: 'Write to them' }).click()
+  await page.getByLabel(/Say it in one sentence/).fill('your docs show the page of 2024 first')
+  await page.getByLabel('The link that shows it').fill('https://example.dev/old-page')
+  await page.getByRole('button', { name: 'Use this Hook' }).click()
+  await page.getByRole('button', { name: 'I sent it' }).click()
+  await expect(page.getByRole('heading', { name: /^Sent on/ })).toBeVisible()
+  const kept = await page.evaluate(
+    () => JSON.parse(localStorage.getItem('patra.vault') ?? '{}') as Vault,
+  )
+  const today = dayOf(new Date())
+  expect(kept.letters[0]?.sentOn).toBe(today)
+  expect(kept.applications[0]?.next).toEqual({
+    on: addDays(today, 6),
+    what: 'Write again',
+    kind: 'write',
+  })
 })

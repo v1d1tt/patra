@@ -1,7 +1,14 @@
 ---
+import Write from '../client/write.tsx'
 import Page from '../layouts/Page.astro'
 ---
 
-<Page section="write" title="Write to a company | Patra" description="Write a first message that only fits one company, and check it before you send it.">
-  <h1>Write to a company</h1>
+<Page
+  section="write"
+  title="Write to a company | Patra"
+  description="Write an email, a LinkedIn message or slides to a company that you want to work for. The tool marks each sentence that could go to any other company."
+>
+  <Write client:only="preact">
+    <p slot="fallback">This page needs JavaScript. It loads now if your browser allows it.</p>
+  </Write>
 </Page>

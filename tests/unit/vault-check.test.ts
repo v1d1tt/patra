@@ -1,6 +1,7 @@
 import { expect, test } from 'vitest'
-import { completeVault, emptyVault, type Vault } from '../../src/lib/vault.ts'
+import { completeVault, emptyVault, type Letter, type Vault } from '../../src/lib/vault.ts'
 import { checkVault } from '../../src/lib/vault-check.ts'
+import { keysOf, lock, unlock } from '../../src/lib/vault-code.ts'
 
 const url = 'https://example.com/a'
 const application = {
@@ -17,20 +18,29 @@ const application = {
   notes: '',
   changedAt: 5,
 } as const
+// The type makes sure that each field of a Letter is here.
+const letter: Letter = {
+  id: 'l1',
+  kind: 'email',
+  company: 'Example',
+  site: 'https://example.com',
+  opening: url,
+  to: 'Asha Rao',
+  hook: {
+    kind: 'bug',
+    fact: 'A bug in the form.',
+    url: 'https://example.com/issue',
+    on: '2027-01-01',
+  },
+  subject: 'Hello',
+  text: 'Text',
+  sentOn: '2027-01-01',
+  changedAt: 1,
+}
 const full = (): Vault => ({
   ...emptyVault(),
   applications: [{ ...application }],
-  letters: [
-    {
-      id: 'l1',
-      company: 'Example',
-      kind: 'email',
-      to: 'a@example.com',
-      subject: 'Hello',
-      text: 'Text',
-      changedAt: 1,
-    },
-  ],
+  letters: [{ ...letter }],
   removed: { 'https://example.com/b': 3 },
 })
 const withApplication = (more: object) => ({
@@ -104,4 +114,28 @@ test('a record from an older browser gets its url as id and a count of follow-up
   const vault = completeVault({ applications: [{ ...old, id: 'random-uuid' } as never] })
   expect(vault.applications[0]).toMatchObject({ id: url, followUps: 0 })
   expect(checkVault(vault)).not.toBeNull()
+})
+
+test('a Letter keeps each field through a Locked Copy and a Vault file', async () => {
+  const empty = { ...letter, id: 'l2', site: null, opening: null, hook: null, sentOn: null }
+  const vault = { ...full(), letters: [letter, empty] }
+  const keys = await keysOf(crypto.getRandomValues(new Uint8Array(16)))
+  const copy = await unlock(await lock(JSON.stringify(vault), keys), keys)
+  expect(checkVault(JSON.parse(copy))?.letters).toEqual([letter, empty])
+  expect(checkVault(JSON.parse(JSON.stringify(vault, null, 2)))?.letters).toEqual([letter, empty])
+})
+
+test('a Letter with a link that is not http or https, or a text over its limit, is refused', () => {
+  const bad = [
+    { site: 'javascript:alert(1)' },
+    { opening: 'data:text/html,x' },
+    { hook: { ...letter.hook, url: 'ftp://example.com' } },
+    { text: 'x'.repeat(50_001) },
+    { subject: 'x'.repeat(1001) },
+    { to: 'x'.repeat(321) },
+    { hook: { ...letter.hook, fact: 'x'.repeat(1001) } },
+  ]
+  for (const more of bad) {
+    expect(checkVault({ ...full(), letters: [{ ...letter, ...more }] })).toBeNull()
+  }
 })

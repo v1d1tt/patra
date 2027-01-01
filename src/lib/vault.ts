@@ -1,3 +1,4 @@
+import type { Hook } from './hook.ts'
 import type { Step } from './next-step.ts'
 import { emptyProfile, type Profile } from './profile.ts'
 
@@ -24,6 +25,12 @@ export const MOST = {
   what: 200,
   about: 5000,
   country: 100,
+  /** The person who gets a Letter. */
+  to: 320,
+  subject: 1000,
+  letter: 50_000,
+  /** The one sentence of a Hook. */
+  fact: 1000,
 }
 
 /** One Opening, Program or Prospect that the Student acts on. */
@@ -46,14 +53,22 @@ export interface Application {
   changedAt: number
 }
 
-/** One message to one company. */
+/** The first message to one company. */
 export interface Letter {
   id: string
-  company: string
   kind: 'email' | 'note' | 'message' | 'deck'
+  company: string
+  /** The company's own site. */
+  site: string | null
+  /** The address of the Opening that the Letter is about. */
+  opening: string | null
+  /** The person who gets it. */
   to: string
+  hook: Hook | null
   subject: string
   text: string
+  /** The day on which the Student sent it. */
+  sentOn: string | null
   changedAt: number
 }
 

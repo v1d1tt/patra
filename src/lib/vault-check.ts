@@ -2,6 +2,7 @@
 // before use. Unknown keys are dropped. A field that is not here does not survive a copy, so
 // each new field of a record must get a line here.
 import { z } from 'zod'
+import { HOOKS, type Hook, type HookKind } from './hook.ts'
 import { WORK, type Work } from './opening.ts'
 import type { Profile, Proof } from './profile.ts'
 import { type Application, type Letter, MOST, STATES, type State, type Vault } from './vault.ts'
@@ -59,13 +60,24 @@ const application = z
   // The same Opening on two devices is one record.
   .transform(one => ({ ...one, id: one.url })) satisfies z.ZodType<Application>
 
+const hook = z.object({
+  kind: z.enum(Object.keys(HOOKS) as [HookKind, ...HookKind[]]),
+  fact: text(MOST.fact),
+  url: link,
+  on: day.nullable(),
+}) satisfies z.ZodType<Hook>
+
 const letter = z.object({
   id: text(MOST.url),
-  company: text(MOST.company),
   kind: z.enum(['email', 'note', 'message', 'deck']),
-  to: text(320),
-  subject: text(500),
-  text: text(20_000),
+  company: text(MOST.company),
+  site: link.nullable(),
+  opening: link.nullable(),
+  to: text(MOST.to),
+  hook: hook.nullable(),
+  subject: text(MOST.subject),
+  text: text(MOST.letter),
+  sentOn: day.nullable(),
   changedAt: time,
 }) satisfies z.ZodType<Letter>
 
