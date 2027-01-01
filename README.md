@@ -4,6 +4,10 @@ Patra finds tech internships that a student in India can take. For each one it s
 
 Live: https://getpatra.vercel.app
 
+[![The demo video: one line in a posting says no](docs/demo/poster.jpg)](docs/demo/patra.mp4)
+
+The picture opens the demo video.
+
 The name is a pun in Hindi. पात्र is the person who is eligible. Take one stroke out and it is पत्र, a letter.
 
 ## Why
@@ -20,6 +24,10 @@ Many postings for interns are closed to many students. The reason is one line in
 - [Track](https://getpatra.vercel.app/track): what you sent, what comes next and on which day, with a calendar file.
 - [You](https://getpatra.vercel.app/you): one code joins your phone and your laptop, and there is no account.
 - [Assistant](https://getpatra.vercel.app/guide/assistant): your own Claude or ChatGPT can read your list, track openings and save drafts over MCP. It cannot delete anything or send a message.
+
+| Find                                                                                   | Check a posting                                                                |
+| -------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| ![The list of openings, each with the line that decides in yellow](docs/demo/find.png) | ![A posting from a chat group with three signs of a trap](docs/demo/check.png) |
 
 ## How it works
 
@@ -48,7 +56,7 @@ The answer comes from fixed rules, so it can be measured. I fixed the rules, and
 
 The full tables and the method are in [docs/reader-test.md](docs/reader-test.md).
 
-About 900 unit tests and 190 browser tests run on each pull request. The browser tests also look for accessibility errors and for console errors, at the size of a desktop and of a phone.
+About 900 unit tests and 200 browser tests run on each pull request. The browser tests also look for accessibility errors and for console errors, at the size of a desktop and of a phone.
 
 ## Run it
 
