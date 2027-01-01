@@ -1,12 +1,14 @@
-import type { Opening, SharedList, SourceState } from '../lib/opening.ts'
+import type { ListedOpening, SharedList, SourceState } from '../lib/opening.ts'
+import { oneOfEach } from '../lib/same.ts'
 import type { Db } from './db.ts'
 import type { Source } from './sources/source.ts'
 
 /** The Shared List: what the Sources had on the last read, without old and closed Openings. */
 export async function sharedList(db: Db, sources: Source[]): Promise<SharedList> {
   const [openings, states] = await Promise.all([
-    db.query<Opening>(
+    db.query<ListedOpening>(
       `select id, title, company, company_url as "companyUrl", url, source, work, facts,
+         cardinality(lines) > 0 as read,
          posted_on::text as "postedOn", closes_on::text as "closesOn"
        from postings
        where gone_at is null
@@ -26,14 +28,14 @@ export async function sharedList(db: Db, sources: Source[]): Promise<SharedList>
     ),
   ])
   return {
-    openings,
-    sources: sources.map(({ id, name, home }): SourceState => {
+    openings: oneOfEach(openings),
+    sources: sources.map(({ id, name, home, license }): SourceState => {
       const {
         readAt = null,
         nextAt = null,
         reading = false,
       } = states.find(({ source }) => source === id) ?? {}
-      return { id, name, home, readAt, nextAt, reading }
+      return { id, name, home, license, readAt, nextAt, reading }
     }),
   }
 }

@@ -80,22 +80,29 @@ function blockers(facts: Facts, profile: Profile, today: Date): Reason[] {
   return found
 }
 
-/** What the Posting leaves open for this Student. */
-function questions(facts: Facts, profile: Profile): Reason[] {
+/** What the Posting leaves open for this Student. `read`: Patra has the full text. */
+function questions(facts: Facts, profile: Profile, read: boolean): Reason[] {
   const { place, permit, students, experience, batch, year, college, hours, months, starts } = facts
   const { graduates, home, termHours, breakFrom, breakTo } = profile
   const found: Reason[] = []
   const ask = (text: string, line: string | null) => found.push({ text, line })
 
   const who = batch ?? year ?? students
-  if (!who) ask('Ask if a student in your year may apply. It does not say.', null)
-  else if (graduates === null && (batch || year)) {
+  if (!read) {
+    ask('Patra has only the title and the place. Look in the posting for who may apply.', null)
+  } else if (!who) ask('Ask if a student in your year may apply. It does not say.', null)
+  if (who && graduates === null && (batch || year)) {
     ask('Add the year you graduate to check this line.', who.line)
   }
   if (college) ask('It names certain colleges or courses. Ask if yours counts.', college.line)
   if (experience?.value === 1) ask('Ask if your own projects count as experience.', experience.line)
 
-  if (!place) ask('Ask where the work is. It does not say.', null)
+  if (!place) {
+    ask(
+      read ? 'Ask where the work is. It does not say.' : 'Look in the posting for where it is.',
+      null,
+    )
+  }
   const away = place !== undefined && place.value.mode !== 'remote'
   if (away && place.value.countries.length > 0 && !place.value.countries.includes(home)) {
     if (permit?.value !== 'helped') ask('Ask who arranges the work permit.', place.line)
@@ -115,10 +122,10 @@ function questions(facts: Facts, profile: Profile): Reason[] {
 }
 
 /** The Verdict for one Student and one Opening. Plain rules: the same input gives the same answer. */
-export function judge(facts: Facts, profile: Profile, today = new Date()): Verdict {
+export function judge(facts: Facts, profile: Profile, today = new Date(), read = true): Verdict {
   const [stopped, ...moreStops] = blockers(facts, profile, today)
   if (stopped) return { answer: 'cannot', reasons: [stopped, ...moreStops] }
-  const [open, ...moreOpen] = questions(facts, profile)
+  const [open, ...moreOpen] = questions(facts, profile, read)
   if (open) return { answer: 'ask', reasons: [open, ...moreOpen] }
   const letsIn = facts.batch ?? facts.year ?? facts.students
   return {

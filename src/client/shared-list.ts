@@ -7,12 +7,22 @@ export const list = signal<{ is: 'loading' | 'failed' } | { is: 'ready'; now: Sh
   is: 'loading',
 })
 
-/** The Refresh that this page asked for. */
+/** The Refresh that this page asked for. `had`: the Openings that the page had before it. */
 export const look = signal<
-  { is: 'idle' | 'failed' } | { is: 'looking' | 'done'; steps: Record<string, Step> }
+  | { is: 'idle' | 'failed' }
+  | { is: 'looking'; steps: Record<string, Step> }
+  | { is: 'done'; steps: Record<string, Step>; had: ReadonlySet<string> }
 >({ is: 'idle' })
 
 const AGAIN_AFTER = 2500
+
+/** Another visitor asked for a read. Get the new list when it ends. */
+function waitForOthers() {
+  const now = list.value.is === 'ready' ? list.value.now : null
+  if (now?.sources.some(({ reading }) => reading)) {
+    setTimeout(() => loadList(Date.now()), AGAIN_AFTER)
+  }
+}
 
 export async function loadList(after?: number) {
   try {
@@ -21,10 +31,8 @@ export async function loadList(after?: number) {
     if (!response.ok) throw new Error(`${response.status}`)
     const now: SharedList = await response.json()
     list.value = { is: 'ready', now }
-    // Another visitor asked for a read. Get the new list when it ends.
-    if (now.sources.some(({ reading }) => reading) && look.value.is !== 'looking') {
-      setTimeout(() => loadList(Date.now()), AGAIN_AFTER)
-    }
+    // While this page reads, lookAgain does that at its end.
+    if (look.value.is !== 'looking') waitForOthers()
   } catch {
     if (list.value.is !== 'ready') list.value = { is: 'failed' }
   }
@@ -46,6 +54,8 @@ async function* steps(body: ReadableStream<Uint8Array<ArrayBuffer>>): AsyncGener
 export async function lookAgain() {
   if (look.value.is === 'looking') return
   let seen: Record<string, Step> = {}
+  const before = list.value.is === 'ready' ? list.value.now.openings : []
+  const had = new Set(before.map(({ id }) => id))
   look.value = { is: 'looking', steps: seen }
   try {
     const response = await fetch('/api/refresh', { method: 'POST' })
@@ -54,8 +64,9 @@ export async function lookAgain() {
       seen = { ...seen, [step.source]: step }
       look.value = { is: 'looking', steps: seen }
     }
-    look.value = { is: 'done', steps: seen }
     await loadList(Date.now())
+    look.value = { is: 'done', steps: seen, had }
+    waitForOthers()
   } catch {
     look.value = { is: 'failed' }
   }

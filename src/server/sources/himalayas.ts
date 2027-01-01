@@ -1,36 +1,41 @@
+import { z } from 'zod'
 import type { Fact, Place } from '../../lib/opening.ts'
 import { linesOfHtml } from '../../lib/text.ts'
 import { getJson } from './get.ts'
+import { each, link, text } from './parse.ts'
 import type { RawPosting, Source } from './source.ts'
 
 const HOME = 'https://himalayas.app'
-const API = process.env.HIMALAYAS_URL ?? `${HOME}/jobs/api/search`
-/** 20 on a page. India had 9 pages on 1 January 2027. */
+const API = `${HOME}/jobs/api/search`
+/** 20 on a page. India had 9 pages on 1 January 2027, the world had 2. */
 const MOST_PAGES = 40
+/** Internships that are open to India, and internships that are open to anyone. */
+const SEARCHES: Record<string, string>[] = [{ country: 'India' }, { worldwide: 'true' }]
+/** Work paid by the task, to train AI models. It is not an internship. */
+const PAID_BY_TASK =
+  /\b(ai (trainer|tutor|training)|train(ing)? (ai|llm)\w*|annotat\w*|data label\w*|rater|evaluator)\b|\bexpert\b(?!.*\bintern)/i
 
-interface Job {
-  title: string
-  companyName: string
-  companySlug: string
-  employmentType: string
-  minSalary: number | null
-  maxSalary: number | null
-  salaryPeriod: string | null
-  currency: string | null
-  locationRestrictions: string[]
-  description: string
-  pubDate: number | string
-  expiryDate: number | string
-  applicationLink: string
-  guid: string
-}
+const Job = z.object({
+  title: z.string(),
+  companyName: z.string(),
+  companySlug: z.string(),
+  employmentType: z.string(),
+  minSalary: z.number().nullish(),
+  maxSalary: z.number().nullish(),
+  salaryPeriod: text,
+  currency: text,
+  locationRestrictions: z.array(z.string()),
+  description: z.string(),
+  pubDate: z.union([z.number(), z.string()]),
+  expiryDate: z.union([z.number(), z.string()]).nullish(),
+  applicationLink: link,
+  guid: link,
+})
+type Job = z.infer<typeof Job>
 
-interface Page {
-  totalCount: number
-  jobs: Job[]
-}
+const Page = z.object({ totalCount: z.number(), jobs: z.array(z.unknown()) })
 
-const day = (seconds: number | string) => {
+const day = (seconds: number | string | null | undefined) => {
   const time = Number(seconds) * 1000
   return time > 0 ? new Date(time).toISOString().slice(0, 10) : null
 }
@@ -57,7 +62,7 @@ function toPosting(job: Job): RawPosting {
     key: new URL(job.guid).pathname,
     title: job.title.trim(),
     company: job.companyName.trim(),
-    companyUrl: `${HOME}/companies/${job.companySlug}`,
+    companyUrl: `${HOME}/companies/${encodeURIComponent(job.companySlug)}`,
     url: job.applicationLink,
     lines: linesOfHtml(job.description),
     place: placeOf(job.locationRestrictions),
@@ -73,17 +78,23 @@ export const himalayas: Source = {
   name: 'Himalayas',
   home: HOME,
   async *read(signal) {
-    let seen = 0
-    for (let page = 1; page <= MOST_PAGES; page++) {
-      const query = new URLSearchParams({
-        employment_type: 'Intern',
-        country: 'India',
-        page: String(page),
-      })
-      const { jobs, totalCount } = await getJson<Page>(`${API}?${query}`, signal)
-      yield jobs.filter(job => job.employmentType === 'Intern').map(toPosting)
-      seen += jobs.length
-      if (jobs.length === 0 || seen >= totalCount) return
+    const known = new Set<string>()
+    for (const search of SEARCHES) {
+      let seen = 0
+      for (let page = 1; page <= MOST_PAGES; page++) {
+        const query = new URLSearchParams({
+          employment_type: 'Intern',
+          ...search,
+          page: String(page),
+        })
+        const { jobs, totalCount } = Page.parse(await getJson(`${API}?${query}`, signal))
+        yield each(jobs, Job)
+          .filter(job => job.employmentType === 'Intern' && !PAID_BY_TASK.test(job.title))
+          .filter(job => !known.has(job.guid) && known.add(job.guid))
+          .map(toPosting)
+        seen += jobs.length
+        if (jobs.length === 0 || seen >= totalCount) break
+      }
     }
   },
 }

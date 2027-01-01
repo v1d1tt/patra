@@ -1,18 +1,17 @@
-import type { Opening } from '../lib/opening.ts'
+import type { ListedOpening } from '../lib/opening.ts'
 import type { Verdict } from '../lib/verdict.ts'
 import { TrackButton } from './track-button.tsx'
 import { VerdictView } from './verdict-view.tsx'
 import { dayName, shortFacts } from './words.ts'
 
 interface Props {
-  opening: Opening
+  opening: ListedOpening
   verdict: Verdict
-  sourceName: string
 }
 
 /** One Opening with the line that decides. */
-export function OpeningItem({ opening, verdict, sourceName }: Props) {
-  const { title, company, url, facts, closesOn, id } = opening
+export function OpeningItem({ opening, verdict }: Props) {
+  const { title, company, url, source, facts, closesOn, id } = opening
   return (
     <li class="opening">
       <h2 class="name">{title}</h2>
@@ -23,7 +22,8 @@ export function OpeningItem({ opening, verdict, sourceName }: Props) {
       <VerdictView verdict={verdict} />
       <p class="acts small">
         <a href={url} target="_blank" rel="noopener">
-          Open on {sourceName}
+          {/* The terms of Himalayas ask for its name on the link. */}
+          {source === 'himalayas' ? 'Open on Himalayas' : 'Open the posting'}
         </a>
         <TrackButton thing={{ kind: 'internship', title, company, url, closesOn, from: id }} />
       </p>

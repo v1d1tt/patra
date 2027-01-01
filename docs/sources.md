@@ -1,22 +1,53 @@
-# Sources: what was measured
+# Sources
 
-Measured on 2026-12-30. The count covers internships in software, AI, data and security that accept people in India. 'Fresh' means posted on or after 2026-09-01. For company pages the number is a lower limit, because only a part of them was read.
+What Patra reads, under which terms, and what it does not read. The facts about terms and robots.txt are from 2026-12-31 and 2027-01-01.
 
-| Source                        | Read                                                         | Fresh                                 | May a program read it?                                                                                                                              |
-| ----------------------------- | ------------------------------------------------------------ | ------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Himalayas API                 | All 153 internships for India                                | 38 (6 from one company)               | Yes. Name Himalayas as the source, keep its apply link unchanged, and do not pass the jobs on to other job sites. It keeps its answers for 4 hours. |
-| Greenhouse company pages      | 1,012 of 5,591. Stopped after 12 answers 'too many requests' | 0 in the sample, 2 in a check by name | Public API, no key. Terms not read yet.                                                                                                             |
-| Lever company pages           | 310 asked, 236 answered                                      | 1                                     | Public API, no key. Terms not read yet.                                                                                                             |
-| Ashby company pages           | 1,000 of 3,440                                               | 1                                     | Public API, no key. Terms not read yet.                                                                                                             |
-| SmartRecruiters company pages | 1,517                                                        | 1 (also on Himalayas)                 | No. Its robots.txt closes the API to all bots except LinkedIn (read on 2027-01-01).                                                                 |
-| Workable job search           | 40 results of 2 searches                                     | 1                                     | The terms allow use to find a job and apply. They say nothing about programs.                                                                       |
-| Y Combinator jobs             | Not read                                                     |                                       | No. The terms forbid it.                                                                                                                            |
-| Internshala                   | Not read                                                     |                                       | No. The terms forbid it.                                                                                                                            |
-| Unstop                        | Not read                                                     |                                       | No. It refuses programs (error 403).                                                                                                                |
+## How Patra reads
 
-- The company pages come from the open list `storesignalhq/ats-job-boards` (CC BY 4.0). 395 of the pages that were read have open jobs in India.
-- The list misses some Indian companies. The one fresh Lever result came from a name that was added by hand.
-- Of the 38 texts on Himalayas, 17 do not say who may apply, 22 give no length, 26 give no hours and 25 give no pay.
+- Only when a person asks, and each Source at most once in 4 hours.
+- At most 1 request a second for one host (2 for Ashby), with the name `internship-reader/1.0`.
+- No key, no account, no form, no personal data.
+- Only tech internships in India, remote for India or for the world, or abroad with help for the work permit.
+
+## The Sources
+
+| Source            | What we read                                                                                                                                                      | Terms or license                                                                                                                                                                                  | Openings on 2027-01-01                 |
+| ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------- |
+| Himalayas         | Its API: internships open to India, and open to the whole world                                                                                                   | [Terms](https://himalayas.app/terms): name Himalayas, keep its apply link, do not pass the jobs to other job sites                                                                                | 30                                     |
+| Ashby             | The public job board API, for the companies in `src/server/sources/boards.json`                                                                                   | [API page](https://developers.ashbyhq.com/docs/public-job-posting-api): made for a company's own careers page. It says nothing about other sites. Its robots.txt answers 401, so it gives no rule | 6                                      |
+| Greenhouse        | The public job board API, same list                                                                                                                               | [API page](https://developers.greenhouse.io/job-board.html): the same. robots.txt closes only `/embed/`                                                                                           | 13                                     |
+| Lever             | The public postings API, same list                                                                                                                                | [Read me](https://github.com/lever/postings-api): 'These jobs may be scraped by third parties'                                                                                                    | 3                                      |
+| Workable          | The public widget API, same list                                                                                                                                  | [Help page](https://help.workable.com/hc/en-us/articles/115012771647): made for a company's own careers site                                                                                      | 2                                      |
+| Dreamwork list    | [dreamworkhq/Open-Tech-Internships-2027](https://github.com/dreamworkhq/Open-Tech-Internships-2027)                                                               | MIT                                                                                                                                                                                               | 23                                     |
+| IITian Vibes list | [iitian-vibes/India-Tech-Internships](https://github.com/iitian-vibes/India-Tech-Internships), `data/desk.json`                                                   | CC BY 4.0 for the data                                                                                                                                                                            | 12                                     |
+| Dougal Paw list   | [dougal-paw/internships-2027](https://github.com/dougal-paw/internships-2027)                                                                                     | CC BY 4.0 for the data                                                                                                                                                                            | 2                                      |
+| Zshah101 list     | [zshah101/Automated-List-Of-Summer-2027-and-Fall-2026-Tech-Internships](https://github.com/zshah101/Automated-List-Of-Summer-2027-and-Fall-2026-Tech-Internships) | MIT                                                                                                                                                                                               | 0, all were already on a company board |
+
+The same internship from two Sources is shown once. The Find page names each Source and gives the license of each list.
+
+## Text behind a link in a list
+
+A list gives a title, a place and a link. The link comes from a stranger, so Patra opens it only in these cases:
+
+- The link is a Greenhouse, Lever, Ashby or Workable job. Patra asks the API of that board.
+- The host and path are on the fixed list in `src/server/sources/pages.ts`. Each of those hosts allowed the page in its robots.txt on 2027-01-01, and the page has a `JobPosting` block for search engines. Patra reads only that block. Https only, no redirect to another host, at most 2 MB.
+
+The terms of most of these company career sites were not read.
+
+For all other links the Opening says that Patra has only the title and the place.
+
+## What we do not read
+
+| Site                                                      | Why                                                                     |
+| --------------------------------------------------------- | ----------------------------------------------------------------------- |
+| SmartRecruiters                                           | Its robots.txt closes the API to all bots except LinkedIn               |
+| Internshala, Unstop                                       | The terms forbid it, or the site refuses programs                       |
+| Jobs on ycombinator.com                                   | The terms forbid it                                                     |
+| Amazon, Google, Rubrik, Zoho Recruit, Oracle career pages | No `JobPosting` block that we could read, or a redirect to another host |
+| Thales, MMC, Cars24 career pages                          | robots.txt forbids it                                                   |
+| SimplifyJobs, speedyapply lists                           | No license, so link only                                                |
+| vanshb03, devsunite lists                                 | Link only: the tags or the origin of the rows could not be trusted      |
+| Remotive, Remote OK, Jobicy, Landing.jobs, Get on Board   | robots.txt forbids it, or nothing there is open to India                |
 
 ## Programs
 

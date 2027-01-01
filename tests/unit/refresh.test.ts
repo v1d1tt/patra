@@ -105,6 +105,34 @@ test('a broken or empty read keeps the old openings and allows a new try after 1
   expect(await run(one)).toEqual({ source: 'example', state: 'failed' })
 })
 
+test('openings that a source could not read stay, and the others still leave', async () => {
+  let now = [posting('one/a'), posting('two/b'), posting('two/c')]
+  let broken = false
+  const one: Source = {
+    ...source(() => []),
+    async *read(_, keep) {
+      if (broken) keep('one/')
+      yield now
+    },
+  }
+  await run(one)
+  broken = true
+  now = [posting('two/b')]
+  await later('5 hours')
+  await run(one)
+  expect(await ids(one)).toEqual(['example:one/a', 'example:two/b'])
+})
+
+test('a posting without lines is one that Patra has not read', async () => {
+  const one = source(() => [posting('a'), posting('b', { lines: [] })])
+  await run(one)
+  const { openings } = await sharedList(db, [one])
+  expect(openings.map(({ id, read }) => [id, read])).toEqual([
+    ['example:a', true],
+    ['example:b', false],
+  ])
+})
+
 test('one broken source does not stop another one', async () => {
   vi.spyOn(console, 'error').mockImplementation(() => {})
   const bad = { ...source(() => []), id: 'bad' }
