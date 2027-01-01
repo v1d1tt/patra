@@ -2,13 +2,14 @@
   Live Search with the Student's own TinyFish key: what Patra asks, and how it checks what
   comes back. There is no request in this file.
 */
-import { z } from 'zod'
+
 import type { Found } from './found.ts'
 import { linesOfHtml } from './html.ts'
 import { WORK } from './opening.ts'
 import { each } from './parse.ts'
 import type { Profile } from './profile.ts'
 import { linesOfText } from './text.ts'
+import { z } from './zod.ts'
 
 /** These sites forbid a tool to read them. Patra shows their links and does not fetch them. */
 const NO_BOTS =

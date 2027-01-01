@@ -2,6 +2,10 @@
 import Search from '../client/search.tsx'
 import FindMenu from '../components/FindMenu.astro'
 import Page from '../layouts/Page.astro'
+import boards from '../server/sources/boards.json'
+
+// Ashby and Lever do not name the company in their answers.
+const names = { ashby: boards.ashby, lever: boards.lever }
 ---
 
 <Page
@@ -10,7 +14,7 @@ import Page from '../layouts/Page.astro'
   description="Find openings that no source of Patra has, with your own TinyFish key. A paid step starts only after you accept the highest price."
 >
   <FindMenu />
-  <Search client:only="preact">
+  <Search client:only="preact" names={names}>
     <p slot="fallback">The search needs JavaScript. It loads now if your browser allows it.</p>
   </Search>
 </Page>

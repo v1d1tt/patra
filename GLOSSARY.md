@@ -19,7 +19,7 @@ A site, a service or an open list that lets the tool read its Postings.
 _Avoid_: Portal, board, provider
 
 **Shared List**:
-All Openings, Programs and Prospects that the tool knows. It is the same for every visitor and holds nothing private.
+All Openings that the tool read from its Sources. It is the same for every visitor and holds nothing private. The Programs and the list of companies to write to are files in the repository, not a part of it.
 _Avoid_: Database, feed, cache
 
 **Refresh**:
@@ -31,7 +31,7 @@ A Posting that the Student brings from another place, for example from a chat gr
 _Avoid_: Import, manual entry
 
 **Program**:
-A student program that comes back each year with its own dates and rules, for example Google Summer of Code.
+A student program with its own dates and rules, for example Google Summer of Code.
 _Avoid_: Scheme, event
 
 **Prospect**:
@@ -59,6 +59,10 @@ _Avoid_: Maybe, unknown, unclear
 **Blocker**:
 The Fact that makes the Verdict 'You cannot take it'.
 _Avoid_: Mismatch, red flag
+
+**Sign**:
+A sign of a trap: something in a Posting that can cost the Student money or time, for example a fee. It keeps the exact line, except when the sign is that a line is missing.
+_Avoid_: Scam, warning score
 
 **Reader**:
 The part that finds the Facts and Proof Lines in a Posting.

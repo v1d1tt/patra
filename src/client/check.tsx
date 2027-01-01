@@ -1,9 +1,13 @@
 import { useState } from 'preact/hooks'
-import { type Found, factsOf, linkIn, pasted } from '../lib/found.ts'
+import type { BoardNames } from '../lib/boards.ts'
+import { type Found, factsOf, fromList, linkIn, pasted } from '../lib/found.ts'
+import { openingAt } from '../lib/same.ts'
+import { findTraps } from '../lib/traps.ts'
 import { ANSWERS, judge } from '../lib/verdict.ts'
 import './check.css'
 import { FoundView } from './found-view.tsx'
 import { ProfileLine } from './profile-line.tsx'
+import { list, loadList } from './shared-list.ts'
 import { vault } from './vault.ts'
 
 /** A field that the source can fill. What it filled goes when the posting changes. */
@@ -13,8 +17,16 @@ interface Field {
 }
 const EMPTY: Field = { value: '', fromSource: false }
 
+/** The Opening of the Shared List with this link. The link stays in the browser. */
+async function inList(link: string): Promise<Found | null> {
+  if (list.value.is !== 'ready') await loadList()
+  const state = list.value
+  const opening = state.is === 'ready' ? openingAt(state.now.openings, link) : undefined
+  return opening ? fromList(opening) : null
+}
+
 /** Check: one posting that the Student found somewhere else. */
-export default function Check() {
+export default function Check({ names }: { names: BoardNames }) {
   const [text, setText] = useState('')
   const [company, setCompany] = useState(EMPTY)
   const [title, setTitle] = useState(EMPTY)
@@ -39,7 +51,12 @@ export default function Check() {
     setFound(next)
     const named = { ...next, title: title.value.trim() || next.title }
     const { answer } = judge(factsOf(named), vault.value.profile)
-    setStatus(`Checked. ${ANSWERS[answer]}.`)
+    // The list does not keep the whole text, so there are no signs to count.
+    const signs = next.listed
+      ? 0
+      : findTraps(next.lines, company.value.trim() || next.company, next).length
+    const trap = signs ? ` ${signs} ${signs === 1 ? 'sign' : 'signs'} of a trap.` : ''
+    setStatus(`Checked.${trap} ${ANSWERS[answer]}.`)
   }
 
   async function check(event: Event) {
@@ -50,8 +67,10 @@ export default function Check() {
     setFound(null)
     setStatus('Patra reads the link.')
     try {
+      const listed = await inList(link)
+      if (listed) return show(listed)
       const { readLink } = await import('./posting.ts')
-      const answer = await readLink(link)
+      const answer = await readLink(link, 'here', names)
       if ('found' in answer) show(answer.found)
       else setStatus(answer.sorry)
     } catch {

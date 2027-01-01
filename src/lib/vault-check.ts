@@ -1,11 +1,12 @@
 // A Vault that comes from outside: a file, or a copy that was just unlocked. It is checked
 // before use. Unknown keys are dropped. A field that is not here does not survive a copy, so
 // each new field of a record must get a line here.
-import { z } from 'zod'
+
 import { HOOKS, type Hook, type HookKind } from './hook.ts'
 import { WORK, type Work } from './opening.ts'
 import type { Profile, Proof } from './profile.ts'
 import { type Application, type Letter, MOST, STATES, type State, type Vault } from './vault.ts'
+import { z } from './zod.ts'
 
 // zod builds its checks with `new Function`. The Content Security Policy forbids that.
 z.config({ jitless: true })
