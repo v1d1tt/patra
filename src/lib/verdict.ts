@@ -26,6 +26,9 @@ export interface Verdict {
 }
 
 const FULL_TIME = 35
+/** 'Rising senior' and 'entering the final year' name the year that starts after the summer. */
+const NEXT_YEAR = /\b(rising|incoming|upcoming|entering)\b/i
+const THIS_OR_NEXT_YEAR = /\bin (or |\/ ?)entering\b/i
 const LEVEL: Record<Degree, number> = { bachelor: 1, master: 2, phd: 3 }
 const DEGREE_NAME: Record<Degree, string> = {
   bachelor: "bachelor's",
@@ -42,6 +45,20 @@ export function studyYear(graduates: number, on: Date): number {
 const holds = ([from, to]: Range, n: number) => n >= from && n <= to
 const monthName = (month: string) =>
   new Date(`${month}-01T00:00:00Z`).toLocaleString('en', { month: 'long', timeZone: 'UTC' })
+
+/** Is the Student in a year that the line names? */
+function inYear({ value, line }: NonNullable<Facts['year']>, graduates: number, today: Date) {
+  const now = studyYear(graduates, today)
+  if (THIS_OR_NEXT_YEAR.test(line)) return holds(value, now) || holds(value, now + 1)
+  return holds(value, NEXT_YEAR.test(line) ? now + 1 : now)
+}
+
+/** Is the Student in that year only when the work starts? The line can mean then or now. */
+const inYearAtStart = ({ year, starts }: Facts, graduates: number, today: Date) =>
+  year !== undefined &&
+  starts !== undefined &&
+  !inYear(year, graduates, today) &&
+  inYear(year, graduates, new Date(`${starts.value}-15T00:00:00Z`))
 
 /** What stops the Student for certain. */
 function blockers(facts: Facts, profile: Profile, today: Date): Reason[] {
@@ -75,7 +92,9 @@ function blockers(facts: Facts, profile: Profile, today: Date): Reason[] {
     if (batch && !holds(batch.value, graduates)) {
       stop(`It is not for the ${graduates} batch.`, batch.line)
     }
-    if (year && profile.degree === 'bachelor' && !holds(year.value, studyYear(graduates, today))) {
+    const inNoYear =
+      year && !inYear(year, graduates, today) && !inYearAtStart(facts, graduates, today)
+    if (inNoYear && profile.degree === 'bachelor') {
       stop('It is not for your year of study.', year.line)
     }
   }
@@ -83,7 +102,7 @@ function blockers(facts: Facts, profile: Profile, today: Date): Reason[] {
 }
 
 /** What the Posting leaves open for this Student. `read`: Patra has the full text. */
-function questions(facts: Facts, profile: Profile, read: boolean): Reason[] {
+function questions(facts: Facts, profile: Profile, today: Date, read: boolean): Reason[] {
   const { place, permit, students, experience, batch, year, college, hours, months, starts } = facts
   const { graduates, home, termHours, breakFrom, breakTo } = profile
   const found: Reason[] = []
@@ -103,6 +122,12 @@ function questions(facts: Facts, profile: Profile, read: boolean): Reason[] {
   }
   if (who && graduates === null && (batch || year)) {
     ask('Add the year you graduate to check this line.', who.line)
+  }
+  if (year && graduates !== null && profile.degree === 'bachelor') {
+    if (inYearAtStart(facts, graduates, today)) {
+      const question = 'I am in that year of study when the internship starts. Does that count?'
+      ask('You are in that year only when it starts. Ask if that counts.', year.line, question)
+    }
   }
   if (college) {
     const question = 'Is it also open to students of other colleges?'
@@ -155,7 +180,7 @@ function questions(facts: Facts, profile: Profile, read: boolean): Reason[] {
 export function judge(facts: Facts, profile: Profile, today = new Date(), read = true): Verdict {
   const [stopped, ...moreStops] = blockers(facts, profile, today)
   if (stopped) return { answer: 'cannot', reasons: [stopped, ...moreStops] }
-  const [open, ...moreOpen] = questions(facts, profile, read)
+  const [open, ...moreOpen] = questions(facts, profile, today, read)
   if (open) return { answer: 'ask', reasons: [open, ...moreOpen] }
   const letsIn = facts.batch ?? facts.year ?? facts.students
   return {

@@ -33,7 +33,7 @@ export function fromList({ id, title, company, url, closesOn, facts, read }: Lis
 export function factsOf({ title, lines, place, pay, listed }: Found): Facts {
   if (listed) return listed.facts
   const said = title ? [title, ...lines] : lines
-  return { ...readFacts(said, place ?? placeInText(lines)), ...(pay && { pay }) }
+  return { ...readFacts(said, place ?? placeInText(said)), ...(pay && { pay }) }
 }
 
 const CHAT = /(wa\.me|whatsapp\.com|t\.me|telegram\.me)\//i

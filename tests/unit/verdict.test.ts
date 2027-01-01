@@ -92,8 +92,38 @@ test('without a graduation year, a batch line is a question', () => {
   expect(answer({ ...open, batch }, { ...student, graduates: null })).toEqual(['ask', 'Batch 2027'])
 })
 
+test('a year of study that fits only at the start is a question', () => {
+  const year = { value: [3, 3] as [number, number], line: 'For 3rd year students.' }
+  const verdict = (starts: string) =>
+    judge(
+      { ...open, year, starts: { value: starts, line: 'It starts then.' } },
+      student,
+      new Date('2027-01-02'),
+    )
+  const [reason] = verdict('2027-09').reasons
+  expect(verdict('2027-09').answer).toBe('ask')
+  expect(reason?.line).toBe(year.line)
+  // In May the Student is still in the second year.
+  expect(verdict('2027-05').answer).toBe('cannot')
+})
+
 test('the study year changes in August', () => {
   expect(studyYear(2029, new Date('2026-07-31'))).toBe(1)
   expect(studyYear(2029, new Date('2026-08-01'))).toBe(2)
   expect(studyYear(2029, today)).toBe(2)
+})
+
+// 'Rising senior' is the year that starts after the summer, so it is one more than today.
+test.each<[line: string, graduates: number, answer: string]>([
+  ['We welcome rising seniors.', 2027, 'cannot'],
+  ['We welcome rising seniors.', 2028, 'take'],
+  ['We welcome rising seniors.', 2029, 'cannot'],
+  ['For students entering their final year.', 2028, 'take'],
+  ['An upcoming junior or senior.', 2029, 'take'],
+  ['Final year students only.', 2027, 'take'],
+  ['Final year students only.', 2028, 'cannot'],
+])('%s A student of %i: %s', (line, graduates, expected) => {
+  const value: [number, number] = line.includes('junior') ? [3, 4] : [4, 4]
+  const facts = { ...open, year: { value, line } }
+  expect(judge(facts, { ...student, graduates }, today).answer).toBe(expected)
 })
