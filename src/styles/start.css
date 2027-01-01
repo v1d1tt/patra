@@ -37,6 +37,8 @@
 
 .hero h1 {
   max-width: 17em;
+  /* Stays the largest line of the page under the large word of a wide screen. */
+  font-size: clamp(var(--text-title), 4vw, 4rem);
 }
 
 .question {
@@ -465,7 +467,7 @@
 
     /* The words change in one step when the gap is closed. Nothing fades. */
     .means {
-      animation-range: contain 0% contain 68%;
+      animation-range: contain 0% contain 56%;
       animation-timing-function: step-end;
     }
 

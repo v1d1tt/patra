@@ -208,11 +208,13 @@ test('the marker and the strike run with the scroll', async ({ page }) => {
   }
 })
 
-test('the start page has no sideways scroll on a small phone', async ({ page }) => {
-  await page.setViewportSize({ width: 375, height: 667 })
-  await open(page)
-  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(375)
-})
+for (const width of [320, 375]) {
+  test(`the start page has no sideways scroll at ${width} pixels`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 667 })
+    await open(page)
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width)
+  })
+}
 
 test('the menu stands next to the large word, not on it', async ({ page }) => {
   for (const width of [768, 1280, 1920]) {
