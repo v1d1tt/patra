@@ -22,18 +22,21 @@ const tag = (version: number) => ({ etag: `"${version}"` })
 const noId = () => answer(401, 'Send the lookup id of the copy.')
 const doesNotFit = () => answer(412, 'The copy on the server changed. Read it again.')
 
+/** The key of the row of a copy. A copy of the database alone does not give the lookup id. */
+export const rowIdOf = (lookup: Uint8Array) => createHash('sha256').update(lookup).digest()
+
 /**
- * The key of the row. The lookup id comes in a header and never in the address, so that it is
- * not in logs. A copy of the database alone does not give it.
+ * The key of the row that a request asks for. The lookup id comes in a header and never in the
+ * address, so that it is not in logs.
  */
-function rowId(request: Request): Buffer | null {
+export function rowId(request: Request): Buffer | null {
   const lookup = /^Bearer ([A-Za-z0-9_-]{43})$/.exec(request.headers.get('authorization') ?? '')
   if (!lookup?.[1]) return null
-  return createHash('sha256').update(Buffer.from(lookup[1], 'base64url')).digest()
+  return rowIdOf(Buffer.from(lookup[1], 'base64url'))
 }
 
 /** The body, or null when it is longer than the limit. The length header alone is not proof. */
-async function bodyUpTo(request: Request, most: number): Promise<Buffer | null> {
+export async function bodyUpTo(request: Request, most: number): Promise<Buffer | null> {
   if (Number(request.headers.get('content-length')) > most) return null
   const parts: Uint8Array[] = []
   let size = 0
@@ -45,13 +48,19 @@ async function bodyUpTo(request: Request, most: number): Promise<Buffer | null> 
   return Buffer.concat(parts)
 }
 
-export async function getVault(db: Db, request: Request): Promise<Response> {
-  const id = rowId(request)
-  if (!id) return noId()
+/** The bytes of one copy and their version. A read counts as a use of the copy. */
+export async function readCopy(db: Db, id: Buffer) {
   const [copy] = await db.query<{ bytes: Uint8Array<ArrayBuffer>; version: number }>(
     'update vaults set used_at = now() where id = $1 returning bytes, version',
     [id],
   )
+  return copy
+}
+
+export async function getVault(db: Db, request: Request): Promise<Response> {
+  const id = rowId(request)
+  if (!id) return noId()
+  const copy = await readCopy(db, id)
   if (!copy) return answer(404, 'There is no copy.')
   return answer(200, new Uint8Array(copy.bytes), {
     'content-type': 'application/octet-stream',
@@ -88,8 +97,18 @@ async function create(db: Db, id: Buffer, bytes: Buffer, limits: typeof LIMITS) 
   return answer(503, 'The server takes no new copy now. Try again tomorrow.')
 }
 
-/** A change of a copy. It happens only when nobody changed the copy after the caller read it. */
-async function replace(db: Db, id: Buffer, bytes: Buffer, version: number, held: number) {
+/**
+ * A change of a copy. It happens only when nobody changed the copy after the caller read it.
+ * The answer is the new version, or why nothing changed: 'changed' for another version, 'full'
+ * for a copy that may not grow now.
+ */
+export async function replaceCopy(
+  db: Db,
+  id: Buffer,
+  bytes: Buffer,
+  version: number,
+  held = LIMITS.held,
+): Promise<number | 'changed' | 'full'> {
   const [changed] = await db.query<{ version: number }>(
     `update vaults set bytes = $2::bytea, version = version + 1, written_at = now(), used_at = now()
      where id = $1 and version = $3
@@ -97,9 +116,8 @@ async function replace(db: Db, id: Buffer, bytes: Buffer, version: number, held:
      returning version`,
     [id, bytes, version, held],
   )
-  if (changed) return answer(204, null, tag(changed.version))
-  if ((await versionOf(db, id)) !== version) return doesNotFit()
-  return answer(503, 'The server has no room for a larger copy now.')
+  if (changed) return changed.version
+  return (await versionOf(db, id)) !== version ? 'changed' : 'full'
 }
 
 export async function putVault(db: Db, request: Request, limits = LIMITS): Promise<Response> {
@@ -116,7 +134,10 @@ export async function putVault(db: Db, request: Request, limits = LIMITS): Promi
   if (!bytes) return answer(413, 'The copy is too large.')
   if (bytes.length < LEAST_BYTES) return answer(400, 'This is not a locked copy.')
   if (ifNone === '*') return create(db, id, bytes, limits)
-  return replace(db, id, bytes, Number(version), limits.held)
+  const done = await replaceCopy(db, id, bytes, Number(version), limits.held)
+  if (done === 'changed') return doesNotFit()
+  if (done === 'full') return answer(503, 'The server has no room for a larger copy now.')
+  return answer(204, null, tag(done))
 }
 
 export async function deleteVault(db: Db, request: Request): Promise<Response> {

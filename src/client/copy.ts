@@ -148,6 +148,17 @@ const sync = () =>
     }
   })
 
+/** Why the copy is not saved, in words for the Student. */
+export const TROUBLE: Record<Trouble, string> = {
+  offline: 'No network. Your data is safe here. The tool tries again.',
+  failed: 'The server did not save the copy. Your data is safe here. The tool tries again.',
+  full: 'The server has no room for the copy now. Your data is safe here. Try again tomorrow.',
+  large: 'Your data is over 512 KB, so the copy cannot hold it. Remove old notes.',
+  invalid: 'A part of your data does not fit in a copy, so the copy is not saved.',
+  unreadable: 'This browser cannot read the copy on the server. Nothing changed here.',
+  gone: 'The copy is gone from the server. Another device deleted it, or nobody used it for 18 months.',
+}
+
 /** Make a Vault Code, and with it a copy of this browser. */
 export async function makeCopy() {
   await alone(async () => {

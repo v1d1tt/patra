@@ -33,3 +33,8 @@ test('the guide keeps the plain style of the pages', () => {
     expect(head + body, file).not.toMatch(/[—–·→"!]|\blater\b|coming soon|version 1/i)
   }
 })
+
+// A code block gets colors as inline styles, which the Content Security Policy blocks.
+test('the guide has no code block', () => {
+  for (const { file, body } of pages) expect(body, file).not.toMatch(/^(```| {4}\S)/m)
+})

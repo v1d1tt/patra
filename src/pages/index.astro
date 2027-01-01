@@ -29,7 +29,10 @@ const about = JSON.stringify({
 
 /** What Patra does not do, and what it does in its place. */
 const NOT = [
-  ['Ask you to sign up', 'Your data stays in your browser.'],
+  [
+    'Ask you to sign up',
+    'Your data stays in your browser. Only a locked copy leaves it, when you ask.',
+  ],
   ['Apply for you', 'You send each letter yourself.'],
   ['Read job sites all day', 'It reads public pages when you ask.'],
   ['Cost money', 'It is free, and the code is public.'],
@@ -117,6 +120,9 @@ const MARK = { theirs: 'run take', anyone: 'run cannot' }
         ))
       }
     </ul>
+    <p class="go">
+      You can also <a href="/guide/assistant">use it from your own Claude or ChatGPT</a>.
+    </p>
   </section>
 
   <section class="again" aria-label="Show what you can take">

@@ -4,7 +4,9 @@ import { dayOf } from '../lib/next-step.ts'
 import { type Degree, WORK, type Work } from '../lib/opening.ts'
 import { MOST, type Vault } from '../lib/vault.ts'
 import { checkVault, isLink } from '../lib/vault-check.ts'
-import { copy, deleteAll, forget, makeCopy, type Trouble, useCode } from './copy.ts'
+import { Connections, connections } from './connections.tsx'
+import { copy, deleteAll, forget, makeCopy, TROUBLE } from './copy.ts'
+import { JoinForm } from './join-form.tsx'
 import { ProfileLine } from './profile-line.tsx'
 import { saveFile } from './save-file.ts'
 import { change, changeProfile, vault } from './vault.ts'
@@ -17,21 +19,27 @@ const MOST_FILE_BYTES = 5_000_000
 
 const hasCopy = () => copy.value.stored?.savedAt != null && copy.value.trouble !== 'gone'
 
+/** Who can read the data. It says 'only your Vault Code' only when nothing is connected. */
+function whereItIs() {
+  if (!hasCopy()) return 'Your data stays in this browser.'
+  const here = 'Your data is in this browser. The server has a copy that'
+  if (connections.value?.length === 0) return `${here} only your Vault Code opens.`
+  if (connections.value) return `${here} your Vault Code opens, and each app that you connected.`
+  return `${here} is locked.`
+}
+
 /** You: the Profile, the Locked Copy and the data of the Student. */
 export default function You() {
   // A new round empties all inputs and messages, after all data is deleted.
   const [round, setRound] = useState(0)
   return (
     <div class="you">
-      <p>
-        {hasCopy()
-          ? 'Your data is in this browser. The server has a copy that only your Vault Code opens.'
-          : 'Your data stays in this browser.'}
-      </p>
+      <p>{whereItIs()}</p>
       <Details key={`details ${round}`} />
       <Proofs key={`proofs ${round}`} />
       <About key={`about ${round}`} />
       <Devices key={`devices ${round}`} />
+      <Connections key={`connections ${round}`} />
       <YourData onDeleted={() => setRound(round + 1)} />
     </div>
   )
@@ -194,16 +202,6 @@ function About() {
   )
 }
 
-const TROUBLE: Record<Trouble, string> = {
-  offline: 'No network. Your data is safe here. The tool tries again.',
-  failed: 'The server did not save the copy. Your data is safe here. The tool tries again.',
-  full: 'The server has no room for the copy now. Your data is safe here. Try again tomorrow.',
-  large: 'Your data is over 512 KB, so the copy cannot hold it. Remove old notes.',
-  invalid: 'A part of your data does not fit in a copy, so the copy is not saved.',
-  unreadable: 'This browser cannot read the copy on the server. Nothing changed here.',
-  gone: 'The copy is gone from the server. Another device deleted it, or nobody used it for 18 months.',
-}
-
 /** ' at 2:05 PM', with the day first when it was not today. */
 const savedWhen = (time: number) => {
   const date = new Date(time)
@@ -221,31 +219,15 @@ function stateWords(): string {
   return `Saved on the server${savedWhen(stored.savedAt)}.`
 }
 
-const JOIN = {
-  joined: 'This device now has the copy. What was here is in it too.',
-  typo: 'This is not a Vault Code. It has 26 letters and digits. Check each one.',
-  none: 'No copy has this code. Check each letter.',
-  offline: 'No network. Try again when you are online.',
-  failed: 'The server did not answer. Try again.',
-}
-
 function Devices() {
   const { stored, trouble } = copy.value
   const [shown, show] = useState(false)
-  const [typed, type] = useState('')
   const [said, say] = useState('')
 
   const make = async () => {
     say('')
     show(true)
     await makeCopy()
-  }
-  const join = async (event: Event) => {
-    event.preventDefault()
-    say('Looking for the copy.')
-    const result = await useCode(typed)
-    say(result in JOIN ? JOIN[result as keyof typeof JOIN] : TROUBLE[result as Trouble])
-    if (result === 'joined') type('')
   }
   const keepHere = async () => {
     await forget()
@@ -270,23 +252,7 @@ function Devices() {
           <button type="button" class="button" onClick={make}>
             Make a Vault Code
           </button>
-          <form class="stack" onSubmit={join}>
-            <label class="field">
-              <span>Or write the Vault Code from your other device</span>
-              {/* No `name`: the code must never become a part of an address. */}
-              <input
-                value={typed}
-                maxLength={60}
-                autocomplete="off"
-                autocapitalize="characters"
-                spellcheck={false}
-                onInput={event => type(event.currentTarget.value)}
-              />
-            </label>
-            <button type="submit" class="button">
-              Use this code
-            </button>
-          </form>
+          <JoinForm onSaid={say} />
         </>
       )}
       {stored && (trouble === 'gone' || trouble === 'unreadable') && (

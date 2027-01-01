@@ -50,7 +50,8 @@
   margin-top: 0.75rem;
 }
 
-.you .code code {
+.you .code code,
+.you .address code {
   font-family: ui-monospace, Menlo, Consolas, monospace;
   font-size: 1.05rem;
   font-weight: 700;

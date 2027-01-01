@@ -84,7 +84,7 @@ test('each page of the guide opens, and its links inside the site work', async (
   const paths = await page
     .locator('main h2 a')
     .evaluateAll(links => links.map(link => link.getAttribute('href') ?? ''))
-  expect(paths).toHaveLength(8)
+  expect(paths).toHaveLength(9)
   await expectSound(page, errors)
   const inside = new Set<string>()
   for (const path of paths) {
