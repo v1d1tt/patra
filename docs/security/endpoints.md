@@ -39,6 +39,7 @@ docs/adr/0004 has the decision.
 - The server accepts only clients whose description is on `claude.ai` or `chatgpt.com`, and sends a code only to an address in that description.
 - The page `/connect` asks the Student before a code exists. No page of another site can put it in a frame (`frame-ancestors 'none'`).
 - No route here writes a code, a token, a lookup id or a value of a Vault to a log. An error is logged by its kind only.
+- `/connect` is the one page without `Cross-Origin-Opener-Policy: same-origin` (`vercel.json`). An app can open the sign-in in a window of its own, and the header would cut that window from the app. The app then gets no answer. The page keeps all other headers, it cannot be framed, and it reads nothing from the window that opened it.
 
 ## Forms from other places (`security.checkOrigin`)
 

@@ -21,7 +21,9 @@ The keys, the lookup ids and the locks are the ones of the Locked Copy (`src/lib
 - While an Assistant is connected, the Student trusts the server at the moment of each request. A changed server could keep the Vault Code from such a request.
 - The Student trusts Claude or ChatGPT with what the tools return. It leaves Patra and falls under their terms.
 - A copy of the database opens nothing. It shows which apps are connected to a copy, and when.
-- A stolen access token opens one Vault for at most 1 hour. A stolen refresh token works until the real one is used again, and then the connection ends. 'Disconnect' on the page You ends it at once.
+- A stolen access token opens one Vault for at most 1 hour. When a refresh token is stolen, the thief and the app use the same one, and the later use ends the connection. 'Disconnect' on the page You ends it at once.
+- A used refresh token works for 60 seconds more, because an answer can get lost. A thief who uses it in that time gets an own pair of tokens, and Patra does not see it. 'Disconnect' ends that pair too.
+- 'Disconnect' ends the way through Patra. It does not change the Vault Code. A person who has an old token and an old copy of the database can still open the Vault Code with them.
 - The server can now read and change a Vault during a request, so the rules of a change live in `src/lib/vault-change.ts` and both sides use them.
 - A link to `/connect` that another person made can connect that person's app to the Student's data, if the app does not check who started the sign-in. The page says to connect only when the Student started it.
 - The app of the Student must send a Client ID Metadata Document. Other apps cannot connect.
