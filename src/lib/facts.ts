@@ -31,15 +31,29 @@ function readExperience(line: string): number | undefined {
   return years >= 1 ? years : undefined
 }
 
+const PERMIT =
+  /\b(visas?|work permits?|(work|employment) authori[sz]ation|right to work|(authori[sz]ed|eligible|entitled) to work|immigration)\b/i
+const PERMIT_HELP = /\b(sponsor\w*|support|help|assist\w*|arrange|provide|cover)\b/i
+const NO_HELP =
+  /\b(no|not|non|cannot|unable|without|must|requires?|required|already|only)\b|n['’]t\b/i
+
+/** A question of a form, such as 'Do you need a visa?', states nothing. */
+function readPermit(line: string): 'needed' | 'helped' | undefined {
+  if (!PERMIT.test(line) || line.endsWith('?')) return undefined
+  return PERMIT_HELP.test(line) && !NO_HELP.test(line) ? 'helped' : 'needed'
+}
+
 /** Read the Facts of a Posting with fixed rules. Every Fact keeps the exact line. */
 export function readFacts(lines: string[], place?: Fact<Place>): Facts {
   const facts: Facts = {}
   const batch = find(lines, readBatch)
   const students = find(lines, readStudents)
   const experience = find(lines, readExperience)
+  const permit = find(lines, readPermit)
   if (place) facts.place = place
   if (batch) facts.batch = batch
   if (students) facts.students = students
   if (experience) facts.experience = experience
+  if (permit) facts.permit = permit
   return facts
 }
