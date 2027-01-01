@@ -1,0 +1,10 @@
+---
+import Connect from '../client/connect.tsx'
+import Page from '../layouts/Page.astro'
+---
+
+<Page title="Connect | Patra" description="Connect your own Claude or ChatGPT to your Patra data.">
+  <meta slot="head" name="robots" content="noindex" />
+  <h1>Connect</h1>
+  <Connect client:only="preact" />
+</Page>

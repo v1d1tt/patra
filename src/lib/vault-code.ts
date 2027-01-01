@@ -53,6 +53,12 @@ export function readCode(text: string): Bytes | null {
   return held & ((1 << bits) - 1) ? null : bytes
 }
 
+export const base64url = (bytes: Uint8Array) =>
+  btoa(String.fromCharCode(...bytes))
+    .replaceAll('+', '-')
+    .replaceAll('/', '_')
+    .replace(/=+$/, '')
+
 export const newCode = () => writeCode(crypto.getRandomValues(new Uint8Array(CODE_BYTES)))
 
 export interface Keys {
@@ -87,11 +93,7 @@ export async function keysOf(code: Bytes): Promise<Keys> {
     false,
     ['encrypt', 'decrypt'],
   )
-  const lookup = btoa(String.fromCharCode(...id))
-    .replaceAll('+', '-')
-    .replaceAll('/', '_')
-    .replaceAll('=', '')
-  return { id, lookup, key }
+  return { id, lookup: base64url(id), key }
 }
 
 // The id is bound into the lock, so that the server cannot give one copy for another.

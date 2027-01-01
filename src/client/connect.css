@@ -1,0 +1,13 @@
+/* One calm column: a question and two answers. */
+.connect {
+  max-width: 34rem;
+}
+
+.connect ul {
+  padding-left: 1.1rem;
+  list-style: square;
+}
+
+.connect h2 {
+  margin-top: 2rem;
+}
