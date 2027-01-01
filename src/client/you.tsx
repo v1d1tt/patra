@@ -4,6 +4,7 @@ import { dayOf } from '../lib/next-step.ts'
 import { type Degree, WORK, type Work } from '../lib/opening.ts'
 import { MOST, type Vault } from '../lib/vault.ts'
 import { checkVault, isLink } from '../lib/vault-check.ts'
+import { Connections, connections } from './connections.tsx'
 import { copy, deleteAll, forget, makeCopy, TROUBLE } from './copy.ts'
 import { JoinForm } from './join-form.tsx'
 import { ProfileLine } from './profile-line.tsx'
@@ -18,21 +19,27 @@ const MOST_FILE_BYTES = 5_000_000
 
 const hasCopy = () => copy.value.stored?.savedAt != null && copy.value.trouble !== 'gone'
 
+/** Who can read the data. It says 'only your Vault Code' only when nothing is connected. */
+function whereItIs() {
+  if (!hasCopy()) return 'Your data stays in this browser.'
+  const here = 'Your data is in this browser. The server has a copy that'
+  if (connections.value?.length === 0) return `${here} only your Vault Code opens.`
+  if (connections.value) return `${here} your Vault Code opens, and each app that you connected.`
+  return `${here} is locked.`
+}
+
 /** You: the Profile, the Locked Copy and the data of the Student. */
 export default function You() {
   // A new round empties all inputs and messages, after all data is deleted.
   const [round, setRound] = useState(0)
   return (
     <div class="you">
-      <p>
-        {hasCopy()
-          ? 'Your data is in this browser. The server has a copy that only your Vault Code opens.'
-          : 'Your data stays in this browser.'}
-      </p>
+      <p>{whereItIs()}</p>
       <Details key={`details ${round}`} />
       <Proofs key={`proofs ${round}`} />
       <About key={`about ${round}`} />
       <Devices key={`devices ${round}`} />
+      <Connections key={`connections ${round}`} />
       <YourData onDeleted={() => setRound(round + 1)} />
     </div>
   )

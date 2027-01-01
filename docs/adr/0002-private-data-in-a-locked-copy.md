@@ -11,4 +11,4 @@ The Vault is open only in the Student's browser. The browser locks it with the V
 
 - Nobody can reset a lost Vault Code. The data in the Locked Copy is then lost.
 - The server cannot make a Verdict, because it does not know the Profile. The browser gets the Shared List and makes the Verdicts itself.
-- An Assistant that works through the server cannot read the Vault. How it saves and changes Applications is still open.
+- An Assistant that works through the server can open the Vault only during one of its requests (ADR 0004).
