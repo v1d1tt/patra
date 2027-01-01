@@ -99,8 +99,7 @@ export function FoundView({ found }: { found: Found }) {
           </button>
         )}
       </p>
-      {!url && <p class="small">To track it, add its link to the text and check again.</p>}
-      {!company && <p class="small">To write to them, give the name of the company.</p>}
+      {!url && <p class="small">Patra cannot track it without its link.</p>}
     </article>
   )
 }

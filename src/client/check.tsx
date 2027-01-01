@@ -109,13 +109,18 @@ export default function Check() {
         {status}
       </p>
       {found && (
-        <FoundView
-          found={{
-            ...found,
-            company: company.value.trim(),
-            title: title.value.trim() || found.title,
-          }}
-        />
+        <>
+          <FoundView
+            found={{
+              ...found,
+              company: company.value.trim(),
+              title: title.value.trim() || found.title,
+            }}
+          />
+          {!company.value.trim() && (
+            <p class="small">To write to them, type the name in the field Company.</p>
+          )}
+        </>
       )}
     </div>
   )

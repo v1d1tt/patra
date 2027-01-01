@@ -35,3 +35,35 @@
 .signs {
   overflow-wrap: anywhere;
 }
+
+.result {
+  padding-top: 1.5rem;
+  overflow-wrap: anywhere;
+}
+
+.choose {
+  display: inline-flex;
+  gap: 0.5rem;
+  align-items: center;
+  min-height: 2rem;
+  cursor: pointer;
+}
+
+.choose input {
+  width: 1.2rem;
+  height: 1.2rem;
+  accent-color: var(--ink);
+}
+
+.agent:empty {
+  margin: 0;
+}
+
+.paid {
+  padding-top: 2.5rem;
+}
+
+.steps {
+  list-style: decimal inside;
+  overflow-wrap: anywhere;
+}

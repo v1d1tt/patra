@@ -3,7 +3,7 @@
 import { signal } from '@preact/signals'
 import { z } from 'zod'
 import type { Found } from '../lib/found.ts'
-import { agentFound, agentRequest, fetched, searchResults } from '../lib/search.ts'
+import { agentFound, agentRequest, dollars, fetched, searchResults } from '../lib/search.ts'
 
 const AGENT = 'https://agent.tinyfish.ai/v1'
 const SEARCH = 'https://api.search.tinyfish.ai/'
@@ -94,7 +94,7 @@ export async function fetchPage(address: string) {
 const Event = z.discriminatedUnion('type', [
   z.object({ type: z.literal('STARTED'), run_id: z.string().regex(/^[\w-]{1,100}$/) }),
   z.object({ type: z.literal('PROGRESS'), purpose: z.string() }),
-  z.object({ type: z.literal('COMPLETE'), status: z.string(), result: z.unknown() }),
+  z.object({ type: z.literal('COMPLETE'), status: z.string(), result: z.unknown().optional() }),
 ])
 
 async function* events(body: ReadableStream<Uint8Array<ArrayBuffer>>) {
@@ -122,14 +122,15 @@ async function* events(body: ReadableStream<Uint8Array<ArrayBuffer>>) {
 const Run = z.object({
   status: z.string(),
   num_of_steps: z.number().int().min(0).nullish(),
-  result: z.unknown(),
+  // A run that was stopped has no result.
+  result: z.unknown().optional(),
 })
 
 export interface AgentEnd {
   /** One sentence about how the run ended. */
   text: string
-  /** The steps that TinyFish counted. `null`: Patra could not read them. */
-  steps: number | null
+  /** What the run cost. Empty when it did not start. */
+  cost: string
   found: Found[]
 }
 
@@ -142,15 +143,27 @@ function notStarted(cause: unknown): string {
   return 'TinyFish gave no answer. Look at agent.tinyfish.ai/runs before you start again.'
 }
 
+function costOf(steps: number | null | undefined): string {
+  if (steps === null || steps === undefined) {
+    return 'Patra could not read the cost. See it in your TinyFish wallet.'
+  }
+  const count = `${steps} ${steps === 1 ? 'step' : 'steps'}`
+  return `The run used ${count}. At ${dollars(1)} a step, that is ${dollars(steps)}.`
+}
+
 /** Let the Agent look on one site. Call only after the Student accepted the highest price. */
 export function startAgent(address: string, onStep: (purpose: string) => void) {
   const key = tinyfishKey.value
   const stream = new AbortController()
   let run = ''
   let stopped = false
+  let cancelled = false
 
-  const cancel = () =>
-    call(key, `${AGENT}/runs/${run}/cancel`, { method: 'POST', keepalive: true, signal: soon(30) })
+  async function cancel() {
+    const address = `${AGENT}/runs/${run}/cancel`
+    await call(key, address, { method: 'POST', keepalive: true, signal: soon(30) })
+    cancelled = true
+  }
 
   /** `false`: TinyFish did not take the stop. Without a run yet, it stops when it starts. */
   async function stop(): Promise<boolean> {
@@ -178,7 +191,7 @@ export function startAgent(address: string, onStep: (purpose: string) => void) {
         signal: stream.signal,
       })
     } catch (cause) {
-      return { text: notStarted(cause), steps: 0, found: [] }
+      return { text: notStarted(cause), cost: '', found: [] }
     }
     let ended: { status: string; result?: unknown } | null = null
     try {
@@ -197,15 +210,15 @@ export function startAgent(address: string, onStep: (purpose: string) => void) {
     }
     if (!run) {
       const text = 'TinyFish gave no answer. Look at agent.tinyfish.ai/runs before you start again.'
-      return { text, steps: null, found: [] }
+      return { text, cost: '', found: [] }
     }
-    if (!ended) await cancel().catch(() => {})
+    if (!ended && !cancelled) await cancel().catch(() => {})
     const detail = await call(key, `${AGENT}/runs/${run}`, { signal: soon(30) })
       .then(async answer => Run.parse(await answer.json()))
       .catch(() => null)
     const status = detail?.status ?? ended?.status
-    const steps = detail?.num_of_steps ?? null
-    const done = (text: string, found: Found[] = []) => ({ text, steps, found })
+    const cost = costOf(detail?.num_of_steps)
+    const done = (text: string, found: Found[] = []) => ({ text, cost, found })
 
     if (status === 'COMPLETED') {
       const found = agentFound(detail?.result ?? ended?.result)

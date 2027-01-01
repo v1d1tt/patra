@@ -77,7 +77,7 @@ test('an honest posting has no sign, and can go to Track and to Write', async ({
   await page.goto('/check')
   await check(page, honest)
   await expect(page.getByText('No sign of these traps in the text.')).toBeVisible()
-  await expect(page.getByText('To write to them, give the name of the company.')).toBeVisible()
+  await expect(page.getByText('To write to them, type the name')).toBeVisible()
   await page.getByLabel('Company').fill('Quillbase')
   await page.getByLabel('Title of the opening').fill('Software Intern')
 
@@ -87,6 +87,13 @@ test('an honest posting has no sign, and can go to Track and to Write', async ({
   await expect(page.getByRole('heading', { level: 1 })).toContainText('at Quillbase')
   await page.goto('/track')
   await expect(page.getByRole('heading', { name: 'Software Intern' })).toBeVisible()
+})
+
+test('a posting without a link cannot be tracked, and the page says why', async ({ page }) => {
+  await page.goto('/check')
+  await check(page, 'Quillbase is hiring interns. Send your resume to jobs@quillbase.dev')
+  await expect(page.getByText('Patra cannot track it without its link.')).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Track it' })).toHaveCount(0)
 })
 
 const job = { description: '<p>Open to students who graduate in 2030.</p>' }
