@@ -25,6 +25,15 @@ async function inList(link: string): Promise<Found | null> {
   return opening ? fromList(opening) : null
 }
 
+/** The result in one line. It is made again when the Profile or a field changes. */
+function inShort(found: Found): string {
+  const { answer } = judge(factsOf(found), vault.value.profile)
+  // The list does not keep the whole text, so there are no signs to count.
+  const signs = found.listed ? 0 : findTraps(found.lines, found.company, found).length
+  const trap = signs ? ` ${signs} ${signs === 1 ? 'sign' : 'signs'} of a trap.` : ''
+  return `Checked.${trap} ${ANSWERS[answer]}.`
+}
+
 /** Check: one posting that the Student found somewhere else. */
 export default function Check({ names }: { names: BoardNames }) {
   const [text, setText] = useState('')
@@ -49,14 +58,7 @@ export default function Check({ names }: { names: BoardNames }) {
     setCompany(fill(next.company))
     setTitle(fill(next.title))
     setFound(next)
-    const named = { ...next, title: title.value.trim() || next.title }
-    const { answer } = judge(factsOf(named), vault.value.profile)
-    // The list does not keep the whole text, so there are no signs to count.
-    const signs = next.listed
-      ? 0
-      : findTraps(next.lines, company.value.trim() || next.company, next).length
-    const trap = signs ? ` ${signs} ${signs === 1 ? 'sign' : 'signs'} of a trap.` : ''
-    setStatus(`Checked.${trap} ${ANSWERS[answer]}.`)
+    setStatus('')
   }
 
   async function check(event: Event) {
@@ -78,6 +80,12 @@ export default function Check({ names }: { names: BoardNames }) {
     } finally {
       setReading(false)
     }
+  }
+
+  const shown = found && {
+    ...found,
+    company: company.value.trim(),
+    title: title.value.trim() || found.title,
   }
 
   return (
@@ -126,18 +134,12 @@ export default function Check({ names }: { names: BoardNames }) {
         </button>
       </form>
       <p class="status" aria-live="polite">
-        {status}
+        {shown ? inShort(shown) : status}
       </p>
-      {found && (
+      {shown && (
         <>
-          <FoundView
-            found={{
-              ...found,
-              company: company.value.trim(),
-              title: title.value.trim() || found.title,
-            }}
-          />
-          {!company.value.trim() && (
+          <FoundView found={shown} />
+          {!shown.company && (
             <p class="small">To write to them, type the name in the field Company.</p>
           )}
         </>

@@ -17,6 +17,7 @@ async function ask(url: string, query: Record<string, string>): Promise<unknown>
   const response = await fetch(`${url}?${new URLSearchParams(query)}`, {
     credentials: 'omit',
     referrerPolicy: 'no-referrer',
+    signal: AbortSignal.timeout(20_000),
   })
   if (!response.ok) throw new Error(`${response.status}`)
   return response.json()
