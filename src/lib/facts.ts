@@ -151,7 +151,7 @@ const ORDINALS: [RegExp, number][] = [
 const ORDINAL =
   '(1st|2nd|3rd|4th|5th|first|second|third|fourth|fifth|final|penultimate|pre[- ]?final|ii|iii|iv)'
 const YEAR = '(years?|yrs?)'
-const YEARS = String.raw`\b(${ORDINAL}([- ]${YEAR})?\s*(,|/|&|and\b|or\b|-|to\b)\s*(the |your )?)*${ORDINAL}[- ]${YEAR}\b`
+const YEARS = String.raw`\b(${ORDINAL}([- ]${YEAR})?\s*(,|/|&|and\b|or\b|-|to\b)\s*(the |your )?){0,5}${ORDINAL}[- ]${YEAR}\b`
 const STUDY = String.raw`(students?\b|undergrad\w*|b\.?\s?tech|b\.?e\b|b\.?\s?sc\b|bca\b|mca\b|bachelor|(cse?|ece|computer science)\b|engineering|of (your |a |an |the )?(bachelor|b\.?\s?tech|b\.?e\b|degree|undergrad|stud|college|university|engineering|course))`
 const CLASS = `(freshm[ae]n|sophomores?|juniors?|seniors?)`
 
@@ -414,7 +414,7 @@ const PART = timeOf('part')
 
 const EITHER = String.raw`(full([- ]time)? (or|\/) part[- ]time|part[- ]time (or|\/) full[- ]time)\b`
 const FULL_OR_PART = new RegExp(
-  String.raw`^(hours|commitment|((job|employment|position|internship) ?)?type|schedule|availability)\s*[:–-]\s*${EITHER}|\b(internship|position|role) (is|can be) (either )?${EITHER}`,
+  String.raw`^(hours|commitment|((job|employment|position|internship) ?)?type|schedule|availability)\s*[:–-]\s*${EITHER}|\b(internships?|positions?|roles?) (is|are|can be) (either )?${EITHER}`,
   'i',
 )
 

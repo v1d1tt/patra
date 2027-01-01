@@ -460,6 +460,7 @@ each('hours', [
   ['This role is based full-time in our Leeds office.', [40, 40]],
   ['Our summer internships are full-time, paid positions.', [40, 40]],
   ['Hours: Full or part time', [10, 40]],
+  ['Our internships are full-time or part-time.', [10, 40]],
   [
     'Leave accrues at 1 hour for every 25 hours, about 3 hours a month at 20 hours/week.',
     undefined,
