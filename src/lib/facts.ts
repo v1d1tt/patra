@@ -162,6 +162,8 @@ const YEAR_OF_STUDY = [
   // The degree or a label stands before the years: 'BTech 3rd year', 'Eligibility: final year'.
   String.raw`\b(b\.?\s?tech|b\.?e\b|b\.?\s?sc|bca)\b[ /,:()–—-]{0,5}([\w&]{1,12}[ /,:()–—-]{1,3}){0,2}?${YEARS}`,
   String.raw`\b(eligibility( criteria)?|who can apply|allowed students|year of study)\s*[:?–—-]\s*(only |open to )?${YEARS}`,
+  // A short line of years and 'only'.
+  String.raw`^\W{0,4}((only (for )?)${YEARS}\W{0,3}$|(for )?${YEARS} only\W{0,3}$)`,
   String.raw`\b(students?|people|those) (who are )?in (their|the) last year\b(?! (at|with|of (operation|business)))`,
   String.raw`${YEARS} or (a )?(master|ph)[\w'’.]{0,8}( degree)? (students?|candidates?)\b`,
   String.raw`\brising ${CLASS}`,

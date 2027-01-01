@@ -353,6 +353,8 @@ test('the place comes from the Source and stays as it is', () => {
 each('year', [
   ['Allowed students: B. Tech 3rd year, final years, MCA and pass outs.', [3, 4]],
   ['Final year students may join in the first week of June.', [4, 4]],
+  ['3rd year or 4th year only.', [3, 4]],
+  ['Only for pre-final year.', [3, 3]],
   ['Final year students of Tier II colleges.', [4, 4]],
   ['3rd year students with a CGPA of 7 and below may not apply.', [3, 3]],
   ['Who can apply: pre-final and final year.', [3, 4]],
