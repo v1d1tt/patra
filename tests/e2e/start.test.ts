@@ -234,6 +234,10 @@ test('the sentence with the year stays on screen while the three postings pass',
     await card(page, company).locator('.answer').scrollIntoViewIfNeeded()
     await expect(yearIn(page, '.decides'), company).toBeInViewport()
   }
+  // On a phone only the sentence stays: the heading would cover half of each posting.
+  if (test.info().project.name === 'phone') {
+    await expect(page.locator('#decides')).not.toBeInViewport()
+  }
 })
 
 test('the word hangs from a bar as thick as its own', async ({ page }) => {
