@@ -38,8 +38,12 @@ export default function Search() {
         stays in this browser and goes only to TinyFish.
       </p>
       <Key />
-      <ProfileLine />
-      {tinyfishKey.value && <Results onAgent={useAgent} />}
+      {tinyfishKey.value && (
+        <>
+          <ProfileLine />
+          <Results onAgent={useAgent} />
+        </>
+      )}
       <section ref={agent} class="agent">
         <Agent site={site} onSite={setSite} />
       </section>
@@ -56,7 +60,7 @@ function Key() {
     event.preventDefault()
     if (!saveKey(text)) return setStatus('This is not a key. Copy the whole key and paste it.')
     setText('')
-    setStatus('The key is saved in this browser.')
+    setStatus('')
   }
 
   function forget() {
@@ -66,13 +70,13 @@ function Key() {
 
   return (
     <div class="stack">
+      <p class="status" aria-live="polite">
+        {status || (saved && 'Your TinyFish key is saved in this browser.')}
+      </p>
       {saved ? (
-        <p>
-          Your TinyFish key is saved.{' '}
-          <button type="button" class="act" onClick={forget}>
-            Forget the key
-          </button>
-        </p>
+        <button type="button" class="act" onClick={forget}>
+          Forget the key
+        </button>
       ) : (
         <form class="stack" onSubmit={save}>
           <label class="field">
@@ -99,9 +103,6 @@ function Key() {
           </button>
         </form>
       )}
-      <p class="status" aria-live="polite">
-        {status}
-      </p>
     </div>
   )
 }
@@ -152,13 +153,17 @@ function Results({ onAgent }: { onAgent(address: string): void }) {
   async function read() {
     setBusy(true)
     setPages([])
-    const { readLink } = await import('./posting.ts')
-    for (const [at, url] of chosen.entries()) {
-      setStatus(`Reading page ${at + 1} of ${chosen.length}.`)
-      const reading = await readLink(url)
-      setPages(before => [...before, { url, reading }])
+    try {
+      const { readLink } = await import('./posting.ts')
+      for (const [at, url] of chosen.entries()) {
+        setStatus(`Reading page ${at + 1} of ${chosen.length}.`)
+        const reading = await readLink(url)
+        setPages(before => [...before, { url, reading }])
+      }
+      setStatus(`Read ${chosen.length} ${chosen.length === 1 ? 'page' : 'pages'}. See below.`)
+    } catch {
+      setStatus('The pages were not read. Try again.')
     }
-    setStatus(`Read ${chosen.length} ${chosen.length === 1 ? 'page' : 'pages'}. See below.`)
     setBusy(false)
   }
 

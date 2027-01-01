@@ -31,10 +31,11 @@ export default function Check() {
   }
 
   function show(next: Found) {
-    const fill = (field: Field, value: string) =>
+    // The Student can type while a link is read, so the fill looks at the field as it is then.
+    const fill = (value: string) => (field: Field) =>
       field.value.trim() || !value ? field : { value, fromSource: true }
-    setCompany(fill(company, next.company))
-    setTitle(fill(title, next.title))
+    setCompany(fill(next.company))
+    setTitle(fill(next.title))
     setFound(next)
     const named = { ...next, title: title.value.trim() || next.title }
     const { answer } = judge(factsOf(named), vault.value.profile)

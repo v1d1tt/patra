@@ -26,8 +26,9 @@ const ADVICE: Record<Trap, string> = {
 const clauses = (line: string) => line.split(/[;!?]|[.,]\s|\bbut\b/i)
 
 const NO = /\b(no|not|never|without|zero|nil|free|don['’]?t|won['’]?t|doesn['’]?t)\b/i
-/** 'Fee: nil', 'fee is not required'. */
-const NOT_AFTER = /^\W*((is|are) )?(not (required|needed|charged|taken)|free|nil|none|zero|0\b)/i
+/** 'Fee: nil', 'fee is not required', 'fees are covered'. */
+const NOT_AFTER =
+  /^\W*((is|are) )?(not (required|needed|charged|taken)|free|nil|none|zero|0\b|covered|waived|reimbursed)/i
 /** The company pays it. */
 const THEY_PAY = /\b(we (will )?(pay|cover)|reimburs\w*|covered|sponsor\w*)\b/i
 

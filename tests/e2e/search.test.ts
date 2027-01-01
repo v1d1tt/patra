@@ -1,6 +1,7 @@
 import { readFile } from 'node:fs/promises'
 import AxeBuilder from '@axe-core/playwright'
 import { expect, type Page, test } from '@playwright/test'
+import { keysOf, readCode, unlock } from '../../src/lib/vault-code.ts'
 
 /*
   Invented answers of TinyFish in the form of its documentation. No test asks TinyFish: each
@@ -47,7 +48,7 @@ async function openWithKey(page: Page) {
   await page.goto('/search')
   await page.getByLabel('Your TinyFish key').fill(KEY)
   await page.getByRole('button', { name: 'Save the key' }).click()
-  await expect(page.getByText('Your TinyFish key is saved.')).toBeVisible()
+  await expect(page.getByText('Your TinyFish key is saved in this browser.')).toBeVisible()
 }
 
 const results = [
@@ -307,21 +308,46 @@ test('Stop ends the run at TinyFish too', async ({ page }) => {
   expect(cancels[0]?.headers['x-api-key']).toBe(KEY)
 })
 
-test('the key is in no Locked Copy and in no file, and goes when the Student says so', async ({
-  page,
-}) => {
+test('the key is in no Locked Copy and in no file, and Delete all removes it', async ({ page }) => {
   await openWithKey(page)
   await page.goto('/you')
-  const download = page.waitForEvent('download')
-  await page.getByRole('button', { name: /file/i }).first().click()
-  const file = await readFile(await (await download).path(), 'utf8')
-  expect(file).toContain('profile')
-  expect(file).not.toContain(KEY)
+  const put = page.waitForRequest(
+    request => request.method() === 'PUT' && request.url().includes('/api/vault'),
+  )
+  await page.getByRole('button', { name: 'Make a Vault Code' }).click()
+  const locked = (await put).postDataBuffer() as Buffer
+  await expect(page.getByText(/^Saved on the server at/)).toBeVisible()
+  // Open the Locked Copy as the Student would, and read all that is in it.
+  const code = readCode(await page.locator('.code code').innerText())
+  const opened = await unlock(
+    new Uint8Array(locked),
+    await keysOf(code as NonNullable<typeof code>),
+  )
+  expect(opened).toContain('"profile"')
+  expect(opened).not.toContain(KEY)
 
-  await page.goto('/search')
+  const download = page.waitForEvent('download')
+  await page.getByRole('button', { name: 'Take out your data' }).click()
+  const file = await readFile(await (await download).path(), 'utf8')
+  expect(file).toContain('"profile"')
+  expect(file).not.toContain(KEY)
+  expect(await page.evaluate(name => localStorage.getItem(name), KEY_NAME)).toBe(KEY)
+
+  await page.getByRole('button', { name: 'Delete all' }).click()
+  await page.getByRole('button', { name: 'Yes, delete all' }).click()
+  await expect(page.getByText('All your data is deleted.')).toBeVisible()
+  expect(await page.evaluate(name => localStorage.getItem(name), KEY_NAME)).toBeNull()
+})
+
+test('the key goes when the Student says so, also in another tab', async ({ page, context }) => {
+  await openWithKey(page)
+  const other = await context.newPage()
+  await other.goto('/search')
+  await expect(other.getByText('Your TinyFish key is saved in this browser.')).toBeVisible()
   await page.getByRole('button', { name: 'Forget the key' }).click()
   await expect(page.getByText('Patra removed the key from this browser.')).toBeVisible()
   expect(await page.evaluate(name => localStorage.getItem(name), KEY_NAME)).toBeNull()
+  await expect(other.getByLabel('Your TinyFish key')).toBeVisible()
 })
 
 test('the page works with the keyboard, at 375 px, and passes axe', async ({ page }) => {

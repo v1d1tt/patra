@@ -37,6 +37,8 @@ test.each([
   'Registration is free.',
   'Application fee: nil',
   'We pay for your certification fee.',
+  'Training fees are covered by us.',
+  'The registration fee is waived for all students.',
   'We pay Rs 15000 a month to interns who join.',
   'We offer a paid internship with paid training.',
   'You will pay close attention to detail.',

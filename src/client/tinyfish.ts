@@ -224,7 +224,8 @@ export function startAgent(address: string, onStep: (purpose: string) => void) {
       const found = agentFound(detail?.result ?? ended?.result)
       if (!found) return done('The agent sent an answer that Patra cannot read.')
       if (found.length === 0) return done('The agent found no internship on this site.')
-      return done(`The agent found ${found.length}. Check each line on the page.`, found)
+      const count = `${found.length} ${found.length === 1 ? 'internship' : 'internships'}`
+      return done(`The agent found ${count}. Check each line on the page.`, found)
     }
     if (status === 'CANCELLED') {
       return done(

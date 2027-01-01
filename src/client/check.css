@@ -41,6 +41,10 @@
   overflow-wrap: anywhere;
 }
 
+.search textarea {
+  min-height: 0;
+}
+
 .choose {
   display: inline-flex;
   gap: 0.5rem;
