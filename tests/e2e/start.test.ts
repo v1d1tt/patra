@@ -1,20 +1,10 @@
 import { gzipSync } from 'node:zlib'
 import AxeBuilder from '@axe-core/playwright'
-import { expect, type Page, test } from '@playwright/test'
+import type { Page } from '@playwright/test'
+import { expect, test } from './fixtures.ts'
 
 const now = new Date().getFullYear()
 const at = (ahead: number) => String(now + ahead)
-
-// The page breaks no rule of its own security policy, and it logs no error.
-const errors: string[] = []
-test.beforeEach(({ page }) => {
-  errors.length = 0
-  page.on('pageerror', error => errors.push(error.message))
-  page.on('console', message => {
-    if (message.type() === 'error') errors.push(message.text())
-  })
-})
-test.afterEach(() => expect(errors).toEqual([]))
 
 /** Open the start page, and wait until each part of it reacts. */
 async function open(page: Page) {

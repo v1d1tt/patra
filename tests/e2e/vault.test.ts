@@ -4,9 +4,13 @@ import { once } from 'node:events'
 import { readdirSync, readFileSync } from 'node:fs'
 import { createServer } from 'node:net'
 import { PGlite } from '@electric-sql/pglite'
-import { type Browser, type BrowserContext, expect, type Page, test } from '@playwright/test'
+import type { Browser, BrowserContext, Page } from '@playwright/test'
 import type { Application, Vault } from '../../src/lib/vault.ts'
 import { keysOf, readCode, unlock } from '../../src/lib/vault-code.ts'
+import { expect, test } from './fixtures.ts'
+
+// What the browser logs for an answer of the route that a test asks for.
+const NO_COPY_YET = /404 \(Not Found\) \S+\/api\/vault/
 
 /** Invented words. Nothing of this may leave the browser in a form that can be read. */
 const WORDS = [
@@ -40,6 +44,8 @@ async function used(browser: Browser, baseURL?: string) {
   const context = await browser.newContext(baseURL ? { baseURL } : {})
   await context.addInitScript(
     text => {
+      // The empty page before the first one has no storage.
+      if (location.protocol !== 'http:') return
       // Only at the first page, so that a delete stays a delete.
       if (localStorage.getItem('seeded')) return
       localStorage.setItem('seeded', 'yes')
@@ -121,18 +127,12 @@ function expectNone(text: string, secrets: string[]) {
 
 test('two devices keep one search, and nothing that can be read leaves them', async ({
   browser,
+  errors,
 }) => {
+  errors.expect(NO_COPY_YET)
   const first = await used(browser)
   const second = await browser.newContext()
   const [sentByFirst, sentBySecond] = [record(first), record(second)]
-  const errors: string[] = []
-  for (const context of [first, second]) {
-    context.on('console', message => {
-      // A 404 or a 412 is a normal answer of the route. A forbidden script is not.
-      if (message.type() !== 'error') return
-      if (!message.text().startsWith('Failed to load resource')) errors.push(message.text())
-    })
-  }
   const a = await first.newPage()
   const b = await second.newPage()
 
@@ -213,7 +213,6 @@ test('two devices keep one search, and nothing that can be read leaves them', as
   const writes = toVault.filter(request => request.method === 'PUT')
   expect(writes.length).toBeGreaterThan(2)
   for (const write of writes) expect(write.bodyBytes).toBeGreaterThan(200)
-  expect(errors).toEqual([])
   await first.close()
   await second.close()
 })
@@ -226,7 +225,11 @@ const freePort = () =>
     })
   })
 
-test('the row in the database holds nothing that can be read', async ({ browser }, info) => {
+test('the row in the database holds nothing that can be read', async ({
+  browser,
+  errors,
+}, info) => {
+  errors.expect(NO_COPY_YET)
   test.skip(info.project.name !== 'desktop', 'one read of the database is enough')
   // A new database on a busy computer can take more than 20 seconds.
   test.setTimeout(120_000)
@@ -290,7 +293,12 @@ test('the row in the database holds nothing that can be read', async ({ browser 
   expect(vault.applications[0]).toMatchObject({ title: 'Zebrafinch Intern', notes: 'Marzipan' })
 })
 
-test('a write that meets another write reads again, and both changes stay', async ({ browser }) => {
+test('a write that meets another write reads again, and both changes stay', async ({
+  browser,
+  errors,
+}) => {
+  errors.expect(NO_COPY_YET)
+  errors.expect(/412 \(Precondition Failed\) \S+\/api\/vault/)
   const first = await used(browser)
   const second = await browser.newContext()
   const a = await first.newPage()
@@ -339,7 +347,9 @@ test('a write that meets another write reads again, and both changes stay', asyn
 
 test('without a network the change stays, and it goes up when the network is back', async ({
   browser,
+  errors,
 }) => {
+  errors.expect(NO_COPY_YET)
   const context = await used(browser)
   const page = await context.newPage()
   await makeCode(page)
@@ -353,7 +363,14 @@ test('without a network the change stays, and it goes up when the network is bac
   await context.close()
 })
 
-test('a server that refuses or fails a write loses nothing in the browser', async ({ browser }) => {
+test('a server that refuses or fails a write loses nothing in the browser', async ({
+  browser,
+  errors,
+}) => {
+  errors.expect(NO_COPY_YET)
+  errors.expect(/500 \(Internal Server Error\) \S+\/api\/vault/)
+  errors.expect(/503 \(Service Unavailable\) \S+\/api\/vault/)
+  errors.expect(/413 \(Payload Too Large\) \S+\/api\/vault/)
   const context = await used(browser)
   const page = await context.newPage()
   await makeCode(page)
@@ -378,7 +395,10 @@ test('a server that refuses or fails a write loses nothing in the browser', asyn
   await context.close()
 })
 
-test('a delete that the server does not answer deletes nothing', async ({ browser }) => {
+test('a delete that the server does not answer deletes nothing', async ({ browser, errors }) => {
+  errors.expect(NO_COPY_YET)
+  errors.expect(/ERR_FAILED \S+\/api\/vault/)
+  errors.expect(/500 \(Internal Server Error\) \S+\/api\/vault/)
   const context = await used(browser)
   const page = await context.newPage()
   await makeCode(page)
@@ -406,7 +426,8 @@ test('a delete that the server does not answer deletes nothing', async ({ browse
   await context.close()
 })
 
-test('a wrong code and a changed copy change nothing here', async ({ browser }) => {
+test('a wrong code and a changed copy change nothing here', async ({ browser, errors }) => {
+  errors.expect(NO_COPY_YET)
   const first = await used(browser)
   const second = await used(browser)
   const a = await first.newPage()

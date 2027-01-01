@@ -1,5 +1,6 @@
 import AxeBuilder from '@axe-core/playwright'
-import { expect, type Page, test } from '@playwright/test'
+import type { Page } from '@playwright/test'
+import { expect, test } from './fixtures.ts'
 
 const graduates = String(new Date().getFullYear() + 2)
 
@@ -175,7 +176,8 @@ test('a visitor who comes during a read gets the new list without a reload', asy
   await expect(page.locator('.opening').first()).toBeVisible()
 })
 
-test('the page says so when the list does not load', async ({ page }) => {
+test('the page says so when the list does not load', async ({ page, errors }) => {
+  errors.expect(/500 \(Internal Server Error\) \S+\/api\/openings/)
   await page.route('/api/openings', route => route.fulfill({ status: 500 }))
   await page.goto('/find')
   await expect(page.getByText('The list did not load.')).toBeVisible()
@@ -185,18 +187,12 @@ test('the page says so when the list does not load', async ({ page }) => {
 })
 
 for (const path of ['/', '/find', '/write', '/track', '/you', '/guide', '/no-such-page']) {
-  test(`no accessibility or script error on ${path}`, async ({ page }) => {
-    const errors: string[] = []
-    page.on('console', message => {
-      const missingPage = message.text().includes('404')
-      if (message.type() === 'error' && !missingPage) errors.push(message.text())
-    })
-    page.on('pageerror', error => errors.push(error.message))
+  test(`no accessibility or script error on ${path}`, async ({ page, errors }) => {
+    if (path === '/no-such-page') errors.expect(/404 \(Not Found\) \S+\/no-such-page/)
     if (path === '/find') await fillList(page)
     else await page.goto(path)
     const { violations } = await new AxeBuilder({ page }).analyze()
     expect(violations.map(({ id, nodes }) => [id, nodes[0]?.html])).toEqual([])
-    expect(errors).toEqual([])
     const wider = await page.evaluate(
       () => document.documentElement.scrollWidth > document.documentElement.clientWidth,
     )

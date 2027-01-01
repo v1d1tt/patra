@@ -1,6 +1,7 @@
 import { readFile } from 'node:fs/promises'
 import AxeBuilder from '@axe-core/playwright'
-import { expect, type Page, test } from '@playwright/test'
+import type { Page } from '@playwright/test'
+import { expect, test } from './fixtures.ts'
 
 /** The public sites answer with invented data. Another request to them stops the test. */
 async function inventSites(page: Page, github: 'answers' | 'is silent' = 'answers') {
@@ -45,19 +46,6 @@ async function inventSites(page: Page, github: 'answers' | 'is silent' = 'answer
   })
   return asked
 }
-
-// The page breaks no rule of its own security policy, and it logs no error.
-const errors: string[] = []
-test.beforeEach(({ page }) => {
-  errors.length = 0
-  page.on('pageerror', error => errors.push(error.message))
-  page.on('console', message => {
-    // The browser logs each answer that is not ok. One test asks for such an answer.
-    const isSilentSite = message.text().startsWith('Failed to load resource')
-    if (message.type() === 'error' && !isSilentSite) errors.push(message.text())
-  })
-})
-test.afterEach(() => expect(errors).toEqual([]))
 
 async function start(page: Page, company = 'Quillbase') {
   await page.goto('/write')
@@ -159,7 +147,8 @@ test('the news of a company comes from public sites, and nothing about the stude
   for (const url of asked) expect(decodeURIComponent(url)).not.toMatch(/graduate|202[7-9]-0/)
 })
 
-test('a silent site is named, and the other one still helps', async ({ page }) => {
+test('a silent site is named, and the other one still helps', async ({ page, errors }) => {
+  errors.expect(/403 \(Forbidden\) https:\/\/api\.github\.com/)
   await inventSites(page, 'is silent')
   await start(page)
   await page.getByRole('button', { name: 'Look for news' }).click()

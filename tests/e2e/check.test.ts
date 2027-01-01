@@ -1,29 +1,20 @@
 import AxeBuilder from '@axe-core/playwright'
-import { expect, type Page, test } from '@playwright/test'
+import type { Page } from '@playwright/test'
+import { expect, test } from './fixtures.ts'
 
 const graduates = String(new Date().getFullYear() + 2)
 
 /** Each request to another site, with its headers. A test answers the ones that it expects. */
 const away: { url: string; headers: Record<string, string> }[] = []
-// The page breaks no rule of its own security policy, and it logs no error.
-const errors: string[] = []
 
 test.beforeEach(({ page, baseURL }) => {
   away.length = 0
-  errors.length = 0
   page.on('request', request => {
     if (!request.url().startsWith(baseURL as string) && !request.url().startsWith('data:')) {
       away.push({ url: request.url(), headers: request.headers() })
     }
   })
-  page.on('pageerror', error => errors.push(error.message))
-  page.on('console', message => {
-    // The browser logs each answer that is not ok. One test asks for such an answer.
-    const isRefusal = message.text().startsWith('Failed to load resource')
-    if (message.type() === 'error' && !isRefusal) errors.push(message.text())
-  })
 })
-test.afterEach(() => expect(errors).toEqual([]))
 
 async function check(page: Page, posting: string) {
   await page.getByLabel('The posting, or a link to it').fill(posting)
@@ -175,7 +166,11 @@ for (const { link, asks, answer, company } of boards) {
   })
 }
 
-test('a job that the company took down, and a site that Patra does not open', async ({ page }) => {
+test('a job that the company took down, and a site that Patra does not open', async ({
+  page,
+  errors,
+}) => {
+  errors.expect(/404 \(Not Found\) https:\/\/api\.lever\.co/)
   await page.route('https://api.lever.co/**', route => route.fulfill({ status: 404, json: {} }))
   await page.goto('/check')
   await check(page, 'https://jobs.lever.co/quillbase/gone-1')

@@ -1,7 +1,10 @@
 import { readFile } from 'node:fs/promises'
 import AxeBuilder from '@axe-core/playwright'
-import { expect, type Page, test } from '@playwright/test'
+import type { Page } from '@playwright/test'
 import { keysOf, readCode, unlock } from '../../src/lib/vault-code.ts'
+import { expect, test } from './fixtures.ts'
+
+const NO_COPY_YET = /404 \(Not Found\) \S+\/api\/vault/
 
 /*
   Invented answers of TinyFish in the form of its documentation. No test asks TinyFish: each
@@ -12,10 +15,8 @@ const KEY_NAME = 'patra.tinyfish-key'
 
 /** Every request of the page. */
 const asked: { url: string; method: string; headers: Record<string, string>; body: string }[] = []
-const errors: string[] = []
 test.beforeEach(({ page }) => {
   asked.length = 0
-  errors.length = 0
   page.on('request', request => {
     asked.push({
       url: request.url(),
@@ -24,15 +25,8 @@ test.beforeEach(({ page }) => {
       body: request.postData() ?? '',
     })
   })
-  page.on('pageerror', error => errors.push(error.message))
-  page.on('console', message => {
-    // The browser logs each answer that is not ok. Some tests ask for such an answer.
-    const isRefusal = message.text().startsWith('Failed to load resource')
-    if (message.type() === 'error' && !isRefusal) errors.push(message.text())
-  })
 })
 test.afterEach(({ baseURL }) => {
-  expect(errors).toEqual([])
   for (const { url, headers, body } of asked) {
     // The key is never in an address, and it goes to TinyFish only.
     expect(url).not.toContain(KEY)
@@ -163,7 +157,8 @@ const errorsInWords = [
 ] as const
 
 for (const [status, words] of errorsInWords) {
-  test(`an answer ${status} is said in words`, async ({ page }) => {
+  test(`an answer ${status} is said in words`, async ({ page, errors }) => {
+    errors.expect(new RegExp(`status of ${status} .*api\\.search\\.tinyfish\\.ai`))
     await page.route('https://api.search.tinyfish.ai/**', route =>
       route.fulfill({ status, json: { error: { code: 'X', message: 'x' } } }),
     )
@@ -250,7 +245,11 @@ test('the agent does not go to a site that forbids it', async ({ page }) => {
   expect(toTinyFish()).toEqual([])
 })
 
-test('an account without the step limit gets no run, and the page says so', async ({ page }) => {
+test('an account without the step limit gets no run, and the page says so', async ({
+  page,
+  errors,
+}) => {
+  errors.expect(/403 \(Forbidden\) https:\/\/agent\.tinyfish\.ai/)
   await page.route('https://agent.tinyfish.ai/v1/automation/run-sse', route =>
     route.fulfill({ status: 403, json: { error: { code: 'FORBIDDEN', message: 'beta' } } }),
   )
@@ -261,7 +260,8 @@ test('an account without the step limit gets no run, and the page says so', asyn
   expect(toTinyFish().filter(({ method }) => method === 'POST')).toHaveLength(1)
 })
 
-test('Stop ends the run at TinyFish too', async ({ page }) => {
+test('Stop ends the run at TinyFish too', async ({ page, errors }) => {
+  errors.expect(/500 \(Internal Server Error\) \S+\/runs\/run-1\/cancel/)
   // A stream that stays open: the page gets its first event and then waits.
   await page.addInitScript(() => {
     const real = window.fetch
@@ -314,7 +314,11 @@ test('Stop ends the run at TinyFish too', async ({ page }) => {
   expect(cancels[0]?.headers['x-api-key']).toBe(KEY)
 })
 
-test('the key is in no Locked Copy and in no file, and Delete all removes it', async ({ page }) => {
+test('the key is in no Locked Copy and in no file, and Delete all removes it', async ({
+  page,
+  errors,
+}) => {
+  errors.expect(NO_COPY_YET)
   await openWithKey(page)
   await page.goto('/you')
   const put = page.waitForRequest(

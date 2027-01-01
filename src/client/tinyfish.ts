@@ -1,9 +1,9 @@
 // The Student's own TinyFish key. It stays in this browser and goes only to TinyFish: never to
 // our server (docs/adr/0001), never into the Vault, and never into an address.
 import { signal } from '@preact/signals'
-import { z } from 'zod'
 import type { Found } from '../lib/found.ts'
 import { agentFound, agentRequest, dollars, fetched, searchResults } from '../lib/search.ts'
+import { z } from '../lib/zod.ts'
 
 const AGENT = 'https://agent.tinyfish.ai/v1'
 const SEARCH = 'https://api.search.tinyfish.ai/'

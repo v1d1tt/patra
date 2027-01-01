@@ -3,12 +3,13 @@
   how one of their jobs becomes a Posting. The server reads them for the Shared List, and the
   browser for one link that the Student pastes. There is no request in this file.
 */
-import { z } from 'zod'
+
 import { linesOfHtml, unescapeHtml } from './html.ts'
 import type { Place, RawPosting } from './opening.ts'
 import { day, each, link, text } from './parse.ts'
 import { placeFrom } from './place.ts'
 import { linesOfText } from './text.ts'
+import { z } from './zod.ts'
 
 export type Board = 'ashby' | 'greenhouse' | 'lever' | 'workable'
 
