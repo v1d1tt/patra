@@ -1,6 +1,9 @@
 ---
 /** The pages that find something. Each one has one line here. */
-const PAGES = [['/find', 'Internships']] as const
+const PAGES = [
+  ['/find', 'Internships'],
+  ['/programs', 'Programs'],
+] as const
 
 const here = Astro.url.pathname.replace(/(.)\/$/, '$1')
 ---

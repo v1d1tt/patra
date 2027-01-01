@@ -1,0 +1,50 @@
+.guide {
+  max-width: 40rem;
+}
+
+.guide > h2 {
+  margin-top: 2rem;
+}
+
+.guide p,
+.guide ul,
+.guide ol,
+.guide blockquote {
+  margin-top: 0.75rem;
+}
+
+.guide .items p {
+  margin-top: 0.35rem;
+}
+
+.guide :is(ul, ol):not(.items, .acts) {
+  padding-left: 1.25rem;
+  list-style: square;
+}
+
+.guide ol:not(.items, .acts) {
+  list-style: decimal;
+}
+
+.guide li + li {
+  margin-top: 0.35rem;
+}
+
+.guide .items li + li,
+.guide .acts li + li {
+  margin-top: 0;
+}
+
+.guide blockquote {
+  padding-left: 1rem;
+  border-left: 3px solid var(--ink);
+}
+
+.guide nav {
+  margin-top: 2.5rem;
+  border-top: var(--bar) solid var(--ink);
+}
+
+.guide nav h2 {
+  margin-top: 1rem;
+}
