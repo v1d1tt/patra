@@ -15,8 +15,9 @@ export async function sharedList(db: Db, sources: Source[]): Promise<SharedList>
          and last_seen > now() - interval '30 days'
        order by posted_on desc nulls last, id`,
     ),
-    db.query<{ source: string; readAt: string | null; nextAt: string }>(
+    db.query<{ source: string; readAt: string | null; nextAt: string; reading: boolean }>(
       `select source,
+         reading_since is not null and reading_since > now() - interval '5 minutes' as reading,
          to_char(read_at at time zone 'utc', 'YYYY-MM-DD"T"HH24:MI:SS"Z"') as "readAt",
          to_char((tried_at + case when error is null then interval '4 hours'
            else interval '10 minutes' end) at time zone 'utc', 'YYYY-MM-DD"T"HH24:MI:SS"Z"')
@@ -27,8 +28,12 @@ export async function sharedList(db: Db, sources: Source[]): Promise<SharedList>
   return {
     openings,
     sources: sources.map(({ id, name, home }): SourceState => {
-      const state = states.find(({ source }) => source === id)
-      return { id, name, home, readAt: state?.readAt ?? null, nextAt: state?.nextAt ?? null }
+      const {
+        readAt = null,
+        nextAt = null,
+        reading = false,
+      } = states.find(({ source }) => source === id) ?? {}
+      return { id, name, home, readAt, nextAt, reading }
     }),
   }
 }

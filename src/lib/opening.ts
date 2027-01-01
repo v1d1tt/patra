@@ -77,6 +77,8 @@ export interface SourceState {
   readAt: string | null
   /** The earliest time of the next read. */
   nextAt: string | null
+  /** Somebody asked for a read, and it runs now. */
+  reading: boolean
 }
 
 /** What GET /api/openings returns. It is the same for every visitor. */

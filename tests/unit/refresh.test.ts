@@ -60,6 +60,20 @@ test('the source rests for four hours, and only one caller reads it', async () =
   expect(await run(one)).toMatchObject({ state: 'done', fresh: 0 })
 })
 
+test('the list says when a read runs', async () => {
+  let duringRead: boolean | undefined
+  const one: Source = {
+    ...source(() => []),
+    async *read() {
+      duringRead = (await sharedList(db, [one])).sources[0]?.reading
+      yield [posting('a')]
+    },
+  }
+  await run(one)
+  expect(duringRead).toBe(true)
+  expect((await sharedList(db, [one])).sources[0]?.reading).toBe(false)
+})
+
 test('an opening that the source no longer has leaves the list', async () => {
   let now = [posting('a'), posting('b')]
   const one = source(() => now)

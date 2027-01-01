@@ -61,7 +61,8 @@ function Openings({ now }: { now: SharedList }) {
   const names = new Map(now.sources.map(({ id, name }) => [id, name]))
 
   if (now.openings.length === 0) {
-    return <p>The list is empty. Look for openings to fill it.</p>
+    const reading = now.sources.some(source => source.reading)
+    return <p>{reading ? 'The first read runs now.' : 'The list is empty. Look for openings.'}</p>
   }
   return (
     <>
@@ -116,12 +117,14 @@ function Look({ now }: { now: SharedList | null }) {
   const next = now.sources.map(({ nextAt }) => nextAt ?? '').sort()[0] ?? ''
   const rests = next > new Date().toISOString()
   const last = times.at(-1)
+  const othersRead = state.is !== 'looking' && now.sources.some(({ reading }) => reading)
   return (
     <div class="stack" aria-live="polite">
       <p>
         {now.openings.length} openings from {now.sources.map(({ name }) => name).join(', ')}.{' '}
         {last ? `Read ${ago(last)}.` : 'Not read yet.'}
-        {rests && state.is !== 'looking' && (
+        {othersRead && ' Somebody asked a moment ago, so the list fills now.'}
+        {rests && state.is !== 'looking' && !othersRead && (
           <span class="quiet"> You can look again at {clock(next)}.</span>
         )}
       </p>

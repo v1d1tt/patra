@@ -50,6 +50,18 @@ test('a second look within four hours does not read the source again', async ({ 
   expect(await answer.text()).toBe('{"source":"himalayas","state":"rests"}\n')
 })
 
+test('a visitor who comes during a read gets the new list without a reload', async ({ page }) => {
+  await fillList(page)
+  const full = await (await page.request.get('/api/openings')).json()
+  const source = { ...full.sources[0], readAt: null, reading: true }
+  await page.route('/api/openings', route =>
+    route.fulfill({ json: { openings: [], sources: [source] } }),
+  )
+  await page.reload()
+  await expect(page.getByText('The first read runs now.')).toBeVisible()
+  await expect(page.locator('.opening').first()).toBeVisible()
+})
+
 test('the page says so when the list does not load', async ({ page }) => {
   await page.route('/api/openings', route => route.fulfill({ status: 500 }))
   await page.goto('/find')

@@ -12,12 +12,19 @@ export const look = signal<
   { is: 'idle' | 'failed' } | { is: 'looking' | 'done'; steps: Record<string, Step> }
 >({ is: 'idle' })
 
+const AGAIN_AFTER = 2500
+
 export async function loadList(after?: number) {
   try {
     // The number makes a new address, so the answer is not one from before the Refresh.
     const response = await fetch(after ? `/api/openings?after=${after}` : '/api/openings')
     if (!response.ok) throw new Error(`${response.status}`)
-    list.value = { is: 'ready', now: await response.json() }
+    const now: SharedList = await response.json()
+    list.value = { is: 'ready', now }
+    // Another visitor asked for a read. Get the new list when it ends.
+    if (now.sources.some(({ reading }) => reading) && look.value.is !== 'looking') {
+      setTimeout(() => loadList(Date.now()), AGAIN_AFTER)
+    }
   } catch {
     if (list.value.is !== 'ready') list.value = { is: 'failed' }
   }
@@ -47,8 +54,8 @@ export async function lookAgain() {
       seen = { ...seen, [step.source]: step }
       look.value = { is: 'looking', steps: seen }
     }
-    await loadList(Date.now())
     look.value = { is: 'done', steps: seen }
+    await loadList(Date.now())
   } catch {
     look.value = { is: 'failed' }
   }
