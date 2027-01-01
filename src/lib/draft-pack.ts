@@ -1,16 +1,26 @@
 import GENERIC from '../data/generic-phrases.json'
 import { HOOKS } from './hook.ts'
 import { KINDS } from './letter.ts'
-import type { Opening } from './opening.ts'
+import type { ListedOpening, Opening } from './opening.ts'
 import type { Profile } from './profile.ts'
 import { freeTime } from './starter.ts'
 import type { Letter } from './vault.ts'
+import { judge } from './verdict.ts'
 
 const SHAPE: Record<Letter['kind'], string> = {
   email: 'An email: a subject of 2 to 7 words, then 60 to 110 words.',
   note: 'A LinkedIn note of at most 200 characters, with spaces.',
   message: 'A LinkedIn message of less than 400 characters, with spaces.',
   deck: 'The text of 4 or 5 slides. An empty line starts a new slide. The first line of a slide is its title. At most 40 words on a slide. Slide 1 is the Hook, then how I know it, my first two weeks there, my proof, and the question with my free time.',
+}
+
+/** The question that the Posting leaves open, or the plain question for a company without one. */
+export function questionOf(opening: ListedOpening | undefined, profile: Profile): string {
+  if (!opening) return 'Would you take an intern for this?'
+  const { reasons } = judge(opening.facts, profile, new Date(), opening.read)
+  const question = reasons.find(reason => reason.question)?.question
+  if (!question) return `Who reads the applications for the ${opening.title} role?`
+  return `About the ${opening.title} role: ${question.charAt(0).toLowerCase()}${question.slice(1)}`
 }
 
 /** The proof lines of a posting, each one only once. */

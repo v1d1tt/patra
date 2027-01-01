@@ -6,11 +6,12 @@ test('each route of the server has a row in the table', () => {
   const rows = [...table.matchAll(/^\| `([^`]+)`\s*\| (\w+)\s*\|/gm)].map(
     row => `${row[2]} ${row[1]}`,
   )
-  const routes = readdirSync('src/pages/api', { recursive: true, encoding: 'utf8' })
+  // A route of the server is each .ts file of the pages: /api, /.well-known and /mcp.
+  const routes = readdirSync('src/pages', { recursive: true, encoding: 'utf8' })
     .filter(file => file.endsWith('.ts'))
     .flatMap(file => {
-      const code = readFileSync(`src/pages/api/${file}`, 'utf8')
-      const path = `/api/${file.replace(/\.ts$/, '').replace(/\/index$/, '')}`
+      const code = readFileSync(`src/pages/${file}`, 'utf8')
+      const path = `/${file.replace(/\.ts$/, '').replace(/\/index$/, '')}`
       return [...code.matchAll(/export const (GET|POST|PUT|PATCH|DELETE|ALL)\b/g)].map(
         method => `${method[1]} ${path}`,
       )
