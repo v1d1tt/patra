@@ -358,3 +358,22 @@ export function placeFrom(
     line,
   }
 }
+
+/** 'Location: Pune', also after an emoji or a list mark. */
+const LABEL = /^[^\p{L}\p{N}]*(?:(?:job|work|office) )?location\s*[:–—-]\s*(.*)$/iu
+
+/**
+ * The Place in the text of a Posting that has no field for it. Only a line that is about the
+ * location counts: a city in another line can be the office of the company, not of the work.
+ */
+export function placeInText(lines: string[]): Fact<Place> | undefined {
+  for (const [at, line] of lines.entries()) {
+    const named = line.match(LABEL)
+    const heading = /^(?:job |work )?location:?$/i.test(line)
+    if (!named && !heading) continue
+    const words = named?.[1] || lines[at + 1]
+    const place = placeFrom([words])
+    if (place) return { value: place.value, line: named?.[1] ? line : (words as string) }
+  }
+  return undefined
+}
