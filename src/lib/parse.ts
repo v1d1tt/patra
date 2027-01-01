@@ -1,5 +1,4 @@
-/* Checks of data from outside, used by more than one Source. */
-import { Parser } from 'htmlparser2'
+/* Checks of data from outside, used by more than one reader of a site. */
 import { z } from 'zod'
 
 export const text = z.string().nullish()
@@ -17,15 +16,4 @@ export function each<T>(items: unknown, shape: z.ZodType<T>): T[] {
 export function day(value: string | number | null | undefined): string | null {
   const time = new Date(value ?? Number.NaN)
   return Number.isNaN(time.getTime()) ? null : time.toISOString().slice(0, 10)
-}
-
-/** '&lt;p&gt;' to '<p>': for HTML that a Source sends as text. */
-export function unescapeHtml(html: string): string {
-  let out = ''
-  new Parser({
-    ontext(words) {
-      out += words
-    },
-  }).end(html)
-  return out
 }

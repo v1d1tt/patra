@@ -4,12 +4,12 @@
 */
 import { z } from 'zod'
 import type { License, Place } from '../../lib/opening.ts'
+import { day, each, link, text } from '../../lib/parse.ts'
 import { placeFrom } from '../../lib/place.ts'
 import { linkOf } from '../../lib/same.ts'
 import { workOf } from '../../lib/work.ts'
 import { getJson } from './get.ts'
 import { type Read, readLink } from './pages.ts'
-import { day, each, link, text } from './parse.ts'
 import type { RawPosting, Source } from './source.ts'
 
 const RAW = 'https://raw.githubusercontent.com'

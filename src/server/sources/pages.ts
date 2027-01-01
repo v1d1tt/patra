@@ -5,17 +5,26 @@
 */
 import { Parser } from 'htmlparser2'
 import { z } from 'zod'
+import {
+  ashbyPosting,
+  type Board,
+  boardJob,
+  greenhousePosting,
+  leverPosting,
+  workablePosting,
+} from '../../lib/boards.ts'
+import { linesOfHtml, unescapeHtml } from '../../lib/html.ts'
+import { day, text } from '../../lib/parse.ts'
 import { placeFrom } from '../../lib/place.ts'
-import { linesOfHtml, linesOfText } from '../../lib/text.ts'
-import { ashbyJobs, ashbyPosting } from './ashby.ts'
+import { linesOfText } from '../../lib/text.ts'
+import { ashbyJobs } from './ashby.ts'
 import { shared } from './board.ts'
 import boards from './boards.json' with { type: 'json' }
 import { getText, Refused } from './get.ts'
-import { greenhouseJobs, greenhousePosting } from './greenhouse.ts'
-import { leverJobs, leverPosting } from './lever.ts'
-import { day, text, unescapeHtml } from './parse.ts'
+import { greenhouseJobs } from './greenhouse.ts'
+import { leverJobs } from './lever.ts'
 import type { RawPosting } from './source.ts'
-import { workableJobs, workablePosting } from './workable.ts'
+import { workableJobs } from './workable.ts'
 
 /** What Patra takes from the text of a link. 'gone': the company no longer offers it. */
 export type Found = Partial<RawPosting> & { lines: string[] }
@@ -164,67 +173,42 @@ async function fromBoard<Job>(
 type Names = Record<string, string>
 const company = (names: Names, token: string) => names[token] ?? token
 
-interface BoardLink {
-  hosts: RegExp
-  path: RegExp
-  read(token: string, id: string, signal: AbortSignal): Promise<Read>
-}
+type BoardRead = (token: string, id: string, signal: AbortSignal) => Promise<Read>
 
-const BOARDS: BoardLink[] = [
-  {
-    hosts: /^(job-boards|boards)(\.eu)?\.greenhouse\.io$/,
-    path: /^\/([^/]+)\/jobs\/(\d+)\/?$/,
-    read: (token, id, signal) =>
-      fromBoard(
-        greenhouseJobs(token, signal),
-        job => String(job.id) === id,
-        job => greenhousePosting(job, token, company(boards.greenhouse, token)),
-      ),
-  },
-  {
-    hosts: /^jobs\.lever\.co$/,
-    path: /^\/([^/]+)\/([\w-]+)(?:\/apply)?\/?$/,
-    read: (token, id, signal) =>
-      fromBoard(
-        leverJobs(token, signal),
-        job => job.id === id,
-        job => leverPosting(job, token, company(boards.lever, token)),
-      ),
-  },
-  {
-    hosts: /^jobs\.ashbyhq\.com$/,
-    path: /^\/([^/]+)\/([\w-]+)(?:\/application)?\/?$/,
-    read: (token, id, signal) =>
-      fromBoard(
-        ashbyJobs(token, signal),
-        job => job.id === id,
-        job => ashbyPosting(job, token, company(boards.ashby, token)),
-      ),
-  },
-  {
-    hosts: /^apply\.workable\.com$/,
-    path: /^\/([^/]+)\/j\/(\w+)(?:\/apply)?\/?$/,
-    read: (token, id, signal) =>
-      fromBoard(
-        workableJobs(token, signal),
-        job => job.shortcode === id,
-        job => workablePosting(job, token, company(boards.workable, token)),
-      ),
-  },
-]
+const BOARDS: Record<Board, BoardRead> = {
+  greenhouse: (token, id, signal) =>
+    fromBoard(
+      greenhouseJobs(token, signal),
+      job => String(job.id) === id,
+      job => greenhousePosting(job, token, company(boards.greenhouse, token)),
+    ),
+  lever: (token, id, signal) =>
+    fromBoard(
+      leverJobs(token, signal),
+      job => job.id === id,
+      job => leverPosting(job, token, company(boards.lever, token)),
+    ),
+  ashby: (token, id, signal) =>
+    fromBoard(
+      ashbyJobs(token, signal),
+      job => job.id === id,
+      job => ashbyPosting(job, token, company(boards.ashby, token)),
+    ),
+  workable: (token, id, signal) =>
+    fromBoard(
+      workableJobs(token, signal),
+      job => job.shortcode === id,
+      job => workablePosting(job, token, company(boards.workable, token)),
+    ),
+}
 
 /** Read the text behind a link. `null`: Patra may not read it, or could not. */
 export async function readLink(link: string, signal: AbortSignal): Promise<Read> {
   try {
     const url = new URL(link)
     if (url.protocol !== 'https:') return null
-    for (const board of BOARDS) {
-      const match = board.hosts.test(url.hostname) && url.pathname.match(board.path)
-      if (match) {
-        const [, token = '', id = ''] = match
-        return await board.read(decodeURIComponent(token), id, signal)
-      }
-    }
+    const job = boardJob(url)
+    if (job) return await BOARDS[job.board](job.token, job.id, signal)
     return isJobPage(url) ? await jobPage(url.href, signal) : null
   } catch (cause) {
     console.error(`${link}: ${cause instanceof Error ? cause.message : cause}`)

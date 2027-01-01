@@ -14,6 +14,11 @@ const talksTo = [
   'https://agent.tinyfish.ai',
   'https://api.search.tinyfish.ai',
   'https://api.fetch.tinyfish.ai',
+  // The job boards, for one link that the Student gives on the page Check a posting.
+  'https://api.ashbyhq.com',
+  'https://boards-api.greenhouse.io',
+  'https://api.lever.co',
+  'https://apply.workable.com',
 ]
 
 export default defineConfig({

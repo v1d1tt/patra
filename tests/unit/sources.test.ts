@@ -1,14 +1,19 @@
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
-import { ashby, ashbyJobs, ashbyPosting, isAshbyIntern } from '../../src/server/sources/ashby.ts'
+import {
+  ashbyPosting,
+  greenhousePosting,
+  leverPosting,
+  workablePosting,
+} from '../../src/lib/boards.ts'
+import { ashby, ashbyJobs, isAshbyIntern } from '../../src/server/sources/ashby.ts'
 import { getText, Refused } from '../../src/server/sources/get.ts'
 import {
   greenhouse,
   greenhouseJobs,
-  greenhousePosting,
   isGreenhouseIntern,
 } from '../../src/server/sources/greenhouse.ts'
 import { himalayas } from '../../src/server/sources/himalayas.ts'
-import { isLeverIntern, leverJobs, leverPosting } from '../../src/server/sources/lever.ts'
+import { isLeverIntern, leverJobs } from '../../src/server/sources/lever.ts'
 import {
   dougal,
   dreamwork,
@@ -20,11 +25,7 @@ import {
 } from '../../src/server/sources/lists.ts'
 import { fromJobPage, isJobPage, readLink } from '../../src/server/sources/pages.ts'
 import type { RawPosting, Source } from '../../src/server/sources/source.ts'
-import {
-  isWorkableIntern,
-  workableJobs,
-  workablePosting,
-} from '../../src/server/sources/workable.ts'
+import { isWorkableIntern, workableJobs } from '../../src/server/sources/workable.ts'
 import * as fake from '../fixtures/sources.ts'
 
 const signal = AbortSignal.timeout(20_000)
