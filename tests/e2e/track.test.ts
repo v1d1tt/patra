@@ -347,3 +347,27 @@ test('an empty note is one press away, and the state has its word', async ({ pag
   await expect(group(page, 'To do')).toContainText('State')
   await noErrorAndNoSideScroll(page)
 })
+
+test('a browser without room says that the change is not saved', async ({ page }) => {
+  await page.goto('/you')
+  await page.evaluate(() => {
+    for (let size = 1e6; size >= 1; ) {
+      try {
+        localStorage.setItem(`fill${localStorage.length}`, 'x'.repeat(size))
+      } catch {
+        size = Math.floor(size / 2)
+      }
+    }
+  })
+  const about = page.getByLabel(/^In your own words/)
+  await about.fill('I like compilers')
+  await about.blur()
+  await expect(page.getByRole('alert')).toContainText('the last change is not saved')
+  await expect(page.getByText('Saved in this browser.')).toHaveCount(0)
+  await page.evaluate(() => {
+    for (const key of Object.keys(localStorage))
+      if (key.startsWith('fill')) localStorage.removeItem(key)
+  })
+  await about.fill('I like compilers and parsers')
+  await expect(page.getByRole('alert')).toHaveCount(0)
+})

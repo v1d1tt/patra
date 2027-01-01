@@ -205,7 +205,7 @@ test('a table that holds just the limit still takes a copy', async () => {
 })
 
 test('the limits are the ones of the table of routes', () => {
-  expect(LIMITS).toEqual({ size: 524_288, newADay: 200, held: 314_572_800 })
+  expect(LIMITS).toEqual({ size: 524_288, newADay: 60, held: 314_572_800 })
 })
 
 test('a new copy deletes the copies that nobody used for 18 months', async () => {

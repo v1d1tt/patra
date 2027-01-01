@@ -479,3 +479,11 @@ textarea {
     scroll-behavior: auto !important;
   }
 }
+
+/* The browser could not save. */
+.not-kept {
+  margin-bottom: var(--gap);
+  padding: 0.75rem 1rem;
+  border: 3px solid var(--strike);
+  font-weight: 700;
+}

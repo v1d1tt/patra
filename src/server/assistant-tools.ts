@@ -380,13 +380,18 @@ async function trackOpening(student: Student, asked: ToTrack) {
     if (known) {
       return {
         part: null,
-        result: { added: false, say: 'It is in the list already.', entry: short(known) },
+        result: {
+          note: STRANGERS,
+          added: false,
+          say: 'It is in the list already.',
+          entry: short(known),
+        },
       }
     }
     const part = withTracked(vault, thing, today())
     const added = part?.applications?.[0]
     if (!part || !added) throw new Say('Patra cannot track this link.')
-    return { part, result: { added: true, entry: short(added) } }
+    return { part, result: { note: STRANGERS, added: true, entry: short(added) } }
   })
 }
 
@@ -409,12 +414,16 @@ function changeTracked(student: Student, asked: Change) {
       ...before,
       ...(asked.state && afterState(before, asked.state, today())),
     }
+    let added = note
     if (asked.next_step) {
+      // The words of the Student never go away: an own step that is replaced goes to the notes.
+      const own = before.next?.own && before.next.what !== asked.next_step.what.trim()
+      if (own) added = [`Before: ${before.next?.what}`, note].filter(Boolean).join('\n')
       after.next = edited(after.next, asked.next_step.on, asked.next_step.what)
     }
     // The same note a second time changes nothing.
-    if (note && before.notes !== note && !before.notes.endsWith(`\n${note}`)) {
-      after.notes = before.notes ? `${before.notes}\n${note}` : note
+    if (added && before.notes !== added && !before.notes.endsWith(`\n${added}`)) {
+      after.notes = before.notes ? `${before.notes}\n${added}` : added
       if (after.notes.length > MOST.notes) {
         throw new Say('The notes of this entry are full. Nothing changed.')
       }
@@ -425,7 +434,7 @@ function changeTracked(student: Student, asked: Change) {
       part: changed
         ? withApplicationChange(vault, before.id, { state, followUps, next, notes })
         : null,
-      result: { changed, entry: short(after) },
+      result: { note: STRANGERS, changed, entry: short(after) },
     }
   })
 }

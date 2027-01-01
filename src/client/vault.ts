@@ -38,10 +38,33 @@ export function whenChanged(listener: () => void) {
   changed = listener
 }
 
+const FULL =
+  'This browser has no room, so the last change is not saved. Copy your text before you close the page, and remove old Letters or notes.'
+let kept = true
+/** A text that says that something is saved, or nothing when the browser could not save it. */
+export const ifKept = (said: string) => (kept ? said : '')
+
+/** The first time that the browser cannot save, each page says it above all else. */
+function warn() {
+  if (document.querySelector('.not-kept')) return
+  const note = document.createElement('p')
+  note.className = 'not-kept'
+  note.role = 'alert'
+  document.querySelector('main')?.prepend(note)
+  note.textContent = FULL
+}
+
 /** Keep a Vault in this browser. For what comes from the Locked Copy, which is no new change. */
 export function receive(next: Vault) {
   vault.value = next
-  localStorage.setItem(KEY, JSON.stringify(next))
+  try {
+    localStorage.setItem(KEY, JSON.stringify(next))
+    kept = true
+    document.querySelector('.not-kept')?.remove()
+  } catch {
+    kept = false
+    warn()
+  }
 }
 
 /** Change the Vault and keep it in this browser. */

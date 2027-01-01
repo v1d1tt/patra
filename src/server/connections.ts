@@ -10,6 +10,8 @@ import { rowIdOf } from './vaults.ts'
 export const LIVES = { code: 5 * 60, access: 60 * 60, refresh: 90 * 24 * 60 * 60 }
 /** Connections of one Vault. */
 export const MOST_CONNECTIONS = 10
+/** Refresh tokens that one connection keeps. An app that asks each hour gets there in 8 days. */
+export const MOST_REFRESH_TOKENS = 200
 /**
  * The seconds for which a used refresh token still works, because the answer with the new
  * tokens can get lost. A use after that means that two parties hold it.
@@ -140,6 +142,12 @@ async function issue(db: Db, connection: string, vaultCode: string): Promise<Tok
       refresh?.locked,
       LIVES.refresh,
     ],
+  )
+  await db.query(
+    `delete from tokens where id in (
+       select id from tokens where connection = $1 and kind = 'refresh'
+       order by expires_at desc offset $2)`,
+    [connection, MOST_REFRESH_TOKENS],
   )
   await cleanUp(db)
   return rows.length ? tokens : null

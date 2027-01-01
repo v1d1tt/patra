@@ -6,7 +6,7 @@ export const LIMITS = {
   /** The bytes of one copy. */
   size: 512 * 1024,
   /** New copies in one day, for all callers together. */
-  newADay: 200,
+  newADay: 60,
   /** The bytes of all copies. Above this, no write may add to them. */
   held: 300 * 1024 * 1024,
 }
