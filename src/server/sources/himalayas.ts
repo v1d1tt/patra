@@ -1,8 +1,8 @@
 import { z } from 'zod'
+import { linesOfHtml } from '../../lib/html.ts'
 import type { Fact, Place } from '../../lib/opening.ts'
-import { linesOfHtml } from '../../lib/text.ts'
+import { each, link, text } from '../../lib/parse.ts'
 import { getJson } from './get.ts'
-import { each, link, text } from './parse.ts'
 import type { RawPosting, Source } from './source.ts'
 
 const HOME = 'https://himalayas.app'

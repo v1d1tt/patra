@@ -1,0 +1,16 @@
+---
+import Search from '../client/search.tsx'
+import FindMenu from '../components/FindMenu.astro'
+import Page from '../layouts/Page.astro'
+---
+
+<Page
+  section="find"
+  title="Search the web for internships | Patra"
+  description="Find openings that no source of Patra has, with your own TinyFish key. A paid step starts only after you accept the highest price."
+>
+  <FindMenu />
+  <Search client:only="preact">
+    <p slot="fallback">The search needs JavaScript. It loads now if your browser allows it.</p>
+  </Search>
+</Page>

@@ -1,5 +1,6 @@
 import { expect, test } from 'vitest'
-import { linesOfHtml, linesOfText } from '../../src/lib/text.ts'
+import { linesOfHtml } from '../../src/lib/html.ts'
+import { linesOfText } from '../../src/lib/text.ts'
 
 test('each paragraph and list item is one line', () => {
   expect(

@@ -69,6 +69,23 @@ export interface Opening {
   facts: Facts
 }
 
+/** One Posting as its Source gives it, before the Reader looks at the words. */
+export interface RawPosting {
+  /** The id of the Posting inside its Source. It stays the same on each read. */
+  key: string
+  title: string
+  company: string
+  companyUrl: string | null
+  url: string
+  /** The text, line by line. See text.ts. No line: Patra has not read the text. */
+  lines: string[]
+  /** Facts that the Source states in its own fields. */
+  place?: Fact<Place>
+  pay?: Fact<'paid' | 'unpaid'>
+  postedOn: string | null
+  closesOn: string | null
+}
+
 /** An Opening as the Shared List gives it. */
 export interface ListedOpening extends Opening {
   /** Patra read the full text. When false, it has only the title and the place. */

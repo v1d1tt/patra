@@ -1,0 +1,73 @@
+.check,
+.search {
+  max-width: 44rem;
+}
+
+.check > * + *,
+.search > * + *,
+.found > * + * {
+  margin-top: 1rem;
+}
+
+.status:empty {
+  margin: 0;
+}
+
+.found {
+  padding-top: 1.5rem;
+  border-top: var(--bar) solid var(--ink);
+}
+
+.found h3 {
+  margin-top: 2rem;
+}
+
+.facts > div + div,
+.signs > li + li {
+  margin-top: 0.75rem;
+}
+
+.facts dt {
+  font-weight: 600;
+}
+
+.facts dd,
+.signs {
+  overflow-wrap: anywhere;
+}
+
+.result {
+  padding-top: 1.5rem;
+  overflow-wrap: anywhere;
+}
+
+.search textarea {
+  min-height: 0;
+}
+
+.choose {
+  display: inline-flex;
+  gap: 0.5rem;
+  align-items: center;
+  min-height: 2rem;
+  cursor: pointer;
+}
+
+.choose input {
+  width: 1.2rem;
+  height: 1.2rem;
+  accent-color: var(--ink);
+}
+
+.agent:empty {
+  margin: 0;
+}
+
+.paid {
+  padding-top: 2.5rem;
+}
+
+.steps {
+  list-style: decimal inside;
+  overflow-wrap: anywhere;
+}
