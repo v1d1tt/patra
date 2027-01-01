@@ -122,6 +122,14 @@ This half has 59 postings, and the rules did not change after this measurement. 
 | on site, abroad   | 2028      | 52 of 59     | 0          | 4 (98, 104, 108, 111) |
 | on site, abroad   | 2030      | 52 of 59     | 0          | 4 (98, 104, 108, 111) |
 
+## The second round
+
+After its measurement, half B was used to make the rules better. So a new number for half A or half B says little: the rules have seen both. The two tables above stay as they were measured. A third set of 60 postings, which the rules have not seen, is measured next.
+
+The third set, Facts:
+
+The third set, Verdicts:
+
 ## Rules that came from one posting
 
 Each of these patterns was written because one posting of half A needed it, or two postings with the same template. Trust them less than the others. The examples are invented.
@@ -145,18 +153,22 @@ Each of these patterns was written because one posting of half A needed it, or t
 | Pay of full-time staff is not this pay                         | 'Full-time employees get a competitive salary.'          |
 | 'We pay competitively'                                         |                                                          |
 
+This table is about half A. In the second round, more patterns came from one posting each, now of half B, such as 'pursuit of a degree' and a 'Start: 01.02.27' line.
+
 Many other patterns were written from invented sentences, for ways of writing that half A does not have. The unit tests hold them (`tests/unit/facts.test.ts`). No real posting has proved them yet.
 
 ## What the Reader still gets wrong
 
 All examples are invented.
 
-- A demand in unusual words is missed: 'Two years in a similar job are a must.' or 'This is for people in their last year.' Together with a line that admits students, this can give a wrong 'You can take it'.
+- A demand in unusual words is missed: 'Only holders of a local passport may apply.' gives no work permit. Together with a line that admits students, a missed demand can give a wrong 'You can take it'.
+- A wish can look like a demand: 'An ideal candidate is a junior or senior.' gives the study year.
+- A year of study that stands alone is missed: 'Year of study: 3 or 4.' or 'Currently in 6th semester.'
+- The Verdict counts the study year on the day of the visit. 'For 3rd year students', with a start after the summer, stops a student who is then in the 3rd year.
 - A story can look like a rule: 'Students in the class of 2028 built our first app.' gives the batch 2028.
 - A season can disagree with the dates. With 'Summer 2027' in the title, the start is May, also when another line says 'mid June to early August' without a year.
 - A month without a year gives no start: 'Our interns start in June.'
 - 'A 90-day internship' gives no length.
-- 'Only holders of a local passport may apply.' gives no work permit.
 - Only English is read.
 - When two lines state the same Fact, the first one wins, also when the second one is clearer.
 
