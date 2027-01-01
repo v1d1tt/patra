@@ -1,3 +1,4 @@
+import type { Step } from './next-step.ts'
 import { emptyProfile, type Profile } from './profile.ts'
 
 export const STATES = {
@@ -9,8 +10,25 @@ export const STATES = {
 } as const
 export type State = keyof typeof STATES
 
+/**
+ * The most that each text of a Vault may hold. The check of a Vault and the inputs of the pages
+ * use the same numbers, so that the pages cannot write what the check refuses.
+ */
+export const MOST = {
+  title: 500,
+  company: 300,
+  url: 2048,
+  notes: 10_000,
+  step: 200,
+  proofs: 10,
+  what: 200,
+  about: 5000,
+  country: 100,
+}
+
 /** One Opening, Program or Prospect that the Student acts on. */
 export interface Application {
+  /** The same as `url`, so that the same Opening on two devices is one record. */
   id: string
   kind: 'internship' | 'program' | 'company'
   title: string
@@ -21,7 +39,9 @@ export interface Application {
   state: State
   closesOn: string | null
   /** What to do next, and on which day. */
-  next: { on: string; what: string } | null
+  next: Step | null
+  /** How often the Student wrote again after it was sent. */
+  followUps: number
   notes: string
   changedAt: number
 }
@@ -60,5 +80,10 @@ export function emptyVault(): Vault {
 /** Fill what an older or partial copy does not have. */
 export function completeVault(part: Partial<Vault>): Vault {
   const empty = emptyVault()
-  return { ...empty, ...part, profile: { ...empty.profile, ...part.profile } }
+  const applications = (part.applications ?? []).map(one => ({
+    ...one,
+    id: one.url,
+    followUps: one.followUps ?? 0,
+  }))
+  return { ...empty, ...part, applications, profile: { ...empty.profile, ...part.profile } }
 }
