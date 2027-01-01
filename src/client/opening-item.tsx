@@ -1,5 +1,6 @@
 import type { Opening } from '../lib/opening.ts'
 import type { Verdict } from '../lib/verdict.ts'
+import { startLetter } from './letters.ts'
 import { TrackButton } from './track-button.tsx'
 import { VerdictView } from './verdict-view.tsx'
 import { dayName, shortFacts } from './words.ts'
@@ -26,6 +27,9 @@ export function OpeningItem({ opening, verdict, sourceName }: Props) {
           Open on {sourceName}
         </a>
         <TrackButton thing={{ kind: 'internship', title, company, url, closesOn, from: id }} />
+        <button type="button" class="act" onClick={() => startLetter({ company, opening: url })}>
+          Write to them
+        </button>
       </p>
     </li>
   )
