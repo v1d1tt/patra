@@ -32,6 +32,6 @@ Packages: none new.
 
 **Why not draw the three Postings as plain HTML with fixed answers?** Then the page could promise what the tool does not do. The demo calls the same `judge` as Find, and a test compares its answers for six years.
 
-**What can go wrong when a page is rendered in the build and again in the browser?** Both renders must give the same first result. Text is repaired, but attributes that differ can stay as the build made them, and the page then disagrees with itself. A test moves the browser clock and checks the select, the words and the mark.
+**What can go wrong when a page is rendered in the build and again in the browser?** Both renders must give the same first result, because Preact does not repair each difference: here the select kept the year of the build while the Verdicts used the year of the browser. A test moves the browser clock and checks the select, the words and the mark.
 
 **How do you show a strike so that color is not the only sign?** The Verdict is always in words under the Posting, and each marked or struck sentence of the Letter has 'Marked' or 'Struck out' for a screen reader plus a reason that all can see.
