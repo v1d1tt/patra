@@ -124,11 +124,38 @@ This half has 59 postings, and the rules did not change after this measurement. 
 
 ## The second round
 
-After its measurement, half B was used to make the rules better. So a new number for half A or half B says little: the rules have seen both. The two tables above stay as they were measured. A third set of 60 postings, which the rules have not seen, is measured next.
+After its measurement, half B was used to make the rules better. So a new number for half A or half B says little: the rules have seen both. The two tables above stay as they were measured. So the rules were measured again on a third set.
 
-The third set, Facts:
+It has 60 new postings, 36 of them for tech work, picked at random from 744 that were read later. 42 of them come from 33 companies that are in neither half. Two separate runs of an AI system labelled them and agreed on 98.5% of the answers. The last 10 answers were settled before the rules ran. The rules were fixed first, at commit `d2871d4`, and ran once. No person checked the labels.
 
-The third set, Verdicts:
+| Fact       | Stated | Found right | Missed | Wrong value or line | Invented |
+| ---------- | ------ | ----------- | ------ | ------------------- | -------- |
+| students   | 46     | 35          | 11     | 0                   | 0        |
+| batch      | 6      | 5           | 1      | 0                   | 0        |
+| year       | 7      | 4           | 1      | 2                   | 0        |
+| degree     | 5      | 4           | 0      | 1                   | 0        |
+| experience | 0      | 0           | 0      | 0                   | 0        |
+| college    | 1      | 0           | 1      | 0                   | 0        |
+| permit     | 10     | 5           | 5      | 0                   | 0        |
+| hours      | 17     | 15          | 2      | 0                   | 0        |
+| months     | 32     | 24          | 5      | 3                   | 0        |
+| starts     | 17     | 15          | 1      | 1                   | 0        |
+| pay        | 31     | 26          | 4      | 1                   | 0        |
+
+| Place of the work | Graduates | Same Verdict | False take   | False cannot |
+| ----------------- | --------- | ------------ | ------------ | ------------ |
+| remote, anywhere  | 2027      | 51 of 60     | 2 (222, 235) | 0            |
+| remote, anywhere  | 2028      | 52 of 60     | 1 (222)      | 0            |
+| remote, anywhere  | 2030      | 52 of 60     | 1 (222)      | 0            |
+| on site, abroad   | 2027      | 57 of 60     | 0            | 0            |
+| on site, abroad   | 2028      | 57 of 60     | 0            | 0            |
+| on site, abroad   | 2030      | 57 of 60     | 0            | 0            |
+
+For the 42 postings of new companies, the Verdict is the same in 35 or 36 for remote work and in 39 or 40 for work abroad. That is the fairest number on this page.
+
+Both wrong 'You can take it' answers have the same cause: the Reader missed a line, so there was no question to ask. One posting asks for a longer stay than the break ('Duration: 4+ months recommended'). The other wants students of 'a leading institution'.
+
+After this measurement, the common misses of the third set were added to the rules, such as 'Enrollment in a bachelor's program' and 'This is a 4 month assignment'. The tables above stay as they were measured. The newer rules were compared with the old ones on 582 other postings, line by line, but no unseen set has measured them.
 
 ## Rules that came from one posting
 
@@ -164,7 +191,7 @@ All examples are invented.
 - A demand in unusual words is missed: 'Only holders of a local passport may apply.' gives no work permit. Together with a line that admits students, a missed demand can give a wrong 'You can take it'.
 - A wish can look like a demand: 'An ideal candidate is a junior or senior.' gives the study year.
 - A year of study that stands alone is missed: 'Year of study: 3 or 4.' or 'Currently in 6th semester.'
-- The Verdict counts the study year on the day of the visit. 'For 3rd year students', with a start after the summer, stops a student who is then in the 3rd year.
+- 'For 3rd year students' can mean now or at the start. When only the start fits, the Verdict is 'Ask first'. When the posting gives no start, the Verdict counts the study year of today.
 - A story can look like a rule: 'Students in the class of 2028 built our first app.' gives the batch 2028.
 - A season can disagree with the dates. With 'Summer 2027' in the title, the start is May, also when another line says 'mid June to early August' without a year.
 - A month without a year gives no start: 'Our interns start in June.'

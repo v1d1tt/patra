@@ -493,6 +493,40 @@ each('pay', [
   ['Stipend: None', undefined],
 ])
 
+// Ways to say it that the third set of the Reader test had and the rules missed. Invented lines.
+test.each([
+  ['students', true, 'Enrollment in a bachelor\u2019s or master\u2019s degree program in physics.'],
+  ['students', true, 'A degree in progress in Design, Robotics or equivalent.'],
+  ['students', true, 'The person is pursuing a major in a STEM field.'],
+  ['students', true, 'Student in the field of Robotics or a comparable course.'],
+  [
+    'students',
+    true,
+    'The hourly rate for this role is $30/hr for undergrads and $40/hr for Masters.',
+  ],
+  ['students', undefined, 'Our app shows the enrollment in each course.'],
+  ['hours', [40, 40], 'Paid, full-time internships in our Lisbon office'],
+  ['hours', [10, 40], 'You are available for full time or part time internships.'],
+  ['months', [5, 5], 'This is a 5 month assignment in our lab.'],
+  ['months', [3, 3], 'You work for 12 consecutive weeks.'],
+  ['months', [2, 3], 'Over 10\u201312 weeks, you\u2019ll build models with our team.'],
+  ['months', undefined, 'Over 3 months, our users grew by half.'],
+  ['college', true, 'Students on a degree in Statistics from a leading university.'],
+  ['permit', 'needed', 'This role is only for Kenyan citizens.'],
+  ['permit', 'needed', 'You are legally authorized to do an internship in Canada.'],
+  ['permit', 'helped', 'We\u2019re happy to sponsor international students.'],
+  ['permit', 'helped', 'Sponsorship is available for this position.'],
+  ['permit', 'needed', 'Sponsorship is not available for this position.'],
+] as const)('%s is %j in: %s', (fact, value, line) => {
+  expect(readFacts([line])[fact]?.value).toEqual(value)
+})
+
+test('a pay line that names undergraduates does not open a PhD internship', () => {
+  const pay = 'The hourly rate for this role is $30/hr for undergrads and $50/hr for PhD students.'
+  const { degree, students } = readFacts(['PhD Robotics Intern', pay])
+  expect([degree?.value, students?.value]).toEqual(['phd', true])
+})
+
 test('a volunteer internship is unpaid', () => {
   expect(readFacts(['Intern System Administrator (Volunteer)']).pay?.value).toBe('unpaid')
   expect(readFacts(['Volunteer Program Intern']).pay).toBeUndefined()
