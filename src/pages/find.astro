@@ -1,5 +1,6 @@
 ---
 import Find from '../client/find.tsx'
+import FindMenu from '../components/FindMenu.astro'
 import Page from '../layouts/Page.astro'
 ---
 
@@ -8,6 +9,7 @@ import Page from '../layouts/Page.astro'
   title="Internships you can take | Patra"
   description="Tech internships open to students in India, remote or on site. Each one shows the exact line of the posting that lets you in, stops you, or is missing."
 >
+  <FindMenu />
   <Find client:only="preact">
     <p slot="fallback">The list needs JavaScript. It loads now if your browser allows it.</p>
   </Find>
