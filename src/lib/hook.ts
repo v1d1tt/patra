@@ -106,11 +106,17 @@ export function fromHackerNews(
   })
 }
 
-/** The GitHub name that fits the company best. The Student can correct it. */
+/** What companies add to their name when the name alone is taken. */
+const ADDED = /^(ai|hq|labs?|inc|dev|io|app|co|tech|team|oss|so|com)?$/
+
+/** The GitHub name of the company, or null. 'stackrox' is not Rox. The Student can correct it. */
 export function bestOrg(answer: unknown, company: string): string | null {
   const plain = (text: string) => text.toLowerCase().replace(/[^a-z0-9]/g, '')
-  const logins = list((answer as { items?: unknown } | null)?.items).map(item => String(item.login))
-  return logins.find(login => plain(login) === plain(company)) ?? logins[0] ?? null
+  const name = plain(company)
+  const fits = list((answer as { items?: unknown } | null)?.items)
+    .map(item => String(item.login))
+    .filter(login => plain(login).startsWith(name) && ADDED.test(plain(login).slice(name.length)))
+  return (name && (fits.find(login => plain(login) === name) ?? fits[0])) || null
 }
 
 /** The three best known repositories that the company works on now. */

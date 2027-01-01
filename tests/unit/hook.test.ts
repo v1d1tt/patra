@@ -73,7 +73,10 @@ test('a name that is a common word needs a title that presents the company', () 
 test('the GitHub name that fits, and the repositories that matter', () => {
   const items = [{ login: 'quill-clone' }, { login: 'Quill-Base' }]
   expect(bestOrg({ items }, 'Quillbase')).toBe('Quill-Base')
-  expect(bestOrg({ items }, 'Inkwell')).toBe('quill-clone')
+  expect(bestOrg({ items }, 'Inkwell')).toBeNull()
+  expect(bestOrg({ items: [{ login: 'stackrox' }, { login: 'rox-ai' }] }, 'Rox')).toBe('rox-ai')
+  expect(bestOrg({ items: [{ login: 'stackrox' }] }, 'Rox')).toBeNull()
+  expect(bestOrg({ items }, '\u092a\u0924\u094d\u0930')).toBeNull()
   expect(bestOrg(null, 'Inkwell')).toBeNull()
   const repo = (name: string, stargazers_count: number, more = {}) => ({
     name,
