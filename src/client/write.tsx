@@ -72,7 +72,14 @@ function Other() {
       </label>
       <label class="field">
         <span>Their site</span>
-        <input name="site" type="url" placeholder="https://" maxLength={500} autocomplete="off" />
+        <input
+          name="site"
+          type="url"
+          pattern="https?://.+"
+          placeholder="https://"
+          maxLength={500}
+          autocomplete="off"
+        />
       </label>
       <button type="submit" class="button">
         Write to them
