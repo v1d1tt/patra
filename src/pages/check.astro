@@ -2,6 +2,10 @@
 import Check from '../client/check.tsx'
 import FindMenu from '../components/FindMenu.astro'
 import Page from '../layouts/Page.astro'
+import boards from '../server/sources/boards.json'
+
+// Ashby and Lever do not name the company in their answers.
+const names = { ashby: boards.ashby, lever: boards.lever }
 ---
 
 <Page
@@ -10,7 +14,7 @@ import Page from '../layouts/Page.astro'
   description="Paste a posting from a chat group, or its link. See the exact lines that let you in or stop you, and the signs of a trap."
 >
   <FindMenu />
-  <Check client:only="preact">
+  <Check client:only="preact" names={names}>
     <p slot="fallback">The check needs JavaScript. It loads now if your browser allows it.</p>
   </Check>
 </Page>

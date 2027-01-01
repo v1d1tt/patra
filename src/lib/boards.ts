@@ -40,6 +40,23 @@ export function boardJob(url: URL): BoardJob | null {
   return null
 }
 
+/** A link of Workable that names the job and not the company. The public API needs the company. */
+export const isShortWorkable = (url: URL): boolean =>
+  url.hostname === 'apply.workable.com' && /^\/j\/\w+(\/apply)?\/?$/.test(url.pathname)
+
+/** Names of companies for the names of their boards. */
+export type BoardNames = Partial<Record<Board, Record<string, string>>>
+
+export function companyName(token: string, names: Record<string, string>): string {
+  const key = token.toLowerCase()
+  if (Object.hasOwn(names, key)) return names[key] as string
+  return token
+    .split(/[-_.\s]+/)
+    .filter(Boolean)
+    .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+    .join(' ')
+}
+
 const part = encodeURIComponent
 
 /** The address of all jobs of one company. */
@@ -224,17 +241,22 @@ export function workablePosting(job: WorkableJob, token: string, company: string
  * What to ask for one job, and the Posting in the answer. Greenhouse and Lever give one job;
  * Ashby and Workable give all jobs of the company. `null`: the company no longer offers it.
  */
-export function askBoard({ board, token, id }: BoardJob): {
+export function askBoard(
+  { board, token, id }: BoardJob,
+  names: BoardNames = {},
+): {
   address: string
   posting(answer: unknown): RawPosting | null
 } {
+  // The answers of Ashby and Lever do not name the company.
+  const company = companyName(token, names[board] ?? {})
   switch (board) {
     case 'ashby':
       return {
         address: boardAddress.ashby(token),
         posting(answer) {
           const job = ashbyList(answer).find(job => job.id === id)
-          return job ? ashbyPosting(job, token, token) : null
+          return job ? ashbyPosting(job, token, company) : null
         },
       }
     case 'greenhouse':
@@ -248,7 +270,7 @@ export function askBoard({ board, token, id }: BoardJob): {
     case 'lever':
       return {
         address: `https://api.lever.co/v0/postings/${part(token)}/${part(id)}`,
-        posting: answer => leverPosting(Lever.parse(answer), token, token),
+        posting: answer => leverPosting(Lever.parse(answer), token, company),
       }
     case 'workable':
       return {

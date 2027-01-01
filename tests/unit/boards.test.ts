@@ -1,5 +1,11 @@
 import { expect, test } from 'vitest'
-import { askBoard, boardJob } from '../../src/lib/boards.ts'
+import {
+  askBoard,
+  type BoardJob,
+  boardJob,
+  companyName,
+  isShortWorkable,
+} from '../../src/lib/boards.ts'
 
 const job = (address: string) => boardJob(new URL(address))
 
@@ -53,4 +59,35 @@ test('a job that is not in the list of a company is gone', () => {
 
 test('an answer in a wrong form is an error, not an empty posting', () => {
   expect(() => ask('https://jobs.lever.co/quillbase/9f').posting({ ok: false })).toThrow()
+})
+
+test('a company has the name of the list, else the words of its board with capitals', () => {
+  const names = { 'interview-kickstart': 'Interview Kickstart', drivetrain: 'DriveTrain' }
+  expect(companyName('Drivetrain', names)).toBe('DriveTrain')
+  expect(companyName('quill-base_labs', names)).toBe('Quill Base Labs')
+  expect(companyName('constructor', names)).toBe('Constructor')
+})
+
+test('Ashby and Lever give the name of the company, not the short name of the board', () => {
+  const known = { lever: { 'quill-base': 'QuillBase Labs' } }
+  const lever = job('https://jobs.lever.co/quill-base/9f') as BoardJob
+  const answer = { id: '9f', text: 'Data Intern', hostedUrl: 'https://jobs.lever.co/quill-base/9f' }
+  expect(askBoard(lever, known).posting(answer)?.company).toBe('QuillBase Labs')
+  expect(askBoard(lever).posting(answer)?.company).toBe('Quill Base')
+
+  const ashby = job('https://jobs.ashbyhq.com/quill-base/ab') as BoardJob
+  const listed = {
+    id: 'ab',
+    title: 'Data Intern',
+    jobUrl: 'https://jobs.ashbyhq.com/quill-base/ab',
+  }
+  expect(askBoard(ashby).posting({ jobs: [listed] })?.company).toBe('Quill Base')
+})
+
+test('a short link of Workable is known, because it does not name the company', () => {
+  const short = (address: string) => isShortWorkable(new URL(address))
+  expect(short('https://apply.workable.com/j/A77CD637AC')).toBe(true)
+  expect(short('https://apply.workable.com/j/A77CD637AC/apply')).toBe(true)
+  expect(short('https://apply.workable.com/quillbase/j/AB12CD')).toBe(false)
+  expect(short('https://apply.workable.com.example.dev/j/AB12CD')).toBe(false)
 })

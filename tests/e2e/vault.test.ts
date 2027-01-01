@@ -72,6 +72,12 @@ async function useCode(page: Page, typed: string) {
 }
 
 const notes = (page: Page) => page.getByLabel('Notes for Zebrafinch Intern, Quillwort Labs')
+async function addNote(page: Page, text: string) {
+  await page
+    .getByRole('button', { name: 'Add a note for Zebrafinch Intern, Quillwort Labs' })
+    .click()
+  await notes(page).fill(text)
+}
 const about = (page: Page) => page.getByLabel(/^In your own words/)
 const put = (page: Page) =>
   page.waitForResponse(
@@ -150,7 +156,7 @@ test('two devices keep one search, and nothing that can be read leaves them', as
   await a.goto('/track')
   await b.goto('/you')
   await saved(b)
-  await notes(a).fill('Marzipan')
+  await addNote(a, 'Marzipan')
   await b.getByLabel('What you made').fill('Kestrel parser')
   await b.getByLabel('Link').fill('https://example.com/tamarind-parser')
   await b.getByRole('button', { name: 'Add the proof' }).click()
@@ -260,7 +266,7 @@ test('the row in the database holds nothing that can be read', async ({
     code = await makeCode(page)
     await page.goto('/track')
     const write = put(page)
-    await notes(page).fill('Marzipan')
+    await addNote(page, 'Marzipan')
     await write
     await context.close()
   } finally {
@@ -329,7 +335,7 @@ test('a write that meets another write reads again, and both changes stay', asyn
   await a.goto('/track')
   // Let the sync of the page end, so that the change alone starts the next one.
   await a.waitForLoadState('networkidle')
-  await notes(a).fill('Marzipan')
+  await addNote(a, 'Marzipan')
   await expect.poll(() => waiting).toBe(true)
   const write = put(b)
   await about(b).fill('I like Pangolin work.')

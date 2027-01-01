@@ -220,6 +220,8 @@ interface ItemProps extends Talk {
 
 function Item({ one, today, say, focus, onMove, onRemove }: ItemProps) {
   const { title, company, url, state, closesOn, notes, kind } = one
+  // An empty field for each Application makes the list long, so it opens on a press.
+  const [opened, open] = useState(false)
   return (
     <li>
       <h3 class="name">{title}</h3>
@@ -228,25 +230,47 @@ function Item({ one, today, say, focus, onMove, onRemove }: ItemProps) {
         {closesOn && `. Closes on ${dayName(closesOn)}`}
       </p>
       {state !== 'closed' && <NextStep one={one} today={today} say={say} focus={focus} />}
-      <label class="field notes">
-        <span>Notes</span>
-        <textarea
-          rows={2}
-          maxLength={MOST.notes}
-          value={notes}
-          aria-label={`Notes for ${title}, ${company}`}
-          onInput={event => changeApplication(one.id, { notes: event.currentTarget.value })}
-          onChange={() => say('Your notes are saved in this browser.')}
-        />
-      </label>
+      {opened || notes ? (
+        <label class="field notes">
+          <span>Notes</span>
+          <textarea
+            id={mark('notes', one)}
+            rows={2}
+            maxLength={MOST.notes}
+            value={notes}
+            aria-label={`Notes for ${title}, ${company}`}
+            // The field stays when the Student takes all the text out.
+            onFocus={() => open(true)}
+            onInput={event => changeApplication(one.id, { notes: event.currentTarget.value })}
+            onChange={() => say('Your notes are saved in this browser.')}
+          />
+        </label>
+      ) : (
+        <p class="notes">
+          <button
+            type="button"
+            class="act"
+            aria-label={`Add a note for ${title}, ${company}`}
+            onClick={() => {
+              open(true)
+              focus(mark('notes', one))
+            }}
+          >
+            Add a note
+          </button>
+        </p>
+      )}
       <p class="acts">
-        <Pick
-          id={mark('state', one)}
-          label={`State of ${title}, ${company}`}
-          value={state}
-          from={Object.entries(STATES)}
-          onPick={next => onMove(next as State)}
-        />
+        <span>
+          State{' '}
+          <Pick
+            id={mark('state', one)}
+            label={`State of ${title}, ${company}`}
+            value={state}
+            from={Object.entries(STATES)}
+            onPick={next => onMove(next as State)}
+          />
+        </span>
         <a href={url} target="_blank" rel="noopener">
           {kind === 'internship' ? 'Open the posting' : 'Open the page'}
         </a>

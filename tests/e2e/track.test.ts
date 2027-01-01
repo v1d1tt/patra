@@ -128,6 +128,7 @@ test('done, a new state and a new step each show a result in words', async ({ pa
   await expect(page.locator('#closed')).toBeFocused()
   await expect(due(page).filter({ hasText: 'Echo Intern' })).toHaveCount(0)
 
+  await page.getByRole('button', { name: 'Add a note for Charlie Intern, Example Labs' }).click()
   await page.getByLabel('Notes for Charlie Intern, Example Labs').fill('Ask for Asha.')
   await page.reload()
   await expect(page.getByLabel('Notes for Charlie Intern, Example Labs')).toHaveValue(
@@ -328,4 +329,21 @@ test('a Letter that is sent from Write shows in Track as sent, with the day to w
     what: 'Write again',
     kind: 'write',
   })
+})
+
+test('an empty note is one press away, and the state has its word', async ({ page }) => {
+  await start(page)
+  const note = page.getByLabel('Notes for Alpha Intern, Example Labs')
+  await expect(note).toHaveCount(0)
+  // A note with text shows its field.
+  await expect(page.getByLabel('Notes for Echo Intern, Example Labs')).toHaveValue(
+    'They pay each month.',
+  )
+  await page.getByRole('button', { name: 'Add a note for Alpha Intern, Example Labs' }).click()
+  await expect(note).toBeFocused()
+  await note.fill('Ask Priya.')
+  await note.fill('')
+  await expect(note).toBeVisible()
+  await expect(group(page, 'To do')).toContainText('State')
+  await noErrorAndNoSideScroll(page)
 })

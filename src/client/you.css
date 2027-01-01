@@ -56,3 +56,25 @@
   font-size: 1.05rem;
   font-weight: 700;
 }
+
+/* The button of a file field looks like the other buttons. */
+.you .field input[type="file"] {
+  padding: 0;
+  border: 0;
+}
+
+.you input::file-selector-button {
+  margin-right: 0.75rem;
+  padding: 0.8rem 1.25rem 0.7rem;
+  border: 0;
+  background: var(--ink);
+  color: var(--paper);
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.you input::file-selector-button:hover {
+  background: var(--mark);
+  color: var(--ink);
+}

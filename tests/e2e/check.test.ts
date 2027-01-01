@@ -41,8 +41,13 @@ test('a pasted posting shows its lines, the Verdict and the signs of a trap', as
   await page.getByLabel('Year you graduate').selectOption(graduates)
   await check(page, trap)
 
-  await expect(page.getByText('Checked. You can take it.')).toBeVisible()
+  await expect(page.getByText('Checked. 3 signs of a trap. You can take it.')).toBeVisible()
   const found = page.locator('.found')
+  // The signs stand directly under the title, before the Verdict and the Facts.
+  await expect(found.locator('h3')).toHaveText(['Signs of a trap', 'What the posting says'])
+  await expect(found.locator('h2 + h3')).toHaveText('Signs of a trap')
+  const top = async (part: string) => (await found.locator(part).boundingBox())?.y ?? 0
+  expect(await top('.signs')).toBeLessThan(await top('.verdict'))
   await expect(found.locator('.take')).toHaveText(`Open to students who graduate in ${graduates}.`)
   await expect(found.locator('.facts')).toContainText('Location: Remote, India')
   await expect(found.locator('.signs li')).toHaveCount(3)
@@ -68,6 +73,7 @@ test('an honest posting has no sign, and can go to Track and to Write', async ({
   await page.goto('/check')
   await check(page, honest)
   await expect(page.getByText('No sign of these traps in the text.')).toBeVisible()
+  await expect(page.getByText(/^Checked\. (You can take it|Ask first)\.$/)).toBeVisible()
   await expect(page.getByText('To write to them, type the name')).toBeVisible()
   await page.getByLabel('Company').fill('Quillbase')
   await page.getByLabel('Title of the opening').fill('Software Intern')
@@ -80,11 +86,24 @@ test('an honest posting has no sign, and can go to Track and to Write', async ({
   await expect(page.getByRole('heading', { name: 'Software Intern' })).toBeVisible()
 })
 
-test('a posting without a link cannot be tracked, and the page says why', async ({ page }) => {
+test('a posting without a link can be tracked after the Student adds the link', async ({
+  page,
+}) => {
   await page.goto('/check')
   await check(page, 'Quillbase is hiring interns. Send your resume to jobs@quillbase.dev')
-  await expect(page.getByText('Patra cannot track it without its link.')).toBeVisible()
   await expect(page.getByRole('button', { name: 'Track it' })).toHaveCount(0)
+  const field = page.getByLabel('Add the link of the posting to track it.')
+  await field.fill('javascript:alert(1)')
+  await expect(page.getByText('This is not a full link.')).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Track it' })).toHaveCount(0)
+  await field.fill('quillbase.dev/jobs/9')
+  await page.getByRole('button', { name: 'Track it' }).click()
+  await expect(page.locator('.found').getByRole('link', { name: 'In your list' })).toBeVisible()
+  await page.goto('/track')
+  await expect(page.getByRole('link', { name: 'Open the posting' })).toHaveAttribute(
+    'href',
+    'https://quillbase.dev/jobs/9',
+  )
 })
 
 const job = { description: '<p>Open to students who graduate in 2030.</p>' }
@@ -112,7 +131,7 @@ const boards = [
       hostedUrl: 'https://jobs.lever.co/quillbase/9f-1c',
       ...job,
     },
-    company: 'quillbase',
+    company: 'Quillbase',
   },
   {
     link: 'jobs.ashbyhq.com/quillbase/ab-12',
@@ -127,7 +146,7 @@ const boards = [
         },
       ],
     },
-    company: 'quillbase',
+    company: 'Quillbase',
   },
   {
     link: 'https://apply.workable.com/quillbase/j/AB12CD/',
@@ -163,6 +182,11 @@ for (const { link, asks, answer, company } of boards) {
     // A new text does not keep the names of the old link.
     await page.getByLabel('The posting, or a link to it').fill('Another posting')
     await expect(page.getByLabel('Company')).toHaveValue('')
+
+    // The Student can change the name, and the result shows the new one.
+    await check(page, link)
+    await page.getByLabel('Company').fill('Quill and Base')
+    await expect(page.locator('.found .quiet').first()).toHaveText('Quill and Base')
   })
 }
 
@@ -179,6 +203,12 @@ test('a job that the company took down, and a site that Patra does not open', as
   away.length = 0
   await check(page, 'https://quillbase.dev/careers/intern')
   await expect(page.getByText('Patra cannot open this site. Copy the text')).toBeVisible()
+  await expect(page.getByText('paste it here.')).toBeVisible()
+  expect(away).toEqual([])
+
+  await check(page, 'https://apply.workable.com/j/A77CD637AC')
+  await expect(page.getByText('This short link does not name the company')).toBeVisible()
+  await expect(page.getByText('copy the address from the address bar')).toBeVisible()
   expect(away).toEqual([])
 })
 
@@ -228,4 +258,43 @@ test('the page works with the keyboard, at 375 px, and passes axe', async ({ pag
     const size = await input.evaluate(node => Number.parseFloat(getComputedStyle(node).fontSize))
     expect(size).toBeGreaterThanOrEqual(16)
   }
+})
+
+test('a link that the Shared List has shows that Opening and its lines, and asks no site', async ({
+  page,
+}) => {
+  const line = 'Open to students who graduate in 2030.'
+  const listed = (url: string, read: boolean) => ({
+    id: url,
+    title: read ? 'Vision Intern' : 'Audio Intern',
+    company: 'Quillbase',
+    companyUrl: null,
+    url,
+    source: 'workable',
+    work: ['ai'],
+    postedOn: null,
+    closesOn: null,
+    facts: read ? { batch: { value: [2030, 2030], line } } : {},
+    read,
+  })
+  // A short link of Workable, and a site that forbids tools.
+  const openings = [
+    listed('https://apply.workable.com/j/A77CD637AC', true),
+    listed('https://www.linkedin.com/jobs/view/7', false),
+  ]
+  await page.route('/api/openings', route => route.fulfill({ json: { openings, sources: [] } }))
+  await page.goto('/check')
+
+  await check(page, 'https://apply.workable.com/j/A77CD637AC/')
+  const found = page.locator('.found')
+  await expect(found.getByRole('heading', { level: 2 })).toHaveText('Vision Intern')
+  await expect(found.locator('.facts')).toContainText(line)
+  await expect(found).toContainText('did not look for signs of a trap')
+  await expect(found).not.toContainText('No sign of these traps')
+  await expect(page.getByLabel('Company')).toHaveValue('Quillbase')
+
+  await check(page, 'https://www.linkedin.com/jobs/view/7?trk=x')
+  await expect(found.getByRole('heading', { level: 2 })).toHaveText('Audio Intern')
+  await expect(found).toContainText('Patra did not read the full text.')
+  expect(away).toEqual([])
 })
