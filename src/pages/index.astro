@@ -14,6 +14,7 @@ const title = 'Patra: internships you can take, with the line that proves it'
 const description =
   'Find tech internships that a student in India can take. Each one shows the exact line that lets you in or stops you. Then write the letter that gets an answer.'
 
+const built = new Date().getFullYear()
 const about = JSON.stringify({
   '@context': 'https://schema.org',
   '@type': 'WebApplication',
@@ -45,11 +46,11 @@ const MARK = { theirs: 'run take', anyone: 'run cannot' }
 
   <section class="hero">
     <h1>Find the internships you can take. Then write the letter that gets an answer.</h1>
-    <Question client:load />
+    <Question built={built} client:load />
   </section>
 
   <section class="decides" aria-labelledby="decides">
-    <Demo postings={POSTINGS} client:load>
+    <Demo postings={POSTINGS} built={built} client:load>
       <h2 id="decides">One line decides.</h2>
       <p>
         A posting has about forty lines. One of them says if you may apply. Patra reads them all and
@@ -119,6 +120,6 @@ const MARK = { theirs: 'run take', anyone: 'run cannot' }
   </section>
 
   <section class="again" aria-label="Show what you can take">
-    <Question client:load />
+    <Question built={built} client:load />
   </section>
 </Page>

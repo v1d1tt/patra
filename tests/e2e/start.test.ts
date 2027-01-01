@@ -83,6 +83,16 @@ test('the keyboard goes from the year to the button, and Enter opens Find', asyn
   await expect(page.getByLabel('Year you graduate')).toHaveValue(at(2))
 })
 
+test('a browser with another year than the build shows one Verdict, not two', async ({ page }) => {
+  // The page in the file has the year of the build. This browser is in 2026: it starts at 2028.
+  await page.clock.setFixedTime(new Date('2026-06-01T12:00:00Z'))
+  await open(page)
+  await expect(yearIn(page, '.decides')).toHaveValue('2028')
+  const tidemark = card(page, 'Tidemark')
+  await expect(tidemark.locator('.answer')).toHaveText('You can take it.')
+  await expect(tidemark.locator('.run')).toHaveClass('run take')
+})
+
 test('the year of the Profile stands in the sentences', async ({ page }) => {
   await page.addInitScript(
     year => localStorage.setItem('patra.vault', `{"profile":{"graduates":${year}}}`),

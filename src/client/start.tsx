@@ -10,44 +10,45 @@ import type { DemoPosting } from '../data/start.ts'
 import { emptyProfile } from '../lib/profile.ts'
 import { ANSWERS, judge } from '../lib/verdict.ts'
 
-const now = new Date().getFullYear()
-const YEARS = Array.from({ length: 6 }, (_, n) => now + n)
+/** One year for all sentences of the page. Null until the Student or the browser gives it. */
+const year = signal<number | null>(null)
 
-/** One year for all sentences of the page. */
-const year = signal(now + 2)
-/** The Student chose a year on this page, so the Profile must not replace it. */
-let chosen = false
+/*
+  The page is made in the build, and the first render in the browser must be the same, or the
+  two show different years in a new year. So both start from the year of the build.
+*/
+const shown = (built: number) => year.value ?? built + 2
 
 // The Vault loads after the page, because it needs the browser.
 const vault = () => import('./vault.ts')
 
-function useProfileYear() {
+function useOwnYear() {
   useEffect(() => {
     vault().then(({ vault }) => {
-      const { graduates } = vault.value.profile
-      if (graduates !== null && !chosen) year.value = graduates
+      year.value ??= vault.value.profile.graduates ?? new Date().getFullYear() + 2
     })
   }, [])
 }
 
-function Sentence() {
-  useProfileYear()
-  const years = YEARS.includes(year.value) ? YEARS : [year.value, ...YEARS]
+function Sentence({ built }: { built: number }) {
+  useOwnYear()
+  const one = shown(built)
+  const offered = Array.from({ length: 6 }, (_, n) => built + n)
+  const years = offered.includes(one) ? offered : [one, ...offered]
   return (
     <p class="say">
       I graduate in{' '}
       <select
         class="pick"
         aria-label="Year you graduate"
-        value={String(year.value)}
+        value={String(one)}
         onChange={event => {
-          chosen = true
           year.value = Number(event.currentTarget.value)
         }}
       >
-        {years.map(one => (
-          <option key={one} value={String(one)}>
-            {one}
+        {years.map(option => (
+          <option key={option} value={String(option)}>
+            {option}
           </option>
         ))}
       </select>
@@ -57,24 +58,24 @@ function Sentence() {
 }
 
 /** Keep the year, then go to Find. Without JavaScript the link goes there alone. */
-async function keep(event: MouseEvent) {
+async function keep(event: MouseEvent, built: number) {
   // A click for a new tab stays with the browser. This page stays, so the year is still kept.
   const here = !(event.metaKey || event.ctrlKey || event.shiftKey)
   if (here) event.preventDefault()
   try {
     const { changeProfile } = await vault()
-    changeProfile({ graduates: year.value })
+    changeProfile({ graduates: shown(built) })
   } finally {
     if (here) location.assign('/find')
   }
 }
 
 /** The first question of the tool. */
-export function Question() {
+export function Question({ built }: { built: number }) {
   return (
     <div class="question">
-      <Sentence />
-      <a class="button" href="/find" onClick={keep}>
+      <Sentence built={built} />
+      <a class="button" href="/find" onClick={event => keep(event, built)}>
         Show what I can take
       </a>
     </div>
@@ -87,18 +88,20 @@ export function Question() {
  */
 export function Demo({
   postings,
+  built,
   children,
 }: {
   postings: DemoPosting[]
+  built: number
   children?: ComponentChildren
 }) {
-  const profile = { ...emptyProfile(), graduates: year.value }
+  const profile = { ...emptyProfile(), graduates: shown(built) }
   const judged = postings.map(posting => ({ posting, ...judge(posting.facts, profile) }))
   return (
     <>
       <div class="told">
         {children}
-        <Sentence />
+        <Sentence built={built} />
       </div>
       <div class="shown">
         <p class="hidden" aria-live="polite">
