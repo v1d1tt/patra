@@ -18,7 +18,7 @@ export interface Found extends Pick<RawPosting, 'title' | 'company' | 'place' | 
 
 export function factsOf({ title, lines, place, pay }: Found): Facts {
   const said = title ? [title, ...lines] : lines
-  return { ...readFacts(said, place ?? placeInText(lines)), ...(pay && { pay }) }
+  return { ...readFacts(said, place ?? placeInText(said)), ...(pay && { pay }) }
 }
 
 const CHAT = /(wa\.me|whatsapp\.com|t\.me|telegram\.me)\//i

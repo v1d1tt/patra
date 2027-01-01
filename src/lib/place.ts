@@ -362,18 +362,53 @@ export function placeFrom(
 /** 'Location: Pune', also after an emoji or a list mark. */
 const LABEL = /^[^\p{L}\p{N}]*(?:(?:job|work|office) )?location\s*[:–—-]\s*(.*)$/iu
 
+// Chat posts in India say 'remote' in their own words. Only a whole line of them counts.
+const HOME = '(work(ing)?[- ]from[- ]home|wfh)'
+const MODE_NAME =
+  '((work )?mode( of (work|internship))?|working model|(job|work|internship) ?type|location|type)'
+const AT_HOME = [
+  // 'Work from home', 'Location: Remote (WFH)', 'Job Type - WFH only'.
+  String.raw`^[^\p{L}\p{N}]*(${MODE_NAME}\s*[:–—-]\s*)?(remote\s*[/|(–—-]\s*)?${HOME}\)?( (internship|opportunity|only|available))?(\s*[(,/]\s*(remote|${HOME})\s*\)?){0,2}[^\p{L}\p{N}]*$`,
+  // 'Mode: Remote', 'Work mode: online'. 'Location: Remote' does not say which country.
+  String.raw`^[^\p{L}\p{N}]*((work )?mode( of (work|internship))?|work type)\s*[:–—-]\s*(fully )?(remote|online|virtual)( only)?[^\p{L}\p{N}]*$`,
+].map(source => new RegExp(source, 'iu'))
+/** In the first line, as in 'Python Intern (WFH)', unless the words turn it around. */
+const HOME_TITLE = new RegExp(
+  String.raw`[(\[|,–—-]\s*${HOME}\s*[)\]]?\s*$|^${HOME} (internship|opportunity)\b`,
+  'i',
+)
+const TURNED = /\b(no|not|option\w*|hybrid|office|on[- ]?site)\b/i
+/** Location words that fit work from home without a country. */
+const ANY_PLACE = /^(remote|online|virtual|wfh|work(ing)? from home|pan[- ]?india|anywhere)\b/i
+
+/** The line that says that the work is done at home. */
+function homeLine(lines: string[]): string | undefined {
+  const [title = ''] = lines
+  if (title.length <= 100 && HOME_TITLE.test(title) && !TURNED.test(title)) return title
+  return lines.find(line => line.length <= 60 && AT_HOME.some(rule => rule.test(line)))
+}
+
 /**
  * The Place in the text of a Posting that has no field for it. Only a line that is about the
- * location counts: a city in another line can be the office of the company, not of the work.
+ * location or about work from home counts: a city in another line can be the office of the
+ * company, not of the work.
  */
 export function placeInText(lines: string[]): Fact<Place> | undefined {
+  const home = homeLine(lines)
   for (const [at, line] of lines.entries()) {
     const named = line.match(LABEL)
     const heading = /^(?:job |work )?location:?$/i.test(line)
     if (!named && !heading) continue
     const words = named?.[1] || lines[at + 1]
     const place = placeFrom([words])
-    if (place) return { value: place.value, line: named?.[1] ? line : (words as string) }
+    if (place) {
+      if (home && place.value.mode === 'on site') {
+        return { value: { ...place.value, mode: 'remote' }, line: home }
+      }
+      return { value: place.value, line: named?.[1] ? line : (words as string) }
+    }
+    // A place that we do not know can be in another country.
+    if (home && words && !ANY_PLACE.test(words)) return undefined
   }
-  return undefined
+  return home ? { value: { mode: 'remote', countries: [], cities: [] }, line: home } : undefined
 }
