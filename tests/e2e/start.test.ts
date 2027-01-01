@@ -226,6 +226,26 @@ for (const width of [320, 375]) {
   })
 }
 
+test('the sentence with the year stays on screen while the three postings pass', async ({
+  page,
+}) => {
+  await open(page)
+  for (const company of ['Quillbase', 'Tidemark', 'Norrsken Labs']) {
+    await card(page, company).locator('.answer').scrollIntoViewIfNeeded()
+    await expect(yearIn(page, '.decides'), company).toBeInViewport()
+  }
+})
+
+test('the word hangs from a bar as thick as its own', async ({ page }) => {
+  await open(page)
+  const word = await page.locator('.top .logo svg').boundingBox()
+  const bar = await page
+    .locator('.top')
+    .evaluate(top => Number.parseFloat(getComputedStyle(top, '::before').height))
+  // The bar of the word is 254 of the 3218 units of its width.
+  expect(bar).toBeCloseTo(((word?.width ?? 0) * 254) / 3218, 0)
+})
+
 test('the menu stands next to the large word, not on it', async ({ page }) => {
   for (const width of [768, 1280, 1920]) {
     await page.setViewportSize({ width, height: 900 })
