@@ -32,7 +32,7 @@ A list gives a title, a place and a link. The link comes from a stranger, so Pat
 - The link is a Greenhouse, Lever, Ashby or Workable job. Patra asks the API of that board.
 - The host and path are on the fixed list in `src/server/sources/pages.ts`. Each of those hosts allowed the page in its robots.txt on 2027-01-01, and the page has a `JobPosting` block for search engines. Patra reads only that block. Https only, no redirect to another host, at most 2 MB.
 
-The terms of most of these company career sites were not read.
+The terms of most of the 17 company job-page hosts were not read, only their robots.txt.
 
 For all other links the Opening says that Patra has only the title and the place.
 
@@ -51,10 +51,10 @@ For all other links the Opening says that Patra has only the title and the place
 
 ## Programs
 
-| Program                                | Study years                                                                                                        | Dates                                                                            | Official page                                           |
-| -------------------------------------- | ------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------- | ------------------------------------------------------- |
-| Google Summer of Code 2027             | Any. 18 or older                                                                                                   | Apply from 15 to 30 March                                                        | https://developers.google.com/open-source/gsoc/timeline |
-| LFX Mentorship                         | Any. 18 or older                                                                                                   | No open term found                                                               | https://mentorship.linuxfoundation.org                  |
-| MLH Fellowship                         | Not for India. The FAQ asks 'Why is the application not open for the India/APAC region?' (read on 2027-01-01)      |                                                                                  | https://fellowship.mlh.io/faq                           |
-| JNCASR Summer Research Fellowship 2027 | First to third year of B.Tech in engineering, physical, materials and life sciences. Computer science is not named | Apply until 15 January. Two months between April and July, 12,500 rupees a month | https://www.jncasr.ac.in/academic/fandeprogrammes/srfp/ |
-| IIT Kanpur SURGE 2027                  | Students of other colleges: 5th or 6th semester                                                                    | Not open yet                                                                     | https://iitk.ac.in/ooa/surge/                           |
+| Program                                | Study years                                                                                                        | Dates                                                                                    | Official page                                           |
+| -------------------------------------- | ------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------- | ------------------------------------------------------- |
+| Google Summer of Code 2027             | Any. 18 or older                                                                                                   | Apply from 15 to 30 March                                                                | https://developers.google.com/open-source/gsoc/timeline |
+| LFX Mentorship                         | Any. 18 or older                                                                                                   | No open term found                                                                       | https://mentorship.linuxfoundation.org                  |
+| MLH Fellowship                         | Not for India. The FAQ asks 'Why is the application not open for the India/APAC region?' (read on 2027-01-01)      |                                                                                          | https://fellowship.mlh.io/faq                           |
+| JNCASR Summer Research Fellowship 2027 | First to third year of B.Tech in engineering, physical, materials and life sciences. Computer science is not named | The page gives no closing date. Two months between April and July, 12,500 rupees a month | https://www.jncasr.ac.in/academic/fandeprogrammes/srfp/ |
+| IIT Kanpur SURGE 2027                  | Students of other colleges: 5th or 6th semester                                                                    | Not open yet                                                                             | https://iitk.ac.in/ooa/surge/                           |

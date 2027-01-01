@@ -3,7 +3,7 @@
 title: Traps
 description: Fees, hidden company names, empty unpaid work and other posts that cost you time or money.
 order: 6
-tools: [/find]
+tools: [/find, /check]
 ---
 
 Stop and check when you see one of these. Most of this page is advice.

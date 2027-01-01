@@ -39,9 +39,12 @@ Not part of it: automatic sending, a score of the Student, a result tracker with
 - It reads Sources only when a person asks, and each Source at most once in 4 hours (ADR 3).
 - It never says 'You can take it' without a Proof Line. The line is always the exact text of the Posting.
 - Plain rules make the Verdict, so the same input gives the same answer. The Verdict is made in the browser, because the server does not know the Profile (ADR 2).
+- The Reader has fixed rules only. A comparison with decision models did not run, because the gateway asks for a card (`docs/reader-test.md`). Cost: $0.
+- The companies that hire in India are the company boards in `src/server/sources/boards.json`. There is no table of companies in the database.
+- Search and Fetch of TinyFish cost nothing only on its free plan, up to a daily limit.
 - A Letter is written by the Student or by the Student's own Assistant. The tool gives facts and rules, and checks the result without AI.
 - All parts work without an account. A part that needs something, such as a key, says so before the Student starts.
-- While nobody uses it, nothing runs. It can cost at most 1 dollar a month, and then it goes on without the paid part.
+- While nobody uses it, nothing runs.
 
 ## Stack
 
@@ -67,7 +70,7 @@ Not part of it: automatic sending, a score of the Student, a result tracker with
 Each slice ends with a page that works on the live site.
 
 1. Skeleton: a Refresh, the list, the Verdict, 'Track it'.
-2. Reader: all Facts, a labelled test set, a test of decision models against the fixed rules.
+2. Reader: all Facts, a labelled test set, fixed rules only.
 3. Sources: company job boards and open job data.
 4. Track and You: next steps, calendar, Profile, Locked Copy.
 5. Write: companies, Hooks, Letters, the check, the deck.

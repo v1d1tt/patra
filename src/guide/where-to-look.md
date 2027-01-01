@@ -14,9 +14,9 @@ Find reads public job pages when you ask. Each Opening shows the line that lets 
 
 Open the posting itself before you apply. A list can be old, and a company can close a role at any time.
 
-## Programs that come back each year
+## Student programs
 
-Programs lists open source programs, research internships, fellowships and contests. Many of them open once a year and close fast. Look at the page one or two months before your break starts. Put each one that you want into Track, with its closing date.
+Programs lists open source programs, research internships, fellowships and contests. Some of them have a closing date. Look at the page one or two months before your break starts. Put each one that you want into Track, with its closing date.
 
 ## The government portal
 

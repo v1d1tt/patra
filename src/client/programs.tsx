@@ -28,7 +28,7 @@ const longDate = (day: string) =>
     timeZone: 'UTC',
   })
 
-/** Programs: the student programs that come back each year, with the Verdict for this Student. */
+/** Programs: the student programs, with the Verdict for this Student. */
 export default function Programs() {
   const [kind, setKind] = useState<Kind | ''>('')
   const [chosen, choose] = useState<Group | null>(null)
