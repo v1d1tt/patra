@@ -4,7 +4,7 @@ Patra finds tech internships that a student in India can take. For each one it s
 
 Live: https://getpatra.vercel.app
 
-[![The demo video: one line in a posting says no](docs/demo/poster.jpg)](docs/demo/patra.mp4)
+[![The demo video: a notice board with tech internships for students in India](docs/demo/poster.jpg)](docs/demo/patra.mp4)
 
 The picture opens the demo video.
 
