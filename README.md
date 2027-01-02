@@ -86,6 +86,12 @@ Openings come from [Himalayas](https://himalayas.app), from the job boards of co
 - The list covers the boards that Patra knows, not every internship.
 - Patra was built for students in India, so the rules know Indian words for study years best.
 
+## License
+
+Copyright (C) 2026-2027 Vidit Arora. The code is under the [GNU AGPL-3.0](LICENSE), version 3 only. If you run a changed copy as a website, you must give its visitors the source code.
+
+The typeface Anek is under the [SIL Open Font License](src/assets/fonts/OFL.txt). The text of a posting belongs to the company that wrote it, and this license does not cover it.
+
 ## History
 
 Patra replaces Opening Radar. The old code is at the tag [`v0-opening-radar`](https://github.com/v1d1tt/patra/tree/v0-opening-radar).
